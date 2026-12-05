@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a35">
+<title>Panel de administración | IMPULSO NEGOCIOS</title>
+<style>
+:root{--navy:#071a35;--blue:#123d70;--gold:#e4b84f;--bg:#f3f6fb;--ink:#17243a;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(135deg,#06152c,#123d70);color:white;padding:22px 5%;border-bottom:3px solid var(--gold)}
+.wrap{max-width:1100px;margin:auto}.brand{color:var(--gold);font-weight:800;letter-spacing:1px;font-size:21px}.sub{color:#d5e1ef;margin-top:7px;font-size:14px}
+main{max-width:1100px;margin:28px auto;padding:0 18px 40px}
+.notice{background:#fff8e6;border:1px solid #efd99b;color:#604b18;border-radius:12px;padding:14px 16px;line-height:1.5;font-size:13px;margin-bottom:22px}
+h1{font-size:27px;color:#0c2b50;margin:0 0 8px}.intro{color:var(--muted);line-height:1.5;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.card{background:white;border:1px solid #e1e7ef;border-radius:15px;padding:19px;box-shadow:0 5px 18px #0b24400b}
+.metric-label{color:var(--muted);font-size:13px}.metric{font-size:32px;font-weight:800;color:#12365e;margin-top:9px}.symbol{font-size:25px;margin-bottom:10px}
+.section-title{font-size:19px;color:#12365e;margin:28px 0 13px}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.action{background:white;border:1px solid #e1e7ef;border-radius:13px;padding:17px;display:flex;gap:13px;align-items:center}
+.action .ico{font-size:25px}.action strong{display:block;color:#12365e;margin-bottom:4px}.action span{font-size:12px;color:var(--muted);line-height:1.4}
+footer{text-align:center;color:#7b8798;font-size:12px;padding:22px}
+@media(max-width:600px){h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">◆ IMPULSO NEGOCIOS</div><div class="sub">Panel de administración · Propietaria de la plataforma</div></div></header>
+<main>
+<div class="notice"><strong>Prototipo visual:</strong> este panel todavía no tiene inicio de sesión, conexión a una base de datos ni funciones administrativas reales. No introduzcas contraseñas ni información privada aquí. La protección de acceso se implementará cuando conectemos un servicio seguro.</div>
+<h1>Centro de control</h1>
+<p class="intro">Desde aquí administrarás los negocios, las mini tiendas y el funcionamiento de IMPULSO NEGOCIOS.</p>
+<div class="grid">
+<div class="card"><div class="symbol">🏪</div><div class="metric-label">Negocios registrados</div><div class="metric">—</div></div>
+<div class="card"><div class="symbol">🛍️</div><div class="metric-label">Mini tiendas</div><div class="metric">—</div></div>
+<div class="card"><div class="symbol">📋</div><div class="metric-label">Solicitudes pendientes</div><div class="metric">—</div></div>
+<div class="card"><div class="symbol">💳</div><div class="metric-label">Suscripciones activas</div><div class="metric">—</div></div>
+</div>
+<h2 class="section-title">Herramientas de administración</h2>
+<div class="actions">
+<div class="action"><div class="ico">👥</div><div><strong>Administrar negocios</strong><span>Consultar y gestionar los perfiles de los comercios</span></div></div>
+<div class="action"><div class="ico">✅</div><div><strong>Aprobar solicitudes</strong><span>Revisar nuevos registros antes de publicarlos</span></div></div>
+<div class="action"><div class="ico">🛒</div><div><strong>Gestionar mini tiendas</strong><span>Revisar tiendas, productos y publicaciones</span></div></div>
+<div class="action"><div class="ico">💰</div><div><strong>Suscripciones</strong><span>Controlar los planes de US$15 al mes</span></div></div>
+<div class="action"><div class="ico">📦</div><div><strong>Pedidos</strong><span>Supervisar el sistema de pedidos de clientes</span></div></div>
+<div class="action"><div class="ico">⚙️</div><div><strong>Configuración</strong><span>Administrar las opciones generales de la plataforma</span></div></div>
+</div>
+<h2 class="section-title">Tu acceso como propietaria</h2>
+<div class="card"><strong style="color:#12365e">Una sola cuenta administradora</strong><p class="intro" style="margin:8px 0 0">El acceso real estará reservado para ti. Los negocios tendrán cuentas separadas y nunca podrán entrar a este panel. La autenticación y los permisos se configurarán en el servidor, no solamente en esta página.</p></div>
+</main>
+<footer>© 2026 IMPULSO NEGOCIOS · Panel de administración en preparación</footer>
+</body>
+</html>

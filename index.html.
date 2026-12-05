@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071a35">
+  <title>IMPULSO NEGOCIOS | Tu negocio, en movimiento</title>
+  <style>
+    :root{--navy:#071a35;--blue:#103765;--blue2:#174a80;--gold:#e4b84f;--cream:#f6f8fc;--muted:#b9c7d9}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:#17243a}
+    header{background:linear-gradient(135deg,#06152c,#123d70);color:white;padding:18px 5%;border-bottom:3px solid var(--gold)}
+    .top{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{font-size:25px;font-weight:800;letter-spacing:1px;color:var(--gold)}
+    nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+    .hero{background:linear-gradient(135deg,#0a2344,#174b7e);color:white;padding:62px 20px;text-align:center}
+    .hero .inner{max-width:850px;margin:auto}
+    .hero h1{font-size:clamp(32px,6vw,52px);margin:0 0 14px}
+    .hero h1 span{color:var(--gold)}
+    .hero p{font-size:18px;line-height:1.6;color:#e1eaf5;margin:0 auto 24px;max-width:700px}
+    .price{display:inline-block;border:1px solid var(--gold);border-radius:12px;padding:12px 20px;margin-bottom:22px;color:#fff}
+    .price strong{color:var(--gold);font-size:25px}
+    .btn{display:inline-block;background:var(--gold);color:#071a35;text-decoration:none;font-weight:bold;padding:13px 22px;border-radius:9px;border:0;cursor:pointer}
+    main{max-width:1100px;margin:auto;padding:34px 18px 55px}
+    section{margin:0 0 38px}
+    h2{color:#0c2b50;margin:0 0 10px;font-size:27px}
+    .intro{color:#607086;line-height:1.6;margin-top:0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .card{background:white;border:1px solid #e1e7ef;border-radius:15px;padding:20px;box-shadow:0 5px 18px #0b24400c}
+    .icon{font-size:30px}
+    .card h3{margin:10px 0 7px;color:#12365e}
+    .card p{color:#627187;line-height:1.5;margin:0}
+    .directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+    .store{background:white;border-radius:15px;overflow:hidden;border:1px solid #e1e7ef}
+    .store-art{height:110px;display:grid;place-items:center;background:linear-gradient(135deg,#123765,#24619a);font-size:42px}
+    .store-body{padding:16px}
+    .tag{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:#98701d;font-weight:bold}
+    .store h3{margin:7px 0;color:#12365e}
+    .store p{margin:0;color:#627187;font-size:14px;line-height:1.5}
+    .share{margin-top:12px;background:#edf3fa;color:#12365e;border:0;border-radius:8px;padding:10px 12px;font-weight:bold;cursor:pointer}
+    .live{background:#0b2443;color:white;border-radius:17px;padding:25px}
+    .live h2{color:white}
+    .live p{color:#d0dced;line-height:1.6}
+    .pill{display:inline-block;color:#ffe3a0;border:1px solid #b88c32;border-radius:30px;padding:6px 11px;font-size:12px;font-weight:bold}
+    .note{font-size:12px;color:#718096;line-height:1.5}
+    footer{text-align:center;background:#06152c;color:#b9c7d9;padding:24px 16px;border-top:3px solid var(--gold);font-size:13px}
+    @media(max-width:600px){nav a{margin:0 10px 0 0}.hero{padding:48px 18px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">◆ IMPULSO NEGOCIOS</div>
+    <nav aria-label="Navegación">
+      <a href="#negocios">Negocios</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#suscripcion">Suscripción</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="inner">
+    <h1>Tu negocio, <span>en movimiento.</span></h1>
+    <p>Un espacio para que los negocios muestren sus productos, reciban pedidos, compartan sus tiendas y se conecten con nuevos clientes.</p>
+    <div class="price">Suscripción para negocios: <strong>US$15</strong> / mes</div><br>
+    <a class="btn" href="#negocios">Explorar negocios</a>
+  </div>
+</section>
+
+<main>
+  <section id="beneficios">
+    <h2>Todo tu negocio en un solo lugar</h2>
+    <p class="intro">Impulso Negocios reúne tiendas y comercios en una plataforma fácil de explorar.</p>
+    <div class="grid">
+      <article class="card"><div class="icon">🛍️</div><h3>Mini tienda propia</h3><p>Cada negocio podrá presentar su marca, productos, precios e información.</p></article>
+      <article class="card"><div class="icon">📦</div><h3>Pedidos de clientes</h3><p>Los clientes podrán conocer los productos y ponerse en contacto con cada negocio para hacer sus pedidos.</p></article>
+      <article class="card"><div class="icon">📲</div><h3>Compartir en redes</h3><p>Los negocios podrán compartir su mini tienda y publicaciones por WhatsApp y otras redes sociales.</p></article>
+      <article class="card"><div class="icon">🔴</div><h3>Transmisiones en vivo</h3><p>Espacio previsto para que los negocios presenten sus productos mediante transmisiones en vivo.</p></article>
+    </div>
+  </section>
+
+  <section id="negocios">
+    <h2>Directorio de negocios</h2>
+    <p class="intro">Ejemplos visuales de cómo podrán aparecer las tiendas. No son negocios registrados.</p>
+    <div class="directory">
+      <article class="store"><div class="store-art">👗</div><div class="store-body"><span class="tag">Ejemplo de tienda</span><h3>Moda Luna</h3><p>Ropa y accesorios para diferentes estilos.</p><button class="share" onclick="shareStore('Moda Luna')">Compartir tienda</button></div></article>
+      <article class="store"><div class="store-art">🏡</div><div class="store-body"><span class="tag">Ejemplo de tienda</span><h3>Dulce Hogar</h3><p>Artículos y detalles para el hogar.</p><button class="share" onclick="shareStore('Dulce Hogar')">Compartir tienda</button></div></article>
+      <article class="store"><div class="store-art">📱</div><div class="store-body"><span class="tag">Ejemplo de tienda</span><h3>Tecno Móvil</h3><p>Accesorios y productos tecnológicos.</p><button class="share" onclick="shareStore('Tecno Móvil')">Compartir tienda</button></div></article>
+    </div>
+  </section>
+
+  <section class="live">
+    <span class="pill">FUNCIONALIDAD PLANIFICADA</span>
+    <h2>Conecta con tus clientes en vivo</h2>
+    <p>Las transmisiones en vivo formarán parte de Impulso Negocios. Para habilitarlas será necesario integrar un servicio de video; esta demostración todavía no transmite video.</p>
+  </section>
+
+  <section id="suscripcion" class="card">
+    <h2>Crece con Impulso Negocios</h2>
+    <p class="intro">La suscripción mensual prevista para cada negocio es de <strong>US$15</strong>.</p>
+    <p class="note">Esta página es una demostración visual. El registro, los pagos, los pedidos y las transmisiones todavía no están conectados a un sistema real. No ingreses datos personales ni información de pago aquí.</p>
+  </section>
+</main>
+
+<footer>© 2026 IMPULSO NEGOCIOS · Tu negocio, en movimiento.</footer>
+<script>
+  async function shareStore(name){
+    const text = "Conoce " + name + " en IMPULSO NEGOCIOS.";
+    if (navigator.share) {
+      try { await navigator.share({title:name, text:text, url:location.href}); }
+      catch(e) {}
+    } else if (navigator.clipboard) {
+      try { await navigator.clipboard.writeText(text + " " + location.href); alert("Texto para compartir copiado."); }
+      catch(e) { alert(text); }
+    } else { alert(text); }
+  }
+</script>
+</body>
+</html>

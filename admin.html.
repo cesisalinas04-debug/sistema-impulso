@@ -1,4 +1,4 @@
-async function loadBusinessCount()
+
 businessCount.textContent = 'Cargando...';
 dashboardMessage.className = 'message';
 

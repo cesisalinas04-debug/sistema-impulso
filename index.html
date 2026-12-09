@@ -30,7 +30,7 @@
     .icon{font-size:30px}
     .card h3{margin:10px 0 7px;color:#12365e}
     .card p{color:#627187;line-height:1.5;margin:0}
-    .directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+    .directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.directory-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}.directory-tools input{flex:1;min-width:220px;padding:13px 15px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}.directory-count{font-size:13px;color:#607086}
     .store{background:white;border-radius:15px;overflow:hidden;border:1px solid #e1e7ef}
     .store-art{height:110px;display:grid;place-items:center;background:linear-gradient(135deg,#123765,#24619a);font-size:42px}
     .store-body{padding:16px}
@@ -85,6 +85,7 @@
   <section id="negocios">
     <h2>Directorio de negocios</h2>
     <p class="intro">Aquí aparecen los negocios que ya fueron aprobados por la administración.</p>
+    <div class="directory-tools"><input id="directorySearch" type="search" placeholder="Buscar por negocio, categoría o ciudad..." aria-label="Buscar negocios"><span class="directory-count" id="directoryCount">Cargando...</span></div>
     <div class="directory" id="businessDirectory" aria-live="polite">
       <p class="intro">Cargando negocios aprobados...</p>
     </div>
@@ -99,7 +100,7 @@
   <section id="suscripcion" class="card">
     <h2>Crece con Impulso Negocios</h2>
     <p class="intro">La suscripción mensual prevista para cada negocio es de <strong>US$15</strong>.</p>
-    <p class="note">Esta página es una demostración visual. El registro, los pagos, los pedidos y las transmisiones todavía no están conectados a un sistema real. No ingreses datos personales ni información de pago aquí.</p>
+    <p class="note">El registro de negocios, las mini tiendas, los productos, las publicaciones y los pedidos ya cuentan con funciones conectadas. Los pagos de suscripción y las transmisiones en vivo todavía están pendientes de integración.</p>
   </section>
 </main>
 
@@ -121,6 +122,62 @@
     } else { alert(text); }
   }
 
+  let approvedBusinesses = [];
+  const directorySearch = document.getElementById("directorySearch");
+  const directoryCount = document.getElementById("directoryCount");
+
+  function renderDirectory(){
+    const directory = document.getElementById("businessDirectory");
+    const term = (directorySearch.value || "").trim().toLocaleLowerCase("es");
+    const filtered = approvedBusinesses.filter(b => [b.name,b.category,b.city,b.description].filter(Boolean).join(" ").toLocaleLowerCase("es").includes(term));
+    directory.replaceChildren();
+    directoryCount.textContent = filtered.length + (filtered.length === 1 ? " negocio" : " negocios");
+    if(approvedBusinesses.length === 0){
+      const empty = document.createElement("p");
+      empty.className = "intro";
+      empty.textContent = "Todavía no hay negocios aprobados para mostrar. ¡Pronto encontrarás nuevas tiendas aquí!";
+      directory.appendChild(empty);
+      return;
+    }
+    if(filtered.length === 0){
+      const empty = document.createElement("p");
+      empty.className = "intro";
+      empty.textContent = "No encontramos negocios con esa búsqueda. Prueba con otro nombre o ciudad.";
+      directory.appendChild(empty);
+      return;
+    }
+    filtered.forEach((business) => {
+      const article = document.createElement("article");
+      article.className = "store";
+      const art = document.createElement("div");
+      art.className = "store-art";
+      art.textContent = "🏪";
+      const body = document.createElement("div");
+      body.className = "store-body";
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = business.category || "Negocio";
+      const title = document.createElement("h3");
+      title.textContent = business.name;
+      const details = document.createElement("p");
+      details.textContent = [business.city, business.description].filter(Boolean).join(" · ") || "Conoce este negocio en IMPULSO NEGOCIOS.";
+      const storeLink = document.createElement("a");
+      storeLink.className = "share";
+      storeLink.href = "productos.html?negocio=" + encodeURIComponent(business.id);
+      storeLink.style.display = "inline-block";
+      storeLink.style.textDecoration = "none";
+      storeLink.textContent = "Ver mini tienda";
+      const share = document.createElement("button");
+      share.className = "share";
+      share.type = "button";
+      share.textContent = "Compartir negocio";
+      share.addEventListener("click", () => shareStore(business.name));
+      body.append(tag,title,details,storeLink,share);
+      article.append(art,body);
+      directory.appendChild(article);
+    });
+  }
+
   async function loadApprovedBusinesses(){
     const directory = document.getElementById("businessDirectory");
     try {
@@ -130,46 +187,11 @@
         .eq("status","approved")
         .order("created_at", {ascending:false});
       if(error) throw error;
-      directory.replaceChildren();
-      if(!data || data.length === 0){
-        const empty = document.createElement("p");
-        empty.className = "intro";
-        empty.textContent = "Todavía no hay negocios aprobados para mostrar. ¡Pronto encontrarás nuevas tiendas aquí!";
-        directory.appendChild(empty);
-        return;
-      }
-      data.forEach((business) => {
-        const article = document.createElement("article");
-        article.className = "store";
-        const art = document.createElement("div");
-        art.className = "store-art";
-        art.textContent = "🏪";
-        const body = document.createElement("div");
-        body.className = "store-body";
-        const tag = document.createElement("span");
-        tag.className = "tag";
-        tag.textContent = business.category || "Negocio";
-        const title = document.createElement("h3");
-        title.textContent = business.name;
-        const details = document.createElement("p");
-        details.textContent = [business.city, business.description].filter(Boolean).join(" · ") || "Conoce este negocio en IMPULSO NEGOCIOS.";
-        const storeLink = document.createElement("a");
-        storeLink.className = "share";
-        storeLink.href = "productos.html?negocio=" + encodeURIComponent(business.id);
-        storeLink.style.display = "inline-block";
-        storeLink.style.textDecoration = "none";
-        storeLink.textContent = "Ver mini tienda";
-        const share = document.createElement("button");
-        share.className = "share";
-        share.type = "button";
-        share.textContent = "Compartir negocio";
-        share.addEventListener("click", () => shareStore(business.name));
-        body.append(tag,title,details,storeLink,share);
-        article.append(art,body);
-        directory.appendChild(article);
-      });
+      approvedBusinesses = data || [];
+      renderDirectory();
     } catch(error) {
       directory.replaceChildren();
+      directoryCount.textContent = "No disponible";
       const message = document.createElement("p");
       message.className = "intro";
       message.textContent = "No pudimos cargar el directorio en este momento. Intenta nuevamente más tarde.";
@@ -177,6 +199,7 @@
       console.error("Error al cargar negocios aprobados:", error);
     }
   }
+  directorySearch.addEventListener("input", renderDirectory);
   loadApprovedBusinesses();
 </script>
 </body>

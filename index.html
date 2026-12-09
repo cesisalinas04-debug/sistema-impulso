@@ -38,6 +38,7 @@
     .store h3{margin:7px 0;color:#12365e}
     .store p{margin:0;color:#627187;font-size:14px;line-height:1.5}
     .share{margin-top:12px;background:#edf3fa;color:#12365e;border:0;border-radius:8px;padding:10px 12px;font-weight:bold;cursor:pointer}
+    .favorite{margin:12px 7px 0 0;background:#fff7e6;color:#805b12;border:1px solid #e4b84f;border-radius:8px;padding:10px 12px;font-weight:bold;cursor:pointer}.favorite.saved{background:#eaf2ff;color:#123765;border-color:#8db5e5}
     .live{background:#0b2443;color:white;border-radius:17px;padding:25px}
     .live h2{color:white}
     .live p{color:#d0dced;line-height:1.6}
@@ -84,7 +85,7 @@
 
   <section id="negocios">
     <h2>Directorio de negocios</h2>
-    <p class="intro">Aquí aparecen los negocios que ya fueron aprobados por la administración.</p>
+    <p class="intro">Aquí aparecen los negocios que ya fueron aprobados por la administración. Puedes guardar tus tiendas favoritas para encontrarlas fácilmente desde este dispositivo.</p>
     <div class="directory-tools"><input id="directorySearch" type="search" placeholder="Buscar por negocio, categoría o ciudad..." aria-label="Buscar negocios"><label class="filter-label" for="categoryFilter">Filtrar por categoría</label><select id="categoryFilter" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option></select><span class="directory-count" id="directoryCount">Cargando...</span></div>
     <div class="directory" id="businessDirectory" aria-live="polite">
       <p class="intro">Cargando negocios aprobados...</p>
@@ -123,6 +124,27 @@
   }
 
   let approvedBusinesses = [];
+  const SAVED_STORES_KEY = "impulso_negocios_tiendas_guardadas";
+  let savedStoreIds = [];
+  try {
+    const stored = JSON.parse(localStorage.getItem(SAVED_STORES_KEY) || "[]");
+    if (Array.isArray(stored)) savedStoreIds = stored.map(String);
+  } catch (e) {
+    savedStoreIds = [];
+  }
+
+  function toggleSavedStore(businessId){
+    const id = String(businessId);
+    savedStoreIds = savedStoreIds.includes(id)
+      ? savedStoreIds.filter(savedId => savedId !== id)
+      : [...savedStoreIds, id];
+    try {
+      localStorage.setItem(SAVED_STORES_KEY, JSON.stringify(savedStoreIds));
+    } catch (e) {
+      alert("No pudimos guardar esta tienda en el dispositivo.");
+    }
+    renderDirectory();
+  }
   const directorySearch = document.getElementById("directorySearch");
   const categoryFilter = document.getElementById("categoryFilter");
   const directoryCount = document.getElementById("directoryCount");
@@ -190,12 +212,19 @@
       storeLink.style.display = "inline-block";
       storeLink.style.textDecoration = "none";
       storeLink.textContent = "Ver mini tienda";
+      const favorite = document.createElement("button");
+      const isSaved = savedStoreIds.includes(String(business.id));
+      favorite.className = "favorite" + (isSaved ? " saved" : "");
+      favorite.type = "button";
+      favorite.setAttribute("aria-pressed", String(isSaved));
+      favorite.textContent = isSaved ? "♥ Tienda guardada" : "♡ Guardar tienda";
+      favorite.addEventListener("click", () => toggleSavedStore(business.id));
       const share = document.createElement("button");
       share.className = "share";
       share.type = "button";
       share.textContent = "Compartir negocio";
       share.addEventListener("click", () => shareStore(business.name));
-      body.append(tag,title,details,storeLink,share);
+      body.append(tag,title,details,favorite,storeLink,share);
       article.append(art,body);
       directory.appendChild(article);
     });

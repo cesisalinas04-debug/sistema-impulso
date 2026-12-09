@@ -84,11 +84,9 @@
 
   <section id="negocios">
     <h2>Directorio de negocios</h2>
-    <p class="intro">Ejemplos visuales de cómo podrán aparecer las tiendas. No son negocios registrados.</p>
-    <div class="directory">
-      <article class="store"><div class="store-art">👗</div><div class="store-body"><span class="tag">Ejemplo de tienda</span><h3>Moda Luna</h3><p>Ropa y accesorios para diferentes estilos.</p><button class="share" onclick="shareStore('Moda Luna')">Compartir tienda</button></div></article>
-      <article class="store"><div class="store-art">🏡</div><div class="store-body"><span class="tag">Ejemplo de tienda</span><h3>Dulce Hogar</h3><p>Artículos y detalles para el hogar.</p><button class="share" onclick="shareStore('Dulce Hogar')">Compartir tienda</button></div></article>
-      <article class="store"><div class="store-art">📱</div><div class="store-body"><span class="tag">Ejemplo de tienda</span><h3>Tecno Móvil</h3><p>Accesorios y productos tecnológicos.</p><button class="share" onclick="shareStore('Tecno Móvil')">Compartir tienda</button></div></article>
+    <p class="intro">Aquí aparecen los negocios que ya fueron aprobados por la administración.</p>
+    <div class="directory" id="businessDirectory" aria-live="polite">
+      <p class="intro">Cargando negocios aprobados...</p>
     </div>
   </section>
 
@@ -106,7 +104,12 @@
 </main>
 
 <footer>© 2026 IMPULSO NEGOCIOS · Tu negocio, en movimiento.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+  const SUPABASE_URL = "https://zuwtgglbjxxozhypxucr.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_RDprODytm8SdfOJxtDsE5Q_v5uNy6Ro";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
   async function shareStore(name){
     const text = "Conoce " + name + " en IMPULSO NEGOCIOS.";
     if (navigator.share) {
@@ -117,6 +120,57 @@
       catch(e) { alert(text); }
     } else { alert(text); }
   }
+
+  async function loadApprovedBusinesses(){
+    const directory = document.getElementById("businessDirectory");
+    try {
+      const {data, error} = await db
+        .from("businesses")
+        .select("id,name,description,category,city,status")
+        .eq("status","approved");
+      if(error) throw error;
+      directory.replaceChildren();
+      if(!data || data.length === 0){
+        const empty = document.createElement("p");
+        empty.className = "intro";
+        empty.textContent = "Todavía no hay negocios aprobados para mostrar. ¡Pronto encontrarás nuevas tiendas aquí!";
+        directory.appendChild(empty);
+        return;
+      }
+      data.forEach((business) => {
+        const article = document.createElement("article");
+        article.className = "store";
+        const art = document.createElement("div");
+        art.className = "store-art";
+        art.textContent = "🏪";
+        const body = document.createElement("div");
+        body.className = "store-body";
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = business.category || "Negocio";
+        const title = document.createElement("h3");
+        title.textContent = business.name;
+        const details = document.createElement("p");
+        details.textContent = [business.city, business.description].filter(Boolean).join(" · ") || "Conoce este negocio en IMPULSO NEGOCIOS.";
+        const share = document.createElement("button");
+        share.className = "share";
+        share.type = "button";
+        share.textContent = "Compartir negocio";
+        share.addEventListener("click", () => shareStore(business.name));
+        body.append(tag,title,details,share);
+        article.append(art,body);
+        directory.appendChild(article);
+      });
+    } catch(error) {
+      directory.replaceChildren();
+      const message = document.createElement("p");
+      message.className = "intro";
+      message.textContent = "No pudimos cargar el directorio en este momento. Intenta nuevamente más tarde.";
+      directory.appendChild(message);
+      console.error("Error al cargar negocios aprobados:", error);
+    }
+  }
+  loadApprovedBusinesses();
 </script>
 </body>
 </html>

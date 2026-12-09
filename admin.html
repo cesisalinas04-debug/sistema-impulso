@@ -41,6 +41,11 @@ button:disabled{opacity:.6;cursor:wait}
 .action strong{display:block;color:#12365e;margin-bottom:4px}
 .action span{font-size:12px;color:var(--muted);line-height:1.4}
 footer{text-align:center;color:#7b8798;font-size:12px;padding:22px}
+#businessList{display:grid;gap:12px;margin-top:12px}
+.business-item{background:#fff;border:1px solid #e5eaf1;border-radius:14px;padding:15px}
+.business-item strong{display:block;color:#12365e;font-size:16px;margin-bottom:6px}
+.business-meta{color:#64748b;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.empty-list{background:#fff;border:1px dashed #cbd5e1;border-radius:14px;padding:18px;color:#64748b;text-align:center}
 #dashboard{display:none}
 .small-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}
 @media(max-width:600px){h1{font-size:23px}.login-card{margin:28px auto;padding:20px}}
@@ -116,6 +121,9 @@ footer{text-align:center;color:#7b8798;font-size:12px;padding:22px}
 
 <div id="dashboardMessage" class="message" role="status" aria-live="polite"></div>
 
+<h2 class="section-title">Negocios registrados</h2>
+<div id="businessList" aria-live="polite"><div class="empty-list">Cargando negocios...</div></div>
+
 <h2 class="section-title">Herramientas de administración</h2>
 
 <div class="actions">
@@ -156,6 +164,7 @@ const loginMessage = document.getElementById('loginMessage');
 const businessCount = document.getElementById('businessCount');
 const miniStoreCount = document.getElementById('miniStoreCount');
 const dashboardMessage = document.getElementById('dashboardMessage');
+const businessList = document.getElementById('businessList');
 
 function showMessage(message, type='error') {
   loginMessage.textContent = message;
@@ -170,6 +179,52 @@ function showLogin() {
 function showDashboard() {
   loginSection.style.display = 'none';
   dashboard.style.display = 'block';
+}
+
+async function loadBusinesses() {
+  businessList.replaceChildren();
+  const loading = document.createElement('div');
+  loading.className = 'empty-list';
+  loading.textContent = 'Cargando negocios...';
+  businessList.appendChild(loading);
+
+  const { data, error } = await supabase
+    .from('businesses')
+    .select('id,name,category,city,contact,created_at')
+    .order('created_at', { ascending: false });
+
+  businessList.replaceChildren();
+  if (error) {
+    const item = document.createElement('div');
+    item.className = 'empty-list';
+    item.textContent = 'No se pudieron cargar los negocios: ' + error.message;
+    businessList.appendChild(item);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    const item = document.createElement('div');
+    item.className = 'empty-list';
+    item.textContent = 'Todavía no hay negocios registrados. Cuando un emprendedor complete su registro, aparecerá aquí.';
+    businessList.appendChild(item);
+    return;
+  }
+
+  data.forEach((business) => {
+    const item = document.createElement('article');
+    item.className = 'business-item';
+    const name = document.createElement('strong');
+    name.textContent = business.name || 'Negocio sin nombre';
+    const details = document.createElement('div');
+    details.className = 'business-meta';
+    details.textContent = [
+      business.category || 'Categoría no indicada',
+      business.city || 'Ciudad no indicada',
+      business.contact || 'Contacto no indicado'
+    ].join(' · ');
+    item.append(name, details);
+    businessList.appendChild(item);
+  });
 }
 
 async function loadDashboardCounts() {
@@ -226,7 +281,7 @@ async function verifyOwner() {
   }
 
   showDashboard();
-  await loadDashboardCounts();
+  await Promise.all([loadDashboardCounts(), loadBusinesses()]);
 }
 
 loginForm.addEventListener('submit', async (event) => {

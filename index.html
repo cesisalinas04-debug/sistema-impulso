@@ -30,7 +30,7 @@
     .icon{font-size:30px}
     .card h3{margin:10px 0 7px;color:#12365e}
     .card p{color:#627187;line-height:1.5;margin:0}
-    .directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.directory-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}.directory-tools input{flex:1;min-width:220px;padding:13px 15px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}.directory-count{font-size:13px;color:#607086}
+    .directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.directory-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}.directory-tools input,.directory-tools select{flex:1;min-width:200px;padding:13px 15px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff;color:#17243a}.directory-count{font-size:13px;color:#607086}
     .store{background:white;border-radius:15px;overflow:hidden;border:1px solid #e1e7ef}
     .store-art{height:110px;display:grid;place-items:center;background:linear-gradient(135deg,#123765,#24619a);font-size:42px}
     .store-body{padding:16px}
@@ -85,7 +85,7 @@
   <section id="negocios">
     <h2>Directorio de negocios</h2>
     <p class="intro">Aquí aparecen los negocios que ya fueron aprobados por la administración.</p>
-    <div class="directory-tools"><input id="directorySearch" type="search" placeholder="Buscar por negocio, categoría o ciudad..." aria-label="Buscar negocios"><span class="directory-count" id="directoryCount">Cargando...</span></div>
+    <div class="directory-tools"><input id="directorySearch" type="search" placeholder="Buscar por negocio, categoría o ciudad..." aria-label="Buscar negocios"><select id="categoryFilter" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option></select><span class="directory-count" id="directoryCount">Cargando...</span></div>
     <div class="directory" id="businessDirectory" aria-live="polite">
       <p class="intro">Cargando negocios aprobados...</p>
     </div>
@@ -124,12 +124,35 @@
 
   let approvedBusinesses = [];
   const directorySearch = document.getElementById("directorySearch");
+  const categoryFilter = document.getElementById("categoryFilter");
   const directoryCount = document.getElementById("directoryCount");
+
+  function updateCategoryOptions(){
+    const selected = categoryFilter.value;
+    const categories = [...new Set(approvedBusinesses.map(b => (b.category || "").trim()).filter(Boolean))]
+      .sort((a,b) => a.localeCompare(b,"es"));
+    categoryFilter.replaceChildren();
+    const allOption = document.createElement("option");
+    allOption.value = "";
+    allOption.textContent = "Todas las categorías";
+    categoryFilter.appendChild(allOption);
+    categories.forEach(category => {
+      const option = document.createElement("option");
+      option.value = category;
+      option.textContent = category;
+      categoryFilter.appendChild(option);
+    });
+    categoryFilter.value = categories.includes(selected) ? selected : "";
+  }
 
   function renderDirectory(){
     const directory = document.getElementById("businessDirectory");
     const term = (directorySearch.value || "").trim().toLocaleLowerCase("es");
-    const filtered = approvedBusinesses.filter(b => [b.name,b.category,b.city,b.description].filter(Boolean).join(" ").toLocaleLowerCase("es").includes(term));
+    const selectedCategory = categoryFilter.value;
+    const filtered = approvedBusinesses.filter(b =>
+      (!selectedCategory || b.category === selectedCategory) &&
+      [b.name,b.category,b.city,b.description].filter(Boolean).join(" ").toLocaleLowerCase("es").includes(term)
+    );
     directory.replaceChildren();
     directoryCount.textContent = filtered.length + (filtered.length === 1 ? " negocio" : " negocios");
     if(approvedBusinesses.length === 0){
@@ -188,6 +211,7 @@
         .order("created_at", {ascending:false});
       if(error) throw error;
       approvedBusinesses = data || [];
+      updateCategoryOptions();
       renderDirectory();
     } catch(error) {
       directory.replaceChildren();
@@ -200,6 +224,7 @@
     }
   }
   directorySearch.addEventListener("input", renderDirectory);
+  categoryFilter.addEventListener("change", renderDirectory);
   loadApprovedBusinesses();
 </script>
 </body>

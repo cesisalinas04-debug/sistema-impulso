@@ -58,6 +58,7 @@
       <a href="#beneficios">Beneficios</a>
       <a href="#suscripcion">Suscripción</a>
       <a href="registro.html">Registrar negocio</a>
+      <a href="mi-cuenta.html">Mi cuenta</a>
     </nav>
   </div>
 </header>
@@ -140,7 +141,7 @@
     savedStoreIds = [];
   }
 
-  function toggleSavedStore(businessId){
+  async function toggleSavedStore(businessId){
     const id = String(businessId);
     savedStoreIds = savedStoreIds.includes(id)
       ? savedStoreIds.filter(savedId => savedId !== id)
@@ -149,6 +150,13 @@
       localStorage.setItem(SAVED_STORES_KEY, JSON.stringify(savedStoreIds));
     } catch (e) {
       alert("No pudimos guardar esta tienda en el dispositivo.");
+    }
+    const {data:{session}} = await db.auth.getSession();
+    if(session){
+      const result = savedStoreIds.includes(id)
+        ? await db.from("customer_favorites").upsert({user_id:session.user.id,business_id:id},{onConflict:"user_id,business_id",ignoreDuplicates:true})
+        : await db.from("customer_favorites").delete().eq("user_id",session.user.id).eq("business_id",id);
+      if(result.error) console.error("No se pudo sincronizar favoritos:",result.error);
     }
     renderDirectory();
   }
@@ -162,7 +170,7 @@
     followedStoreIds = [];
   }
 
-  function toggleFollowedStore(businessId){
+  async function toggleFollowedStore(businessId){
     const id = String(businessId);
     followedStoreIds = followedStoreIds.includes(id)
       ? followedStoreIds.filter(followedId => followedId !== id)
@@ -171,6 +179,13 @@
       localStorage.setItem(FOLLOWED_STORES_KEY, JSON.stringify(followedStoreIds));
     } catch (e) {
       alert("No pudimos guardar las tiendas seguidas en este dispositivo.");
+    }
+    const {data:{session}} = await db.auth.getSession();
+    if(session){
+      const result = followedStoreIds.includes(id)
+        ? await db.from("customer_follows").upsert({user_id:session.user.id,business_id:id},{onConflict:"user_id,business_id",ignoreDuplicates:true})
+        : await db.from("customer_follows").delete().eq("user_id",session.user.id).eq("business_id",id);
+      if(result.error) console.error("No se pudo sincronizar seguimientos:",result.error);
     }
     renderDirectory();
     loadFollowedUpdates();
@@ -332,6 +347,15 @@
         .order("created_at", {ascending:false});
       if(error) throw error;
       approvedBusinesses = data || [];
+      const {data:{user}} = await db.auth.getUser();
+      if(user){
+        const [favorites, follows] = await Promise.all([
+          db.from("customer_favorites").select("business_id").eq("user_id",user.id),
+          db.from("customer_follows").select("business_id").eq("user_id",user.id)
+        ]);
+        if(!favorites.error){savedStoreIds=[...new Set([...savedStoreIds,...(favorites.data||[]).map(x=>String(x.business_id))])];localStorage.setItem(SAVED_STORES_KEY,JSON.stringify(savedStoreIds));}
+        if(!follows.error){followedStoreIds=[...new Set([...followedStoreIds,...(follows.data||[]).map(x=>String(x.business_id))])];localStorage.setItem(FOLLOWED_STORES_KEY,JSON.stringify(followedStoreIds));}
+      }
       updateCategoryOptions();
       renderDirectory();
       loadFollowedUpdates();

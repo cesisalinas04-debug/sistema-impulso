@@ -17,7 +17,7 @@ const msg=document.createElement("div");msg.className="orderMsg";
 form.append(name,phone,qty,note,submit,msg);
 orderBtn.addEventListener("click",()=>{form.classList.toggle("open");if(form.classList.contains("open"))name.focus()});
 form.addEventListener("submit",async ev=>{ev.preventDefault();submit.disabled=true;submit.textContent="Enviando...";
-const {error:oe}=await db.from("orders").insert({business_id:id,product_id:p.id,customer_name:name.value.trim(),customer_phone:phone.value.trim(),quantity:Number(qty.value),message:note.value.trim()});
+const {data:{session:orderSession}}=await db.auth.getSession();const {error:oe}=await db.from("orders").insert({business_id:id,product_id:p.id,customer_user_id:orderSession?.user?.id||null,customer_name:name.value.trim(),customer_phone:phone.value.trim(),quantity:Number(qty.value),message:note.value.trim()});
 if(oe){msg.textContent="No se pudo enviar el pedido. Revisa tus datos e inténtalo de nuevo.";submit.disabled=false;submit.textContent="Enviar pedido";return}
 msg.textContent="¡Pedido enviado! El negocio podrá comunicarse contigo.";form.reset();qty.value="1";submit.disabled=false;submit.textContent="Enviar pedido";
 });

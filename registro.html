@@ -1,97 +1,206 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071a35">
-<title>IMPULSO NEGOCIOS | Tu negocio, en movimiento</title>
+<title>IMPULSO NEGOCIOS | Registrar negocio</title>
 <style>
-:root{--navy:#071a35;--blue:#103765;--gold:#e4b84f;--cream:#f6f8fc}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:#17243a}
-header{background:linear-gradient(135deg,#06152c,#123d70);color:#fff;padding:18px 5%;border-bottom:3px solid var(--gold)}
-.top{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{font-size:23px;font-weight:800;letter-spacing:1px;color:var(--gold)}
-nav a{color:white;text-decoration:none;margin-left:16px;font-size:14px}
-.hero{background:linear-gradient(135deg,#0a2344,#174b7e);color:white;padding:55px 20px;text-align:center}
-.hero .inner{max-width:850px;margin:auto}.hero h1{font-size:clamp(32px,6vw,50px);margin:0 0 14px}.hero h1 span{color:var(--gold)}
-.hero p{font-size:18px;line-height:1.6;color:#e1eaf5;margin:0 auto 22px;max-width:700px}
-.price{display:inline-block;border:1px solid var(--gold);border-radius:12px;padding:12px 20px;color:white}.price strong{color:var(--gold);font-size:25px}
-.btn,button{background:var(--gold);color:#071a35;text-decoration:none;font-weight:bold;padding:13px 20px;border-radius:9px;border:0;cursor:pointer;font-size:15px}
-main{max-width:1100px;margin:auto;padding:32px 18px 55px}section{margin:0 0 36px}
-h2{color:#0c2b50;margin:0 0 10px;font-size:26px}.intro{color:#607086;line-height:1.6;margin-top:0}
-.grid,.directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card,.form-card{background:white;border:1px solid #e1e7ef;border-radius:15px;padding:20px;box-shadow:0 5px 18px #0b24400c}
-.icon{font-size:30px}.card h3{margin:10px 0 7px;color:#12365e}.card p{color:#627187;line-height:1.5;margin:0}
-.store{background:white;border-radius:15px;overflow:hidden;border:1px solid #e1e7ef}.store-art{height:95px;display:grid;place-items:center;background:linear-gradient(135deg,#123765,#24619a);font-size:40px}
-.store-body{padding:16px}.tag{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:#98701d;font-weight:bold}
-.store h3{margin:7px 0;color:#12365e}.store p{margin:0;color:#627187;font-size:14px;line-height:1.5}
-.share{margin-top:12px;background:#edf3fa;color:#12365e;padding:10px 12px}
-label{display:block;font-weight:bold;color:#17395f;margin:13px 0 6px;font-size:14px}
-input,select,textarea{display:block;width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:white;color:#17243a}
-textarea{min-height:90px;resize:vertical}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.form-card button{margin-top:16px;width:100%}.hint{font-size:12px;color:#718096;line-height:1.5}
-.live{background:#0b2443;color:white;border-radius:17px;padding:24px}.live h2{color:white}.live p{color:#d0dced;line-height:1.6}
-.pill{display:inline-block;color:#ffe3a0;border:1px solid #b88c32;border-radius:30px;padding:6px 11px;font-size:12px;font-weight:bold}
-footer{text-align:center;background:#06152c;color:#b9c7d9;padding:24px 16px;border-top:3px solid var(--gold);font-size:13px}
-@media(max-width:600px){nav a{margin:0 10px 0 0}.hero{padding:42px 18px}}
+:root{--navy:#071a35;--blue:#123d70;--gold:#e4b84f;--bg:#f4f6fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#17243a}
+header{background:var(--navy);color:white;padding:22px;text-align:center}
+header h2{color:var(--gold);margin:0}
+nav{margin-top:15px}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+main{max-width:900px;margin:25px auto;padding:15px}
+.hero{background:linear-gradient(135deg,#071a35,#164b80);color:white;text-align:center;padding:38px 20px;border-radius:17px}
+.hero h1{font-size:32px;color:var(--gold)}
+.price{font-size:25px;font-weight:bold;color:var(--gold)}
+.panel{background:white;border-radius:15px;padding:24px;margin-top:20px;box-shadow:0 5px 20px #071a3510}
+h2{color:var(--navy)}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.feature{background:#f4f6fa;padding:18px;border-radius:12px}
+.feature strong{display:block;color:var(--navy);margin:8px 0}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ccd3df;border-radius:9px;font-size:16px}
+textarea{min-height:95px}
+button{background:var(--navy);color:white;border:0;padding:15px;border-radius:9px;width:100%;font-size:16px;font-weight:bold;margin-top:18px}
+button:disabled{opacity:.6}
+.notice{display:none;padding:14px;margin-top:15px;border-radius:9px;line-height:1.5;overflow-wrap:anywhere}
+.small{font-size:13px;color:#667;line-height:1.5}
+footer{text-align:center;padding:25px;color:#667}
 </style>
 </head>
 <body>
-<header><div class="top"><div class="brand">◆ IMPULSO NEGOCIOS</div><nav><a href="#negocios">Negocios</a><a href="#beneficios">Beneficios</a><a href="#registro">Registrar negocio</a></nav></div></header>
-<section class="hero"><div class="inner"><h1>Tu negocio, <span>en movimiento.</span></h1><p>Un espacio para mostrar tus productos, recibir pedidos, compartir tu tienda y conectar con nuevos clientes.</p><div class="price">Suscripción para negocios: <strong>US$15</strong> / mes</div></div></section>
+<header>
+<h2>◆ IMPULSO NEGOCIOS</h2>
+<nav>
+<a href="index.html">Negocios</a>
+<a href="index.html#beneficios">Beneficios</a>
+<a href="registro.html">Registrar negocio</a>
+</nav>
+</header>
+
 <main>
-<section id="beneficios"><h2>Todo tu negocio en un solo lugar</h2><p class="intro">Impulso Negocios reúne tiendas y comercios en una plataforma fácil de explorar.</p>
-<div class="grid">
-<article class="card"><div class="icon">🛍️</div><h3>Mini tienda propia</h3><p>Presenta tu marca, productos, precios e información.</p></article>
-<article class="card"><div class="icon">📦</div><h3>Pedidos de clientes</h3><p>Permite que los clientes conozcan tus productos y contacten tu negocio.</p></article>
-<article class="card"><div class="icon">📲</div><h3>Compartir en redes</h3><p>Comparte tu tienda y publicaciones por WhatsApp y otras redes.</p></article>
-<article class="card"><div class="icon">🔴</div><h3>Transmisiones en vivo</h3><p>Prepara presentaciones en vivo para conectar con tus clientes.</p></article>
-</div></section>
-<section id="registro"><h2>Registra tu negocio</h2><p class="intro">Completa este formulario de demostración para ver cómo podría aparecer tu negocio en el directorio.</p>
-<div class="form-card">
-<form id="businessForm">
-<div class="form-grid">
-<div><label for="businessName">Nombre del negocio *</label><input id="businessName" required maxlength="60" placeholder="Ej. Mi tienda"></div>
-<div><label for="category">Categoría *</label><select id="category" required><option value="">Selecciona una categoría</option><option>Ropa y accesorios</option><option>Alimentos y bebidas</option><option>Tecnología</option><option>Hogar</option><option>Belleza y cuidado personal</option><option>Artesanías</option><option>Otros</option></select></div>
-<div><label for="city">Ciudad y país</label><input id="city" maxlength="80" placeholder="Ej. Tegucigalpa, Honduras"></div>
-<div><label for="contact">Contacto público (opcional)</label><input id="contact" maxlength="80" placeholder="WhatsApp o correo del negocio"></div>
+<section class="hero">
+<h1>Tu negocio, en movimiento.</h1>
+<p>Un espacio para mostrar tus productos, recibir pedidos, compartir tu tienda y conectar con nuevos clientes.</p>
+<p class="price">US$15 / mes</p>
+<p>Suscripción para negocios</p>
+</section>
+
+<section class="panel">
+<h2>Todo tu negocio en un solo lugar</h2>
+<div class="features">
+<div class="feature">🛍️<strong>Mini tienda propia</strong>Presenta tu marca, productos, precios e información.</div>
+<div class="feature">📦<strong>Pedidos de clientes</strong>Permite que los clientes conozcan tus productos y contacten tu negocio.</div>
+<div class="feature">📲<strong>Compartir en redes</strong>Comparte tu tienda y publicaciones por WhatsApp y otras redes.</div>
+<div class="feature">🔴<strong>Transmisiones en vivo</strong>Prepara presentaciones en vivo para conectar con tus clientes.</div>
 </div>
-<label for="description">Descripción breve</label><textarea id="description" maxlength="240" placeholder="Cuéntales a tus clientes qué ofrece tu negocio."></textarea>
-<button type="submit">Vista previa de mi negocio</button>
+</section>
+
+<section class="panel">
+<h2>Registra tu negocio</h2>
+<p>Completa tus datos para crear tu cuenta y registrar tu negocio.</p>
+
+<form id="registerForm">
+<label>Nombre del negocio *</label>
+<input id="businessName" required maxlength="100" placeholder="Ej. Mi tienda">
+
+<label>Categoría *</label>
+<select id="category" required>
+<option value="">Selecciona una categoría</option>
+<option>Ropa y accesorios</option>
+<option>Restaurantes y comida</option>
+<option>Belleza y salones</option>
+<option>Celulares y tecnología</option>
+<option>Hogar y decoración</option>
+<option>Temu y Shein</option>
+<option>Otros negocios</option>
+</select>
+
+<label>Ciudad y país</label>
+<input id="city" maxlength="120" placeholder="Ej. Tegucigalpa, Honduras">
+
+<label>Contacto público</label>
+<input id="contact" maxlength="150" placeholder="WhatsApp o correo del negocio">
+
+<label>Descripción breve</label>
+<textarea id="description" maxlength="1000" placeholder="Cuéntales a tus clientes qué ofrece tu negocio."></textarea>
+
+<hr>
+<h2>Datos de acceso</h2>
+
+<label>Correo electrónico *</label>
+<input id="email" type="email" required placeholder="Tu correo electrónico">
+
+<label>Contraseña *</label>
+<input id="password" type="password" required minlength="6" placeholder="Mínimo 6 caracteres">
+
+<button id="submitButton" type="submit">Crear cuenta y registrar negocio</button>
 </form>
-<p class="hint">Importante: esta es una prueba que guarda los ejemplos únicamente en este navegador y dispositivo. No envía información a internet ni crea una cuenta real. No ingreses contraseñas, datos bancarios ni información privada.</p>
-</div></section>
-<section id="negocios"><h2>Directorio de negocios</h2><p class="intro">Ejemplos visuales y negocios añadidos en esta demostración.</p><div class="directory" id="businessList">
-<article class="store"><div class="store-art">👗</div><div class="store-body"><span class="tag">Ejemplo</span><h3>Moda Luna</h3><p>Ropa y accesorios para diferentes estilos.</p><button class="share" onclick="shareStore('Moda Luna')">Compartir tienda</button></div></article>
-<article class="store"><div class="store-art">🏡</div><div class="store-body"><span class="tag">Ejemplo</span><h3>Dulce Hogar</h3><p>Artículos y detalles para el hogar.</p><button class="share" onclick="shareStore('Dulce Hogar')">Compartir tienda</button></div></article>
-<article class="store"><div class="store-art">📱</div><div class="store-body"><span class="tag">Ejemplo</span><h3>Tecno Móvil</h3><p>Accesorios y productos tecnológicos.</p><button class="share" onclick="shareStore('Tecno Móvil')">Compartir tienda</button></div></article>
-</div></section>
-<section class="live"><span class="pill">FUNCIONALIDAD PLANIFICADA</span><h2>Conecta con tus clientes en vivo</h2><p>Las transmisiones en vivo formarán parte de Impulso Negocios. Para habilitarlas será necesario integrar un servicio de video; esta demostración todavía no transmite video.</p></section>
-<section class="card"><h2>Crece con Impulso Negocios</h2><p class="intro">La suscripción mensual prevista para cada negocio es de <strong>US$15</strong>.</p><p class="hint">El registro real, los pagos, los pedidos y las transmisiones todavía requieren conectar servicios de plataforma y servidor. Esta demostración no cobra dinero.</p></section>
+<div id="message" class="notice"></div>
+<p class="small">Si necesitas confirmar tu correo, revisa tu bandeja de entrada. No compartas tu contraseña.</p>
+</section>
+
+<section class="panel">
+<h2>Directorio de negocios</h2>
+<p>Ejemplos visuales de los negocios que podrán formar parte de la plataforma.</p>
+<div class="features">
+<div class="feature">👗<strong>Moda Luna</strong>Ropa y accesorios para diferentes estilos.</div>
+<div class="feature">🏡<strong>Dulce Hogar</strong>Artículos y detalles para el hogar.</div>
+<div class="feature">📱<strong>Tecno Móvil</strong>Accesorios y productos tecnológicos.</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Conecta con tus clientes en vivo</h2>
+<p>Las transmisiones en vivo formarán parte de Impulso Negocios. Para habilitarlas será necesario integrar un servicio de video.</p>
+<h2>Crece con Impulso Negocios</h2>
+<p>La suscripción prevista es de US$15 al mes. Los pagos, pedidos y transmisiones requieren integraciones adicionales. Esta página todavía no cobra dinero.</p>
+</section>
 </main>
+
 <footer>© 2026 IMPULSO NEGOCIOS · Tu negocio, en movimiento.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const storageKey='impulsoNegociosDemoStores';
-function shareStore(name){const message='Conoce '+name+' en IMPULSO NEGOCIOS: '+location.href;if(navigator.share){navigator.share({title:name,text:message,url:location.href}).catch(()=>{});}else if(navigator.clipboard){navigator.clipboard.writeText(message).then(()=>alert('Texto para compartir copiado.')).catch(()=>alert(message));}else{alert(message);}}
-function addStoreCard(store){
- const article=document.createElement('article');article.className='store';
- const art=document.createElement('div');art.className='store-art';art.textContent='🏪';
- const body=document.createElement('div');body.className='store-body';
- const tag=document.createElement('span');tag.className='tag';tag.textContent='Vista previa · guardado en este dispositivo';
- const title=document.createElement('h3');title.textContent=store.name;
- const desc=document.createElement('p');desc.textContent=[store.category,store.city,store.description].filter(Boolean).join(' · ');
- body.append(tag,title,desc);
- if(store.contact){const contact=document.createElement('p');contact.style.marginTop='8px';contact.textContent='Contacto: '+store.contact;body.append(contact);}
- const btn=document.createElement('button');btn.className='share';btn.textContent='Compartir tienda';btn.addEventListener('click',()=>shareStore(store.name));body.append(btn);
- article.append(art,body);document.getElementById('businessList').prepend(article);
+const SUPABASE_URL="https://zuwtgglbjxxozhypxucr.supabase.co";
+const SUPABASE_KEY="sb_publishable_RDprODytm8SdfOJxtDsE5Q_v5uNy6Ro";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const form=document.getElementById("registerForm");
+const message=document.getElementById("message");
+const button=document.getElementById("submitButton");
+
+function showMessage(text,success=false){
+ message.style.display="block";
+ message.style.background=success?"#e7f7ec":"#fff0ed";
+ message.style.color=success?"#176b35":"#9b2c20";
+ message.textContent=text;
 }
-try{JSON.parse(localStorage.getItem(storageKey)||'[]').forEach(addStoreCard);}catch(e){}
-document.getElementById('businessForm').addEventListener('submit',function(event){
+
+form.addEventListener("submit",async function(event){
  event.preventDefault();
- const store={name:document.getElementById('businessName').value.trim(),category:document.getElementById('category').value,city:document.getElementById('city').value.trim(),contact:document.getElementById('contact').value.trim(),description:document.getElementById('description').value.trim()};
- if(!store.name||!store.category)return;
- try{const stores=JSON.parse(localStorage.getItem(storageKey)||'[]');stores.push(store);localStorage.setItem(storageKey,JSON.stringify(stores));}catch(e){}
- addStoreCard(store);this.reset();alert('Vista previa creada. Recuerda: solo queda guardada en este dispositivo.');
+ button.disabled=true;
+ button.textContent="Procesando...";
+
+ try{
+  const name=document.getElementById("businessName").value.trim();
+  const category=document.getElementById("category").value;
+  const city=document.getElementById("city").value.trim();
+  const contact=document.getElementById("contact").value.trim();
+  const description=document.getElementById("description").value.trim();
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+
+  const {data:authData,error:authError}=await db.auth.signUp({email,password});
+  if(authError) throw authError;
+
+  if(!authData.session){
+   showMessage("Tu cuenta fue creada. Confirma tu correo electrónico. Después inicia sesión para registrar tu negocio. Todavía no se ha guardado el negocio.");
+   return;
+  }
+
+  const user=authData.user;
+
+  const {data:business,error:businessError}=await db
+   .from("businesses")
+   .insert({
+    owner_user_id:user.id,
+    name:name,
+    category:category,
+    city:city,
+    contact:contact,
+    description:description
+   })
+   .select("id")
+   .single();
+
+  if(businessError) throw businessError;
+
+  const {error:storeError}=await db
+   .from("mini_stores")
+   .insert({
+    business_id:business.id,
+    store_name:name,
+    description:description
+   });
+
+  if(storeError) throw storeError;
+
+  showMessage("¡Registro completado! Tu negocio y mini tienda se guardaron correctamente.",true);
+  form.reset();
+
+ }catch(error){
+  showMessage("No se pudo completar el registro: "+error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent="Crear cuenta y registrar negocio";
+ }
 });
 </script>
-</body></html>
+</body>
+</html>

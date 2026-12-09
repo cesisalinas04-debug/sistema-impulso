@@ -155,42 +155,75 @@ form.addEventListener("submit",async function(event){
   const email=document.getElementById("email").value.trim();
   const password=document.getElementById("password").value;
 
-  const {data:authData,error:authError}=await db.auth.signUp({email,password});
-  if(authError) throw authError;
+  let authData;
+  const {data:newAccount,error:signUpError}=await db.auth.signUp({email,password});
+
+  if(signUpError){
+   // Si la cuenta ya existe, permite continuar iniciando sesión.
+   const {data:loginData,error:loginError}=await db.auth.signInWithPassword({email,password});
+   if(loginError) throw new Error("No se pudo crear o iniciar sesión. Si ya tienes una cuenta, confirma tu correo y vuelve a intentarlo. "+loginError.message);
+   authData=loginData;
+  }else{
+   authData=newAccount;
+  }
 
   if(!authData.session){
-   showMessage("Tu cuenta fue creada. Confirma tu correo electrónico. Después inicia sesión para registrar tu negocio. Todavía no se ha guardado el negocio.");
+   showMessage("Tu cuenta fue creada. Revisa tu correo y confirma la dirección. Después vuelve a enviar este formulario con el mismo correo y contraseña para guardar tu negocio. Todavía no se ha publicado ninguna tienda.");
    return;
   }
 
   const user=authData.user;
 
-  const {data:business,error:businessError}=await db
+  // Evita duplicar el negocio si el usuario vuelve a enviar el formulario.
+  let {data:business,error:lookupError}=await db
    .from("businesses")
-   .insert({
-    owner_user_id:user.id,
-    name:name,
-    category:category,
-    city:city,
-    contact:contact,
-    description:description
-   })
    .select("id")
-   .single();
+   .eq("owner_user_id",user.id)
+   .eq("name",name)
+   .maybeSingle();
 
-  if(businessError) throw businessError;
+  if(lookupError) throw lookupError;
 
-  const {error:storeError}=await db
+  if(!business){
+   const {data:createdBusiness,error:businessError}=await db
+    .from("businesses")
+    .insert({
+     owner_user_id:user.id,
+     name:name,
+     category:category,
+     city:city,
+     contact:contact,
+     description:description
+    })
+    .select("id")
+    .single();
+
+   if(businessError) throw businessError;
+   business=createdBusiness;
+  }
+
+  // Crea la mini tienda solo si todavía no existe.
+  const {data:existingStore,error:storeLookupError}=await db
    .from("mini_stores")
-   .insert({
-    business_id:business.id,
-    store_name:name,
-    description:description
-   });
+   .select("id")
+   .eq("business_id",business.id)
+   .maybeSingle();
 
-  if(storeError) throw storeError;
+  if(storeLookupError) throw storeLookupError;
 
-  showMessage("¡Registro completado! Tu negocio y mini tienda se guardaron correctamente.",true);
+  if(!existingStore){
+   const {error:storeError}=await db
+    .from("mini_stores")
+    .insert({
+     business_id:business.id,
+     store_name:name,
+     description:description
+    });
+
+   if(storeError) throw storeError;
+  }
+
+  showMessage("¡Registro completado! Tu negocio y mini tienda se guardaron correctamente. Tu tienda aún debe ser revisada antes de aparecer públicamente.",true);
   form.reset();
 
  }catch(error){

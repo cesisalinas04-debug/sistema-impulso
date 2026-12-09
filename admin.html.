@@ -1,1 +1,15 @@
 async function loadBusinessCount()
+businessCount.textContent = 'Cargando...';
+dashboardMessage.className = 'message';
+
+const { count, error } = await supabase
+  .from('businesses')
+  .select('id', { count: 'exact', head: true });
+
+if (error) {
+  businessCount.textContent = 'Error';
+  console.error('Error al consultar negocios:', error);
+  return;
+}
+
+businessCount.textContent = count ?? 0;

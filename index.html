@@ -127,7 +127,8 @@
       const {data, error} = await db
         .from("businesses")
         .select("id,name,description,category,city,status")
-        .eq("status","approved");
+        .eq("status","approved")
+        .order("created_at", {ascending:false});
       if(error) throw error;
       directory.replaceChildren();
       if(!data || data.length === 0){

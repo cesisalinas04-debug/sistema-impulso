@@ -39,6 +39,7 @@
     .store p{margin:0;color:#627187;font-size:14px;line-height:1.5}
     .share{margin-top:12px;background:#edf3fa;color:#12365e;border:0;border-radius:8px;padding:10px 12px;font-weight:bold;cursor:pointer}
     .favorite{margin:12px 7px 0 0;background:#fff7e6;color:#805b12;border:1px solid #e4b84f;border-radius:8px;padding:10px 12px;font-weight:bold;cursor:pointer}.favorite.saved{background:#eaf2ff;color:#123765;border-color:#8db5e5}
+    .follow{margin:12px 7px 0 0;background:#eaf7f1;color:#176044;border:1px solid #9bd2b8;border-radius:8px;padding:10px 12px;font-weight:bold;cursor:pointer}.follow.following{background:#176044;color:white;border-color:#176044}.updates{background:#fff;border:1px solid #e1e7ef;border-radius:15px;padding:20px}.updates-list{display:grid;gap:12px}.update-item{border:1px solid #e1e7ef;border-radius:12px;padding:14px;background:#f9fbfe}.update-item h3{margin:0 0 6px;color:#12365e;font-size:17px}.update-item p{margin:0;color:#52647b;line-height:1.5}.update-item img{width:100%;max-height:220px;object-fit:cover;border-radius:9px;margin-top:10px}.update-date{font-size:12px;color:#7b8798;margin-bottom:7px}
     .live{background:#0b2443;color:white;border-radius:17px;padding:25px}
     .live h2{color:white}
     .live p{color:#d0dced;line-height:1.6}
@@ -90,6 +91,12 @@
     <div class="directory" id="businessDirectory" aria-live="polite">
       <p class="intro">Cargando negocios aprobados...</p>
     </div>
+  </section>
+
+  <section id="novedades" class="updates">
+    <h2>📰 Novedades de las tiendas que sigues</h2>
+    <p class="intro">Cuando sigas un negocio, sus publicaciones recientes aparecerán aquí al volver a visitar la página.</p>
+    <div id="followedUpdates" class="updates-list"><p class="intro">Todavía no sigues tiendas.</p></div>
   </section>
 
   <section class="live">
@@ -144,6 +151,84 @@
       alert("No pudimos guardar esta tienda en el dispositivo.");
     }
     renderDirectory();
+  }
+
+  const FOLLOWED_STORES_KEY = "impulso_negocios_tiendas_seguidas";
+  let followedStoreIds = [];
+  try {
+    const storedFollows = JSON.parse(localStorage.getItem(FOLLOWED_STORES_KEY) || "[]");
+    if (Array.isArray(storedFollows)) followedStoreIds = storedFollows.map(String);
+  } catch (e) {
+    followedStoreIds = [];
+  }
+
+  function toggleFollowedStore(businessId){
+    const id = String(businessId);
+    followedStoreIds = followedStoreIds.includes(id)
+      ? followedStoreIds.filter(followedId => followedId !== id)
+      : [...followedStoreIds, id];
+    try {
+      localStorage.setItem(FOLLOWED_STORES_KEY, JSON.stringify(followedStoreIds));
+    } catch (e) {
+      alert("No pudimos guardar las tiendas seguidas en este dispositivo.");
+    }
+    renderDirectory();
+    loadFollowedUpdates();
+  }
+
+  async function loadFollowedUpdates(){
+    const container = document.getElementById("followedUpdates");
+    if (!container) return;
+    container.replaceChildren();
+    const followed = approvedBusinesses.filter(b => followedStoreIds.includes(String(b.id)));
+    if (!followed.length) {
+      const empty = document.createElement("p");
+      empty.className = "intro";
+      empty.textContent = "Todavía no sigues tiendas. Pulsa «Seguir tienda» en un negocio para ver aquí sus novedades.";
+      container.appendChild(empty);
+      return;
+    }
+    const {data, error} = await db.from("business_posts")
+      .select("id,business_id,content,image_url,created_at")
+      .in("business_id", followed.map(b => b.id))
+      .order("created_at", {ascending:false})
+      .limit(20);
+    if (error) {
+      const message = document.createElement("p");
+      message.className = "intro";
+      message.textContent = "No pudimos cargar las novedades en este momento.";
+      container.appendChild(message);
+      console.error("Error al cargar novedades de tiendas seguidas:", error);
+      return;
+    }
+    if (!data || !data.length) {
+      const empty = document.createElement("p");
+      empty.className = "intro";
+      empty.textContent = "Las tiendas que sigues todavía no tienen publicaciones nuevas.";
+      container.appendChild(empty);
+      return;
+    }
+    const businessNames = new Map(followed.map(b => [String(b.id), b.name]));
+    data.forEach(post => {
+      const item = document.createElement("article");
+      item.className = "update-item";
+      const name = document.createElement("h3");
+      name.textContent = businessNames.get(String(post.business_id)) || "Negocio";
+      const date = document.createElement("div");
+      date.className = "update-date";
+      date.textContent = post.created_at ? new Date(post.created_at).toLocaleString("es-HN") : "";
+      const message = document.createElement("p");
+      message.textContent = post.content || "";
+      item.append(name,date,message);
+      if (post.image_url) {
+        const img = document.createElement("img");
+        img.src = post.image_url;
+        img.alt = "Publicación de " + name.textContent;
+        img.loading = "lazy";
+        item.appendChild(img);
+      }
+      container.appendChild(item);
+    });
   }
   const directorySearch = document.getElementById("directorySearch");
   const categoryFilter = document.getElementById("categoryFilter");
@@ -219,12 +304,19 @@
       favorite.setAttribute("aria-pressed", String(isSaved));
       favorite.textContent = isSaved ? "♥ Tienda guardada" : "♡ Guardar tienda";
       favorite.addEventListener("click", () => toggleSavedStore(business.id));
+      const follow = document.createElement("button");
+      const isFollowing = followedStoreIds.includes(String(business.id));
+      follow.className = "follow" + (isFollowing ? " following" : "");
+      follow.type = "button";
+      follow.setAttribute("aria-pressed", String(isFollowing));
+      follow.textContent = isFollowing ? "✓ Siguiendo tienda" : "+ Seguir tienda";
+      follow.addEventListener("click", () => toggleFollowedStore(business.id));
       const share = document.createElement("button");
       share.className = "share";
       share.type = "button";
       share.textContent = "Compartir negocio";
       share.addEventListener("click", () => shareStore(business.name));
-      body.append(tag,title,details,favorite,storeLink,share);
+      body.append(tag,title,details,favorite,follow,storeLink,share);
       article.append(art,body);
       directory.appendChild(article);
     });
@@ -242,6 +334,7 @@
       approvedBusinesses = data || [];
       updateCategoryOptions();
       renderDirectory();
+      loadFollowedUpdates();
     } catch(error) {
       directory.replaceChildren();
       directoryCount.textContent = "No disponible";

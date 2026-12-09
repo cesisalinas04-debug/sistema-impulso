@@ -155,15 +155,15 @@ form.addEventListener("submit",async function(event){
   const email=document.getElementById("email").value.trim();
   const password=document.getElementById("password").value;
 
-  let authData;
-  const {data:newAccount,error:signUpError}=await db.auth.signUp({email,password});
+  // Primero intenta iniciar sesión: así un usuario que ya confirmó su correo
+  // puede completar el registro sin volver a crear su cuenta.
+  let {data:authData,error:loginError}=await db.auth.signInWithPassword({email,password});
 
-  if(signUpError){
-   // Si la cuenta ya existe, permite continuar iniciando sesión.
-   const {data:loginData,error:loginError}=await db.auth.signInWithPassword({email,password});
-   if(loginError) throw new Error("No se pudo crear o iniciar sesión. Si ya tienes una cuenta, confirma tu correo y vuelve a intentarlo. "+loginError.message);
-   authData=loginData;
-  }else{
+  if(loginError){
+   const {data:newAccount,error:signUpError}=await db.auth.signUp({email,password});
+   if(signUpError){
+    throw new Error("No se pudo iniciar sesión ni crear la cuenta. Revisa el correo y la contraseña. "+signUpError.message);
+   }
    authData=newAccount;
   }
 

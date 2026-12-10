@@ -52,6 +52,16 @@ footer{text-align:center;color:#7b8798;font-size:12px;padding:22px}
 .review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .review-actions button{width:auto;margin:0;padding:9px 12px;font-size:13px}
 .review-actions .reject{background:#8d3030}
+#subscriptionList{display:grid;gap:12px;margin-top:12px}
+.subscription-item{background:#fff;border:1px solid #e5eaf1;border-radius:14px;padding:16px}
+.subscription-item strong{display:block;color:#12365e;font-size:16px;margin-bottom:6px}
+.subscription-meta{color:#64748b;font-size:13px;line-height:1.6}
+.subscription-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.subscription-actions button{width:auto;margin:0;padding:10px 13px;font-size:13px}
+.subscription-actions .pause{background:#8d3030}
+.subscription-status{display:inline-block;margin-top:8px;padding:5px 9px;border-radius:20px;background:#fff4d6;color:#805b00;font-size:12px;font-weight:700}
+.subscription-status.active{background:#e5f7ec;color:#176b39}
+.subscription-status.expired,.subscription-status.cancelled{background:#fde8e8;color:#9b1c1c}
 #dashboard{display:none}
 .small-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}
 @media(max-width:600px){h1{font-size:23px}.login-card{margin:28px auto;padding:20px}}
@@ -120,7 +130,7 @@ footer{text-align:center;color:#7b8798;font-size:12px;padding:22px}
 <div class="card">
 <div class="symbol">💳</div>
 <div class="metric-label">Suscripciones activas</div>
-<div class="metric">—</div>
+<div class="metric" id="activeSubscriptionCount">Cargando...</div>
 </div>
 
 </div>
@@ -129,6 +139,10 @@ footer{text-align:center;color:#7b8798;font-size:12px;padding:22px}
 
 <h2 class="section-title">Negocios registrados</h2>
 <div id="businessList" aria-live="polite"><div class="empty-list">Cargando negocios...</div></div>
+
+<h2 class="section-title">Suscripciones de negocios</h2>
+<p class="intro">Cada mini tienda cuesta US$15 al mes. No hay período de prueba ni cobros automáticos. Activa una suscripción únicamente después de confirmar el pago.</p>
+<div id="subscriptionList" aria-live="polite"><div class="empty-list">Cargando suscripciones...</div></div>
 
 <h2 class="section-title">Herramientas de administración</h2>
 
@@ -267,7 +281,230 @@ async function updateBusinessStatus(id, status, name) {
   }
   dashboardMessage.textContent = status === 'approved' ? 'Negocio aprobado correctamente.' : 'El negocio quedó marcado como rechazado.';
   dashboardMessage.className = 'message info';
+  await Promise.all([loadDashboardCounts(), loadBusinesses(), loadSubscriptions()]);
+}
+
+function subscriptionStatusLabel(status) {
+  const labels = { pending: 'Pendiente de pago', active: 'Activa', past_due: 'Pago pendiente', cancelled: 'Cancelada', expired: 'Pausada', trial: 'Prueba antigua' };
+  return labels[status] || status || 'Sin estado';
+}
+
+async function loadSubscriptions() {
+  const list = document.getElementById('subscriptionList');
+  list.replaceChildren();
+  const loading = document.createElement('div');
+  loading.className = 'empty-list';
+  loading.textContent = 'Cargando suscripciones...';
+  list.appendChild(loading);
+
+  const { data, error } = await supabase
+    .from('business_subscriptions')
+    .select('id,business_id,owner_user_id,amount,currency,status,current_period_start,current_period_end,admin_note,businesses(name,city,contact)')
+    .order('created_at', { ascending: false });
+
+  list.replaceChildren();
+  if (error) {
+    const item = document.createElement('div');
+    item.className = 'empty-list';
+    item.textContent = 'No se pudieron cargar las suscripciones: ' + error.message;
+    list.appendChild(item);
+    return;
+  }
+  if (!data || !data.length) {
+    const item = document.createElement('div');
+    item.className = 'empty-list';
+    item.textContent = 'Todavía no hay suscripciones registradas.';
+    list.appendChild(item);
+    return;
+  }
+
+  data.forEach((sub) => {
+    const business = sub.businesses || {};
+    const item = document.createElement('article');
+    item.className = 'subscription-item';
+    const name = document.createElement('strong');
+    name.textContent = business.name || 'Negocio';
+    const meta = document.createElement('div');
+    meta.className = 'subscription-meta';
+    const endDate = sub.current_period_end ? new Date(sub.current_period_end).toLocaleDateString('es-HN') : 'Sin fecha de vencimiento';
+    meta.textContent = (business.city || 'Ciudad no indicada') + ' · ' + (business.contact || 'Sin contacto') + ' · US
+  businessCount.textContent = 'Cargando...';
+  miniStoreCount.textContent = 'Cargando...';
+  document.getElementById('pendingCount').textContent = 'Cargando...';
+  document.getElementById('activeSubscriptionCount').textContent = 'Cargando...';
+  dashboardMessage.className = 'message';
+
+  const [businessResult, storeResult, pendingResult, activeSubResult] = await Promise.all([
+    supabase.from('businesses').select('id', { count: 'exact', head: true }),
+    supabase.from('mini_stores').select('id', { count: 'exact', head: true }),
+    supabase.from('businesses').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+    supabase.from('business_subscriptions').select('id', { count: 'exact', head: true }).eq('status', 'active')
+  ]);
+
+  if (businessResult.error) {
+    businessCount.textContent = 'Error';
+    dashboardMessage.textContent =
+      'No se pudo consultar el número de negocios: ' + businessResult.error.message;
+    dashboardMessage.className = 'message error';
+  } else {
+    businessCount.textContent = businessResult.count ?? 0;
+  }
+
+  if (storeResult.error) {
+    miniStoreCount.textContent = 'Error';
+    const previousMessage = dashboardMessage.textContent;
+    dashboardMessage.textContent =
+      (previousMessage ? previousMessage + ' | ' : '') +
+      'No se pudo consultar el número de mini tiendas: ' +
+      storeResult.error.message;
+    dashboardMessage.className = 'message error';
+  } else {
+    miniStoreCount.textContent = storeResult.count ?? 0;
+  }
+
+  document.getElementById('pendingCount').textContent = pendingResult.error ? 'Error' : (pendingResult.count ?? 0);
+  document.getElementById('activeSubscriptionCount').textContent = activeSubResult.error ? 'Error' : (activeSubResult.count ?? 0);
+  console.log('Negocios pendientes:', pendingResult.count, pendingResult.error);
+  console.log('Negocios registrados:', businessResult.count, businessResult.error);
+  console.log('Mini tiendas:', storeResult.count, storeResult.error);
+}
+
+async function verifyOwner() {
+  const { data: { session }, error: sessionError } =
+    await supabase.auth.getSession();
+
+  if (sessionError || !session) {
+    showLogin();
+    return;
+  }
+
+  const { data, error } = await supabase.rpc('is_platform_owner');
+
+  if (error || data !== true) {
+    await supabase.auth.signOut();
+    showLogin();
+    showMessage('Esta cuenta no tiene permiso de propietaria. Usa la cuenta administradora autorizada.');
+    return;
+  }
+
+  showDashboard();
   await Promise.all([loadDashboardCounts(), loadBusinesses()]);
+}
+
+loginForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  loginButton.disabled = true;
+  loginButton.textContent = 'Verificando…';
+  loginMessage.className = 'message';
+
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    showMessage('No se pudo iniciar sesión. Revisa el correo y la contraseña e inténtalo de nuevo.');
+    loginButton.disabled = false;
+    loginButton.textContent = 'Iniciar sesión';
+    return;
+  }
+
+  await verifyOwner();
+
+  loginButton.disabled = false;
+  loginButton.textContent = 'Iniciar sesión';
+});
+
+document.getElementById('logoutButton').addEventListener('click', async () => {
+  await supabase.auth.signOut();
+  showLogin();
+  showMessage('Has cerrado sesión correctamente.', 'info');
+});
+
+supabase.auth.onAuthStateChange((_event, session) => {
+  if (!session) showLogin();
+});
+
+verifyOwner();
+</script>
+
+</body>
+</html>
+ + Number(sub.amount).toFixed(2) + ' / mes · Vence: ' + endDate;
+    const status = document.createElement('span');
+    status.className = 'subscription-status ' + (sub.status || '');
+    status.textContent = subscriptionStatusLabel(sub.status);
+    item.append(name, meta, status);
+
+    if (sub.admin_note) {
+      const note = document.createElement('div');
+      note.className = 'subscription-meta';
+      note.style.marginTop = '7px';
+      note.textContent = 'Nota: ' + sub.admin_note;
+      item.appendChild(note);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'subscription-actions';
+    const activate = document.createElement('button');
+    activate.type = 'button';
+    activate.textContent = sub.status === 'active' ? 'Renovar 1 mes' : 'Confirmé el pago · Activar 1 mes';
+    activate.addEventListener('click', () => activateSubscription(sub));
+    actions.appendChild(activate);
+
+    if (sub.status === 'active' || sub.status === 'trial') {
+      const pause = document.createElement('button');
+      pause.type = 'button';
+      pause.className = 'pause';
+      pause.textContent = 'Pausar tienda';
+      pause.addEventListener('click', () => pauseSubscription(sub));
+      actions.appendChild(pause);
+    }
+    item.appendChild(actions);
+    list.appendChild(item);
+  });
+}
+
+async function activateSubscription(sub) {
+  const businessName = sub.businesses?.name || 'este negocio';
+  if (!confirm('Confirma que ya recibiste los US$15 de ' + businessName + '. Al aceptar, activarás un mes de servicio.')) return;
+  const now = new Date();
+  const currentEnd = sub.current_period_end ? new Date(sub.current_period_end) : null;
+  const periodStart = currentEnd && currentEnd > now ? currentEnd : now;
+  const periodEnd = new Date(periodStart);
+  periodEnd.setMonth(periodEnd.getMonth() + 1);
+
+  const { error } = await supabase.from('business_subscriptions').update({
+    status: 'active',
+    started_at: sub.started_at || now.toISOString(),
+    current_period_start: periodStart.toISOString(),
+    current_period_end: periodEnd.toISOString(),
+    trial_ends_at: null,
+    admin_note: 'Pago confirmado manualmente por la propietaria.'
+  }).eq('id', sub.id);
+
+  const msg = document.getElementById('dashboardMessage');
+  msg.textContent = error ? 'No se pudo activar: ' + error.message : 'Suscripción activada por un mes para ' + businessName + '.';
+  msg.className = 'message ' + (error ? 'error' : 'info');
+  if (!error) await Promise.all([loadSubscriptions(), loadDashboardCounts()]);
+}
+
+async function pauseSubscription(sub) {
+  const businessName = sub.businesses?.name || 'este negocio';
+  if (!confirm('¿Deseas pausar la suscripción de ' + businessName + '? No se borrarán sus productos ni sus datos.')) return;
+  const { error } = await supabase.from('business_subscriptions').update({
+    status: 'expired',
+    admin_note: 'Suscripción pausada por la propietaria. Los datos del negocio se conservan.'
+  }).eq('id', sub.id);
+
+  const msg = document.getElementById('dashboardMessage');
+  msg.textContent = error ? 'No se pudo pausar: ' + error.message : 'Suscripción pausada. La información del negocio se conserva.';
+  msg.className = 'message ' + (error ? 'error' : 'info');
+  if (!error) await Promise.all([loadSubscriptions(), loadDashboardCounts()]);
 }
 
 async function loadDashboardCounts() {

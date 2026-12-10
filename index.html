@@ -43,6 +43,12 @@
     .live{background:#0b2443;color:white;border-radius:17px;padding:25px}
     .live h2{color:white}
     .live p{color:#d0dced;line-height:1.6}
+    .live-streams{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+    .live-card{background:#fff;color:#17243a;border-radius:12px;padding:16px;border:1px solid #dce5ef}
+    .live-card strong{display:block;color:#12365e;font-size:16px;margin-bottom:6px}
+    .live-card p{color:#607086;margin:6px 0 12px;font-size:14px}
+    .live-open{display:inline-block;background:#e4b84f;color:#071a35;text-decoration:none;font-weight:bold;padding:10px 14px;border-radius:8px}
+    .live-empty{color:#d0dced!important}.live-note{font-size:12px;color:#b9c7d9!important;margin-top:15px}
     .pill{display:inline-block;color:#ffe3a0;border:1px solid #b88c32;border-radius:30px;padding:6px 11px;font-size:12px;font-weight:bold}
     .note{font-size:12px;color:#718096;line-height:1.5}
     footer{text-align:center;background:#06152c;color:#b9c7d9;padding:24px 16px;border-top:3px solid var(--gold);font-size:13px}
@@ -100,10 +106,12 @@
     <div id="followedUpdates" class="updates-list"><p class="intro">Todavía no sigues tiendas.</p></div>
   </section>
 
-  <section class="live">
-    <span class="pill">FUNCIONALIDAD PLANIFICADA</span>
-    <h2>Conecta con tus clientes en vivo</h2>
-    <p>Las transmisiones en vivo formarán parte de Impulso Negocios. Para habilitarlas será necesario integrar un servicio de video; esta demostración todavía no transmite video.</p>
+  <section class="live" id="live">
+    <span class="pill">🔴 LIVE · TIKTOK · YOUTUBE · FACEBOOK</span>
+    <h2>Negocios transmitiendo en vivo</h2>
+    <p>Encuentra transmisiones de los negocios de IMPULSO NEGOCIOS. Cada vendedor puede compartir su directo de TikTok, YouTube o Facebook.</p>
+    <div id="liveStreams" class="live-streams"><p class="live-empty">Buscando transmisiones disponibles...</p></div>
+    <p class="live-note">Las transmisiones se abren en la plataforma de origen. La disponibilidad depende de los permisos y opciones de inserción de cada red social.</p>
   </section>
 
   <section id="suscripcion" class="card">
@@ -337,6 +345,17 @@
     });
   }
 
+
+  async function loadLiveStreams(){
+    const box=document.getElementById("liveStreams");if(!box)return;
+    const {data,error}=await db.from("business_live_streams").select("business_id,platform,stream_url,title,updated_at").eq("is_live",true).order("updated_at",{ascending:false});
+    box.replaceChildren();
+    if(error){const p=document.createElement("p");p.className="live-empty";p.textContent="No pudimos cargar las transmisiones ahora mismo.";box.append(p);console.error("Error al cargar LIVE:",error);return;}
+    const visible=(data||[]).filter(row=>approvedBusinesses.some(b=>String(b.id)===String(row.business_id)));
+    if(!visible.length){const p=document.createElement("p");p.className="live-empty";p.textContent="Todavía no hay negocios transmitiendo. ¡Vuelve pronto!";box.append(p);return;}
+    const labels={tiktok:"TikTok LIVE",youtube:"YouTube LIVE",facebook:"Facebook LIVE"};
+    visible.forEach(row=>{const business=approvedBusinesses.find(b=>String(b.id)===String(row.business_id));const card=document.createElement("article");card.className="live-card";const name=document.createElement("strong");name.textContent="🔴 "+(business?.name||"Negocio");const platform=document.createElement("p");platform.textContent=labels[row.platform]||"Transmisión en vivo";const title=document.createElement("p");title.textContent=row.title||"Estamos en vivo";const link=document.createElement("a");link.className="live-open";link.href=row.stream_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Ver transmisión";card.append(name,platform,title,link);box.append(card);});
+  }
   async function loadApprovedBusinesses(){
     const directory = document.getElementById("businessDirectory");
     try {
@@ -356,6 +375,7 @@
       updateCategoryOptions();
       renderDirectory();
       loadFollowedUpdates();
+      await loadLiveStreams();
     } catch(error) {
       directory.replaceChildren();
       directoryCount.textContent = "No disponible";

@@ -341,10 +341,7 @@
     const directory = document.getElementById("businessDirectory");
     try {
       const {data, error} = await db
-        .from("businesses")
-        .select("id,name,description,category,city,status,logo_url")
-        .eq("status","approved")
-        .order("created_at", {ascending:false});
+        .rpc("get_public_business_directory");
       if(error) throw error;
       approvedBusinesses = data || [];
       const {data:{user}} = await db.auth.getUser();

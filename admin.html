@@ -299,7 +299,7 @@ async function loadSubscriptions() {
 
   const { data, error } = await supabase
     .from('business_subscriptions')
-    .select('id,business_id,owner_user_id,amount,currency,status,current_period_start,current_period_end,admin_note,businesses(name,city,contact)')
+    .select('id,business_id,owner_user_id,amount,currency,status,started_at,current_period_start,current_period_end,admin_note,businesses(name,city,contact)')
     .order('created_at', { ascending: false });
 
   list.replaceChildren();
@@ -388,7 +388,7 @@ async function verifyOwner() {
   }
 
   showDashboard();
-  await Promise.all([loadDashboardCounts(), loadBusinesses()]);
+  await Promise.all([loadDashboardCounts(), loadBusinesses(), loadSubscriptions()]);
 }
 
 loginForm.addEventListener('submit', async (event) => {

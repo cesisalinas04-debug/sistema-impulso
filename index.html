@@ -109,9 +109,9 @@
   <section class="live" id="live">
     <span class="pill">🔴 LIVE · TIKTOK · YOUTUBE · FACEBOOK</span>
     <h2>Negocios transmitiendo en vivo</h2>
-    <p>Encuentra transmisiones de los negocios de IMPULSO NEGOCIOS. Cada vendedor puede compartir su directo de TikTok, YouTube o Facebook.</p>
+    <p>Encuentra transmisiones de los negocios de IMPULSO NEGOCIOS. Puedes ver aquí los directos propios y abrir los enlaces compartidos desde TikTok, YouTube o Facebook.</p>
     <div id="liveStreams" class="live-streams"><p class="live-empty">Buscando transmisiones disponibles...</p></div>
-    <p class="live-note">Las transmisiones se abren en la plataforma de origen. La disponibilidad depende de los permisos y opciones de inserción de cada red social.</p>
+    <p class="live-note">Los LIVE propios se reproducen aquí mismo. Los enlaces de TikTok, YouTube y Facebook se abren en su plataforma original.</p>
   </section>
 
   <section id="suscripcion" class="card">
@@ -346,6 +346,37 @@
   }
 
 
+  let impulsoViewerRoom=null;
+  async function openImpulsoLive(businessId,title,businessName){
+    if(impulsoViewerRoom){await impulsoViewerRoom.disconnect();impulsoViewerRoom=null;}
+    const overlay=document.createElement("div");
+    overlay.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(3,12,28,.94);display:flex;align-items:center;justify-content:center;padding:16px";
+    const panel=document.createElement("section");
+    panel.style.cssText="width:min(900px,100%);background:#fff;color:#10213c;border-radius:18px;padding:16px;max-height:95vh;overflow:auto";
+    const heading=document.createElement("h2");heading.textContent="🔴 "+businessName+" · "+title;
+    const close=document.createElement("button");close.type="button";close.textContent="Cerrar LIVE";close.style.cssText="float:right;padding:10px 14px;border:0;border-radius:9px;background:#10213c;color:#fff";
+    const status=document.createElement("p");status.textContent="Conectando con la transmisión...";
+    const stage=document.createElement("div");stage.style.cssText="background:#06152b;border-radius:12px;min-height:220px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;overflow:hidden";
+    panel.append(close,heading,status,stage);overlay.append(panel);document.body.append(overlay);
+    const cleanup=async()=>{if(impulsoViewerRoom){await impulsoViewerRoom.disconnect();impulsoViewerRoom=null;}overlay.remove();};
+    close.addEventListener("click",cleanup);
+    try{
+      const response=await fetch(SUPABASE_URL+"/functions/v1/livekit-viewer-token",{
+        method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},
+        body:JSON.stringify({business_id:businessId})
+      });
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(data.error||"No se pudo abrir este LIVE.");
+      const livekit=await import("https://cdn.jsdelivr.net/npm/livekit-client@2.15.6/+esm");
+      const room=new livekit.Room({adaptiveStream:true,dynacast:true});
+      impulsoViewerRoom=room;
+      room.on(livekit.RoomEvent.TrackSubscribed,(track)=>{const element=track.attach();if(track.kind==="video"){element.style.cssText="width:100%;max-height:70vh;object-fit:contain";}stage.append(element);status.textContent="Estás viendo el LIVE de "+businessName+". Usa el volumen de tu dispositivo.";});
+      room.on(livekit.RoomEvent.Disconnected,()=>{status.textContent="La transmisión terminó.";});
+      await room.connect(data.server_url,data.participant_token);
+      status.textContent="Conectada. Esperando imagen y sonido del vendedor...";
+    }catch(error){status.textContent=error.message||"No se pudo conectar al LIVE.";}
+  }
+
   async function loadLiveStreams(){
     const box=document.getElementById("liveStreams");if(!box)return;
     const {data,error}=await db.from("business_live_streams").select("business_id,platform,stream_url,title,updated_at").eq("is_live",true).order("updated_at",{ascending:false});
@@ -353,8 +384,19 @@
     if(error){const p=document.createElement("p");p.className="live-empty";p.textContent="No pudimos cargar las transmisiones ahora mismo.";box.append(p);console.error("Error al cargar LIVE:",error);return;}
     const visible=(data||[]).filter(row=>approvedBusinesses.some(b=>String(b.id)===String(row.business_id)));
     if(!visible.length){const p=document.createElement("p");p.className="live-empty";p.textContent="Todavía no hay negocios transmitiendo. ¡Vuelve pronto!";box.append(p);return;}
-    const labels={tiktok:"TikTok LIVE",youtube:"YouTube LIVE",facebook:"Facebook LIVE"};
-    visible.forEach(row=>{const business=approvedBusinesses.find(b=>String(b.id)===String(row.business_id));const card=document.createElement("article");card.className="live-card";const name=document.createElement("strong");name.textContent="🔴 "+(business?.name||"Negocio");const platform=document.createElement("p");platform.textContent=labels[row.platform]||"Transmisión en vivo";const title=document.createElement("p");title.textContent=row.title||"Estamos en vivo";const link=document.createElement("a");link.className="live-open";link.href=row.stream_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Ver transmisión";card.append(name,platform,title,link);box.append(card);});
+    const labels={tiktok:"TikTok LIVE",youtube:"YouTube LIVE",facebook:"Facebook LIVE",impulso:"LIVE dentro de IMPULSO NEGOCIOS"};
+    visible.forEach(row=>{
+      const business=approvedBusinesses.find(b=>String(b.id)===String(row.business_id));
+      const card=document.createElement("article");card.className="live-card";
+      const name=document.createElement("strong");name.textContent="🔴 "+(business?.name||"Negocio");
+      const platform=document.createElement("p");platform.textContent=labels[row.platform]||"Transmisión en vivo";
+      const title=document.createElement("p");title.textContent=row.title||"Estamos en vivo";
+      const action=document.createElement(row.platform==="impulso"?"button":"a");
+      action.className="live-open";action.textContent=row.platform==="impulso"?"Ver LIVE aquí":"Ver transmisión";
+      if(row.platform==="impulso"){action.type="button";action.addEventListener("click",()=>openImpulsoLive(row.business_id,row.title||"Estamos en vivo",business?.name||"Negocio"));}
+      else{action.href=row.stream_url;action.target="_blank";action.rel="noopener noreferrer";}
+      card.append(name,platform,title,action);box.append(card);
+    });
   }
   async function loadApprovedBusinesses(){
     const directory = document.getElementById("businessDirectory");

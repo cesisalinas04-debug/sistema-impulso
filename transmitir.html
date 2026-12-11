@@ -10,7 +10,9 @@ const SUPABASE_URL="https://zuwtgglbjxxozhypxucr.supabase.co",SUPABASE_KEY="sb_p
 const businessId=new URLSearchParams(location.search).get("negocio"),loginPanel=document.getElementById("loginPanel"),hostPanel=document.getElementById("hostPanel"),statusBox=document.getElementById("status"),preview=document.getElementById("preview");
 let liveRoom=null,localStream=null,livekit=null,filteredStream=null,filterCanvas=null,filterFrame=null,filterSource=null;
 function message(t){statusBox.textContent=t}
-function filterValue(){const f=document.getElementById("filterSelect").value;return ({none:"none",warm:"sepia(18%) saturate(1.18) hue-rotate(-8deg)",bw:"grayscale(1)",sepia:"sepia(1)",bright:"brightness(1.15) saturate(1.25)"})[f]||"none"}\nfunction stopFilter(){if(filterFrame)cancelAnimationFrame(filterFrame);filterFrame=null;if(filteredStream){filteredStream.getTracks().forEach(t=>t.stop());filteredStream=null}if(filterSource){filterSource.pause();filterSource.srcObject=null;filterSource=null}filterCanvas=null}\nfunction loginMessage(t){const m=document.getElementById("loginMsg");m.textContent=t;m.classList.remove("hidden")}
+function filterValue(){const f=document.getElementById("filterSelect").value;return ({none:"none",warm:"sepia(18%) saturate(1.18) hue-rotate(-8deg)",bw:"grayscale(1)",sepia:"sepia(1)",bright:"brightness(1.15) saturate(1.25)"})[f]||"none"}
+function stopFilter(){if(filterFrame)cancelAnimationFrame(filterFrame);filterFrame=null;if(filteredStream){filteredStream.getTracks().forEach(t=>t.stop());filteredStream=null}if(filterSource){filterSource.pause();filterSource.srcObject=null;filterSource=null}filterCanvas=null}
+function loginMessage(t){const m=document.getElementById("loginMsg");m.textContent=t;m.classList.remove("hidden")}
 async function setup(){
  if(!businessId){loginMessage("Falta identificar el negocio en el enlace.");return}
  const {data:{session}}=await db.auth.getSession();if(!session){loginPanel.classList.remove("hidden");return}

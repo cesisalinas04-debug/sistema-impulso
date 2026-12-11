@@ -10,7 +10,7 @@
 <section class="panel"><h2>Publicaciones diarias</h2><p>Comparte novedades, ofertas y noticias de tu negocio. Los clientes podrán verlas, dar Me gusta y comentar.</p><form id="postForm"><label>¿Qué deseas compartir? *</label><textarea id="postContent" maxlength="1200" required placeholder="Escribe una novedad, promoción o noticia de tu negocio..."></textarea><label>Fotografía de la publicación (opcional)</label><input id="postImage" type="file" accept="image/*"><p class="muted">Elige una fotografía de tu celular. Máximo 5 MB; formatos JPG, PNG, WEBP o GIF.</p><button id="postBtn">Publicar</button></form><div id="postMsg" class="msg"></div><div id="myPosts">Cargando publicaciones...</div></section><section class="panel"><h2>🔴 Transmisiones LIVE</h2><p>Inicia tu directo desde TikTok, YouTube o Facebook y pega aquí el enlace para que aparezca en la sección LIVE de IMPULSO NEGOCIOS.</p><details class="live-help" style="margin:12px 0;padding:12px;border:1px solid #d8deea;border-radius:10px"><summary style="cursor:pointer;font-weight:600">¿Cómo copio el enlace de mi transmisión?</summary><div style="margin-top:10px"><p><strong>TikTok:</strong> inicia tu LIVE y utiliza la opción Compartir para copiar el enlace de la transmisión.</p><p><strong>YouTube:</strong> abre tu transmisión en vivo y pulsa Compartir → Copiar vínculo.</p><p><strong>Facebook:</strong> abre tu video en vivo y selecciona Compartir → Copiar enlace.</p><p>Después vuelve aquí, pega el enlace en «Enlace de tu transmisión» y marca «Estoy transmitiendo ahora» solamente mientras estés en directo. Cuando termines, desmarca esa casilla y guarda de nuevo.</p><p class="muted">Los nombres de los botones pueden variar según la aplicación. La transmisión se verá en su plataforma original al tocar «Ver transmisión» en IMPULSO NEGOCIOS.</p></div></details><form id="liveForm"><label for="livePlatform">¿Dónde estás transmitiendo?</label><select id="livePlatform" required><option value="tiktok">TikTok LIVE</option><option value="youtube">YouTube LIVE</option><option value="facebook">Facebook LIVE</option></select><label for="liveTitle">Título de la transmisión</label><input id="liveTitle" maxlength="120" required placeholder="Ej. En vivo: nuevos celulares y ofertas"><label for="liveUrl">Enlace de tu transmisión</label><input id="liveUrl" type="url" maxlength="1000" required placeholder="Pega aquí el enlace de TikTok, YouTube o Facebook"><label style="display:flex;align-items:center;gap:9px;font-weight:normal"><input id="liveIsOn" type="checkbox" style="width:auto"> Estoy transmitiendo ahora (mostrar en LIVE)</label><button id="liveSaveBtn">Guardar transmisión</button></form><div id="liveMsg" class="msg"></div><div id="liveCurrent" class="muted" style="margin-top:12px">Cargando configuración LIVE...</div></section>
 <section class="panel" id="liveStudio">
 <h2>🎥 Transmitir EN VIVO desde IMPULSO NEGOCIOS</h2>
-<p>Esta opción permite iniciar la transmisión con la cámara y el micrófono directamente desde esta página, sin abrir TikTok, Facebook ni YouTube.</p>
+<p>Inicia un directo con la cámara y el micrófono desde IMPULSO NEGOCIOS. Esta opción funciona además de tus enlaces externos; puedes conservar ambas opciones.</p>
 <div style="background:#f3f6fb;border-radius:12px;padding:12px;margin:12px 0">
  <label for="liveRoomTitle">Título de tu transmisión</label>
  <input id="liveRoomTitle" maxlength="120" placeholder="Ej. Ofertas y productos nuevos">
@@ -60,7 +60,7 @@ async function removeProduct(id,name){if(!confirm('¿Eliminar "'+name+'"?'))retu
 
 async function loadLiveSettings(){
  const box=document.getElementById("liveCurrent");if(!box)return;
- const {data,error}=await db.from("business_live_streams").select("platform,stream_url,title,is_live,updated_at").eq("business_id",businessSelect.value).maybeSingle();
+ const {data,error}=await db.from("business_live_streams").select("platform,stream_url,title,is_live,updated_at").eq("business_id",businessSelect.value).neq("platform","impulso").maybeSingle();
  box.replaceChildren();if(error){box.textContent="No se pudo consultar LIVE: "+error.message;return}
  if(!data){box.textContent="Todavía no has configurado una transmisión.";document.getElementById("liveForm").reset();return}
  document.getElementById("livePlatform").value=data.platform;document.getElementById("liveUrl").value=data.stream_url;document.getElementById("liveTitle").value=data.title||"Estamos en vivo";document.getElementById("liveIsOn").checked=!!data.is_live;
@@ -71,7 +71,7 @@ document.getElementById("liveForm").addEventListener("submit",async e=>{
  e.preventDefault();const btn=document.getElementById("liveSaveBtn"),msg=document.getElementById("liveMsg");btn.disabled=true;
  try{const platform=document.getElementById("livePlatform").value,streamUrl=document.getElementById("liveUrl").value.trim(),title=document.getElementById("liveTitle").value.trim();const parsed=new URL(streamUrl),host=parsed.hostname.toLowerCase().replace(/^www\\./,"");const allowed={tiktok:["tiktok.com"],youtube:["youtube.com","youtu.be"],facebook:["facebook.com","fb.watch"]};
  if(parsed.protocol!=="https:"||!allowed[platform].some(domain=>host===domain||host.endsWith("."+domain)))throw new Error("El enlace debe ser HTTPS y pertenecer a la plataforma seleccionada.");
- const isLive=document.getElementById("liveIsOn").checked;const {error}=await db.from("business_live_streams").upsert({business_id:businessSelect.value,platform,stream_url:streamUrl,title,is_live:isLive,updated_at:new Date().toISOString()},{onConflict:"business_id"});if(error)throw error;
+ const isLive=document.getElementById("liveIsOn").checked;const {error}=await db.from("business_live_streams").upsert({business_id:businessSelect.value,platform,stream_url:streamUrl,title,is_live:isLive,updated_at:new Date().toISOString()},{onConflict:"business_id,platform"});if(error)throw error;
  message(msg,"¡Configuración LIVE guardada! "+(isLive?"Tu enlace está marcado como en vivo.":"Tu enlace quedó guardado y oculto hasta que actives «Estoy transmitiendo ahora»."),true);await loadLiveSettings();
  }catch(error){message(msg,"No se pudo guardar LIVE: "+error.message,false)}finally{btn.disabled=false}
 });
@@ -107,7 +107,7 @@ document.getElementById("startLiveKitBtn").addEventListener("click",async()=>{
    title:(document.getElementById("liveRoomTitle").value||"Estamos en vivo").trim(),
    is_live:true,
    updated_at:new Date().toISOString()
-  },{onConflict:"business_id"});
+  },{onConflict:"business_id,platform"});
   if(publishError){await room.disconnect();throw new Error("La cámara se conectó, pero no se pudo publicar el LIVE en el directorio: "+publishError.message);}
   impulsoLiveRoom=room;
   startBtn.disabled=true;stopBtn.disabled=false;

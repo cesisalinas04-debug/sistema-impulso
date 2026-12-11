@@ -28,11 +28,15 @@ document.getElementById("startBtn").addEventListener("click",async()=>{
  const btn=document.getElementById("startBtn");btn.disabled=true;message("Solicitando permiso para usar cámara y micrófono...");
  try{
  const data=await requestHostToken();
- localStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:true});preview.srcObject=localStream;
+ localStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:true});
+ filterSource=document.createElement("video");filterSource.autoplay=true;filterSource.muted=true;filterSource.playsInline=true;filterSource.srcObject=localStream;await filterSource.play();
+ filterCanvas=document.createElement("canvas");const settings=localStream.getVideoTracks()[0].getSettings();filterCanvas.width=settings.width||1280;filterCanvas.height=settings.height||720;const ctx=filterCanvas.getContext("2d");
+ const drawFilter=()=>{if(filterSource&&filterSource.readyState>=2){ctx.save();ctx.translate(filterCanvas.width,0);ctx.scale(-1,1);ctx.filter=filterValue();ctx.drawImage(filterSource,0,0,filterCanvas.width,filterCanvas.height);ctx.restore()}filterFrame=requestAnimationFrame(drawFilter)};drawFilter();
+ if(filterCanvas.captureStream){filteredStream=filterCanvas.captureStream(24);preview.srcObject=filteredStream;}else{preview.srcObject=localStream;}
  livekit=await import("https://cdn.jsdelivr.net/npm/livekit-client@2.15.6/+esm");
  liveRoom=new livekit.Room({adaptiveStream:true,dynacast:true});
  await liveRoom.connect(data.server_url,data.participant_token);
- for(const track of localStream.getTracks()){if(track.kind==="video")await liveRoom.localParticipant.publishTrack(track);else if(track.kind==="audio")await liveRoom.localParticipant.publishTrack(track)}
+ const outgoingVideo=(filteredStream||localStream).getVideoTracks()[0];if(outgoingVideo)await liveRoom.localParticipant.publishTrack(outgoingVideo);for(const track of localStream.getAudioTracks())await liveRoom.localParticipant.publishTrack(track);
  const title=document.getElementById("liveTitle").value.trim()||"Estamos en vivo";
  const {error}=await db.from("business_live_streams").upsert({business_id:businessId,platform:"impulso",stream_url:"",title,is_live:true,updated_at:new Date().toISOString()},{onConflict:"business_id,platform"});
  if(error)throw new Error("La transmisión conectó, pero no se pudo anunciar en el directorio: "+error.message);
@@ -41,7 +45,7 @@ document.getElementById("startBtn").addEventListener("click",async()=>{
 });
 document.getElementById("stopBtn").addEventListener("click",async()=>{
  const btn=document.getElementById("stopBtn");btn.disabled=true;
- try{if(liveRoom){await liveRoom.disconnect();liveRoom=null}if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}preview.srcObject=null;
+ try{if(liveRoom){await liveRoom.disconnect();liveRoom=null}stopFilter();if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}preview.srcObject=null;
  const {error}=await db.from("business_live_streams").update({is_live:false,updated_at:new Date().toISOString()}).eq("business_id",businessId).eq("platform","impulso");if(error)throw error;
  btn.classList.add("hidden");document.getElementById("startBtn").classList.remove("hidden");document.getElementById("startBtn").disabled=false;message("La transmisión terminó. ¡Gracias por transmitir!");
  }catch(err){message("Se cerró la cámara, pero no se pudo actualizar el estado del LIVE. Recarga la página.");}finally{btn.disabled=false}

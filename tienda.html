@@ -19,7 +19,7 @@
  <button type="button" id="startLiveKitBtn">🔴 Iniciar mi LIVE aquí</button>
  <button type="button" id="stopLiveKitBtn" class="danger" disabled>Terminar transmisión</button>
 </div>
-<p class="muted">Necesitarás permitir el uso de la cámara y el micrófono cuando el navegador lo solicite. La transmisión real se activará cuando estén configuradas las claves privadas de LiveKit en Supabase.</p>
+<p class="muted">Necesitarás permitir el uso de la cámara y el micrófono cuando el navegador lo solicite. Para activar el LIVE real, el servicio LiveKit debe tener configuradas sus claves privadas en Supabase. Los clientes podrán verlo desde la sección LIVE.</p>
 </section>
 <div class="panel"><button id="logoutBtn" class="danger">Cerrar sesión</button></div></section></main><footer>© 2026 IMPULSO NEGOCIOS</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
@@ -100,9 +100,18 @@ document.getElementById("startLiveKitBtn").addEventListener("click",async()=>{
   for(const track of tracks)await room.localParticipant.publishTrack(track);
   const camera=tracks.find(t=>t.kind==="video");
   if(camera){camera.attach(video);video.style.display="block";}
+  const {error:publishError}=await db.from("business_live_streams").upsert({
+   business_id:businessSelect.value,
+   platform:"impulso",
+   stream_url:"livekit://"+tokenData.room_name,
+   title:(document.getElementById("liveRoomTitle").value||"Estamos en vivo").trim(),
+   is_live:true,
+   updated_at:new Date().toISOString()
+  },{onConflict:"business_id"});
+  if(publishError){await room.disconnect();throw new Error("La cámara se conectó, pero no se pudo publicar el LIVE en el directorio: "+publishError.message);}
   impulsoLiveRoom=room;
   startBtn.disabled=true;stopBtn.disabled=false;
-  liveStudioMessage("¡Estás conectada al LIVE! Tu cámara y micrófono están activos. Comparte el enlace de la tienda para que te encuentren.",true);
+  liveStudioMessage("¡Tu LIVE está activo dentro de IMPULSO NEGOCIOS! Los clientes ya pueden encontrarlo en la sección LIVE.",true);
  }catch(error){
   liveStudioMessage(error.message||"No se pudo iniciar la transmisión.");
   startBtn.disabled=false;
@@ -111,7 +120,11 @@ document.getElementById("startLiveKitBtn").addEventListener("click",async()=>{
 document.getElementById("stopLiveKitBtn").addEventListener("click",async()=>{
  const startBtn=document.getElementById("startLiveKitBtn"),stopBtn=document.getElementById("stopLiveKitBtn"),video=document.getElementById("liveLocalVideo");
  stopBtn.disabled=true;
- try{if(impulsoLiveRoom){await impulsoLiveRoom.disconnect();impulsoLiveRoom=null;}video.srcObject=null;video.style.display="none";startBtn.disabled=false;liveStudioMessage("La transmisión ha terminado.",true);}
+ try{
+  if(impulsoLiveRoom){await impulsoLiveRoom.disconnect();impulsoLiveRoom=null;}
+  if(businessSelect.value){const {error}=await db.from("business_live_streams").update({is_live:false,updated_at:new Date().toISOString()}).eq("business_id",businessSelect.value).eq("platform","impulso");if(error)throw error;}
+  video.srcObject=null;video.style.display="none";startBtn.disabled=false;liveStudioMessage("La transmisión ha terminado y ya no aparece como LIVE.",true);
+ }
  catch(error){liveStudioMessage("No se pudo cerrar correctamente el LIVE: "+error.message);stopBtn.disabled=false;}
 });
 

@@ -64,7 +64,7 @@ document.getElementById("startBtn").addEventListener("click",async()=>{
  const {error}=await db.from("business_live_streams").upsert({business_id:businessId,platform:"impulso",stream_url:"",title,is_live:true,updated_at:new Date().toISOString()},{onConflict:"business_id,platform"});
  if(error)throw new Error("La transmisión conectó, pero no se pudo anunciar en el directorio: "+error.message);
  document.getElementById("startBtn").classList.add("hidden");document.getElementById("stopBtn").classList.remove("hidden");message("¡Estás en vivo! Tu transmisión aparece en IMPULSO NEGOCIOS."+externalMessage+" Mantén esta página abierta.");
- }catch(err){if(liveRoom){await liveRoom.disconnect();liveRoom=null}stopFilter();if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}preview.srcObject=null;message(err.message||"No se pudo iniciar el LIVE.");btn.disabled=false}
+ }catch(err){if(externalEgressId){try{await manageExternalEgress("stop",[],externalEgressId);externalEgressId=null}catch(stopError){console.error("No se pudo detener retransmisión externa",stopError)}}if(liveRoom){await liveRoom.disconnect();liveRoom=null}stopFilter();if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}preview.srcObject=null;message(err.message||"No se pudo iniciar el LIVE.");btn.disabled=false}
 });
 document.getElementById("stopBtn").addEventListener("click",async()=>{
  const btn=document.getElementById("stopBtn");btn.disabled=true;

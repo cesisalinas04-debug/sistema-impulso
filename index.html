@@ -129,15 +129,12 @@
   const SUPABASE_KEY = "sb_publishable_RDprODytm8SdfOJxtDsE5Q_v5uNy6Ro";
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  async function shareStore(name){
-    const text = "Conoce " + name + " en IMPULSO NEGOCIOS.";
-    if (navigator.share) {
-      try { await navigator.share({title:name, text:text, url:location.href}); }
-      catch(e) {}
-    } else if (navigator.clipboard) {
-      try { await navigator.clipboard.writeText(text + " " + location.href); alert("Texto para compartir copiado."); }
-      catch(e) { alert(text); }
-    } else { alert(text); }
+  async function shareStore(name,businessId){
+    const storeUrl=businessId?new URL("productos.html?negocio="+encodeURIComponent(businessId),location.href).href:location.href;
+    const text="Conoce "+name+" en IMPULSO NEGOCIOS: "+storeUrl;
+    if(navigator.share){try{await navigator.share({title:name,text,url:storeUrl});}catch(e){}}
+    else if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(text);alert("¡Enlace de la mini tienda copiado! Ya puedes compartirlo por WhatsApp o tus redes.");}catch(e){alert(text);}}
+    else{alert(text);}
   }
 
   let approvedBusinesses = [];
@@ -339,7 +336,7 @@
       share.className = "share";
       share.type = "button";
       share.textContent = "Compartir negocio";
-      share.addEventListener("click", () => shareStore(business.name));
+      share.addEventListener("click", () => shareStore(business.name,business.id));
       body.append(tag,title,details,favorite,follow,storeLink,share);
       article.append(art,body);
       directory.appendChild(article);

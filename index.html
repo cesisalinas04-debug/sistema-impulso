@@ -117,7 +117,7 @@
 
   <section id="suscripcion" class="card">
     <h2>Crece con Impulso Negocios</h2>
-    <p class="intro">La suscripción mensual prevista para cada negocio es de <strong>US$15</strong>.</p>
+    <p class="intro">La suscripción mensual de cada negocio es de <strong>US$15</strong>.</p>
     <p class="note">El registro, las mini tiendas, los productos, las publicaciones y los pedidos cuentan con funciones conectadas. Las transmisiones LIVE propias se reproducen dentro de IMPULSO NEGOCIOS. La suscripción cuesta US$15 al mes y su confirmación es manual por ahora; el cobro automático aún no está habilitado.</p>
   </section>
 </main>
@@ -380,7 +380,7 @@
 
   async function loadLiveStreams(){
     const box=document.getElementById("liveStreams");if(!box)return;
-    const {data,error}=await db.from("business_live_streams").select("business_id,platform,stream_url,title,updated_at").eq("is_live",true).order("updated_at",{ascending:false});
+    const {data,error}=await db.from("business_live_streams").select("business_id,platform,stream_url,title,updated_at").eq("is_live",true).neq("platform","tiktok_profile").order("updated_at",{ascending:false});
     box.replaceChildren();
     if(error){const p=document.createElement("p");p.className="live-empty";p.textContent="No pudimos cargar las transmisiones ahora mismo.";box.append(p);console.error("Error al cargar LIVE:",error);return;}
     const visible=(data||[]).filter(row=>approvedBusinesses.some(b=>String(b.id)===String(row.business_id)));

@@ -92,6 +92,7 @@ footer{text-align:center;color:#7b8798;font-size:12px;padding:22px}
 
 <button id="loginButton" type="submit">Iniciar sesión</button>
 </form>
+<p class="small-note"><a href="recuperar-contrasena.html">¿Olvidaste tu contraseña?</a></p>
 
 <div id="loginMessage" class="message" role="status" aria-live="polite"></div>
 <p class="small-note">El acceso se verifica con Supabase y con la función segura de propietaria. No compartas tu contraseña.</p>
@@ -332,17 +333,21 @@ async function loadSubscriptions() {
     meta.className = 'subscription-meta';
     const endDate = sub.current_period_end ? new Date(sub.current_period_end).toLocaleDateString('es-HN') : 'Sin fecha de vencimiento';
     meta.textContent = (business.city || 'Ciudad no indicada') + ' · ' + (business.contact || 'Sin contacto') + ' · US$' + Number(sub.amount).toFixed(2) + ' / mes · Vence: ' + endDate;
+    const effectiveStatus = sub.status === 'active' &&
+      (!sub.current_period_end || new Date(sub.current_period_end) <= new Date())
+      ? 'expired' : sub.status;
     const status = document.createElement('div');
-    status.className = 'business-status ' + (sub.status || 'pending');
-    status.textContent = subscriptionStatusLabel(sub.status);
+    status.className = 'business-status ' + (effectiveStatus || 'pending');
+    status.textContent = effectiveStatus === 'expired' && sub.status === 'active'
+      ? 'Vencida · requiere renovación' : subscriptionStatusLabel(effectiveStatus);
     item.append(name, meta, status);
 
     const actions = document.createElement('div');
     actions.className = 'review-actions';
-    if (sub.status !== 'active') {
+    if (effectiveStatus !== 'active') {
       const activate = document.createElement('button');
       activate.type = 'button';
-      activate.textContent = sub.status === 'expired' || sub.status === 'past_due' ? 'Renovar 1 mes' : 'Confirmé el pago · Activar 1 mes';
+      activate.textContent = effectiveStatus === 'expired' || effectiveStatus === 'past_due' ? 'Renovar 1 mes' : 'Confirmé el pago · Activar 1 mes';
       activate.addEventListener('click', () => activateSubscription(sub));
       actions.appendChild(activate);
     } else {
@@ -495,7 +500,7 @@ async function loadDashboardCounts() {
     supabase.from('businesses').select('id', { count: 'exact', head: true }),
     supabase.from('mini_stores').select('id', { count: 'exact', head: true }),
     supabase.from('businesses').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
-    supabase.from('business_subscriptions').select('id', { count: 'exact', head: true }).eq('status', 'active')
+    supabase.from('business_subscriptions').select('id', { count: 'exact', head: true }).eq('status', 'active').gt('current_period_end', new Date().toISOString())
   ]);
 
   businessCount.textContent = businessResult.error ? 'Error' : (businessResult.count ?? 0);

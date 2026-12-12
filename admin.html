@@ -144,6 +144,10 @@ footer{text-align:center;color:#7b8798;font-size:12px;padding:22px}
 <p class="intro">Cada mini tienda cuesta US$15 al mes. No hay período de prueba ni cobros automáticos. Activa una suscripción únicamente después de confirmar el pago.</p>
 <div id="subscriptionList" aria-live="polite"><div class="empty-list">Cargando suscripciones...</div></div>
 
+<h2 class="section-title">Pedidos de clientes</h2>
+<p class="intro">Consulta los pedidos recibidos en toda la plataforma y actualiza su estado. El cliente verá el cambio en sus avisos.</p>
+<div id="adminOrderList" aria-live="polite"><div class="empty-list">Cargando pedidos...</div></div>
+
 <h2 class="section-title">Herramientas de administración</h2>
 
 <div class="actions">
@@ -281,7 +285,7 @@ async function updateBusinessStatus(id, status, name) {
   }
   dashboardMessage.textContent = status === 'approved' ? 'Negocio aprobado correctamente.' : 'El negocio quedó marcado como rechazado.';
   dashboardMessage.className = 'message info';
-  await Promise.all([loadDashboardCounts(), loadBusinesses(), loadSubscriptions()]);
+  await Promise.all([loadDashboardCounts(), loadBusinesses(), loadSubscriptions(), loadAdminOrders()]);
 }
 
 function subscriptionStatusLabel(status) {
@@ -390,6 +394,94 @@ async function pauseSubscription(sub) {
   dashboardMessage.textContent = 'Suscripción pausada. Los datos se conservaron.';
   dashboardMessage.className = 'message info';
   await Promise.all([loadSubscriptions(), loadDashboardCounts()]);
+}
+
+function orderStatusLabel(status) {
+  return ({pending:'Pendiente',contacted:'Contactado',completed:'Completado',cancelled:'Cancelado'})[status] || status || 'Sin estado';
+}
+
+async function loadAdminOrders() {
+  const list = document.getElementById('adminOrderList');
+  list.replaceChildren();
+  const loading = document.createElement('div');
+  loading.className = 'empty-list';
+  loading.textContent = 'Cargando pedidos...';
+  list.appendChild(loading);
+
+  const { data, error } = await supabase
+    .from('orders')
+    .select('id,business_id,product_id,customer_name,customer_phone,quantity,message,status,created_at,businesses(name),products(name)')
+    .order('created_at', { ascending: false })
+    .limit(100);
+
+  list.replaceChildren();
+  if (error) {
+    const item = document.createElement('div');
+    item.className = 'empty-list';
+    item.textContent = 'No se pudieron cargar los pedidos: ' + error.message;
+    list.appendChild(item);
+    return;
+  }
+  if (!data || !data.length) {
+    const item = document.createElement('div');
+    item.className = 'empty-list';
+    item.textContent = 'Todavía no hay pedidos registrados.';
+    list.appendChild(item);
+    return;
+  }
+
+  data.forEach(order => {
+    const item = document.createElement('article');
+    item.className = 'business-item';
+    const title = document.createElement('strong');
+    title.textContent = (order.products?.name || 'Producto') + ' · ' + (order.businesses?.name || 'Negocio');
+    const details = document.createElement('div');
+    details.className = 'business-meta';
+    details.textContent = 'Cliente: ' + (order.customer_name || 'No indicado') +
+      ' · Teléfono: ' + (order.customer_phone || 'No indicado') +
+      ' · Cantidad: ' + order.quantity +
+      ' · Fecha: ' + new Date(order.created_at).toLocaleString('es-HN') +
+      (order.message ? ' · Mensaje: ' + order.message : '');
+    const status = document.createElement('span');
+    status.className = 'business-status ' + (order.status || 'pending');
+    status.textContent = orderStatusLabel(order.status);
+    item.append(title, details, status);
+
+    const controls = document.createElement('div');
+    controls.className = 'review-actions';
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', 'Estado del pedido');
+    select.style.cssText = 'padding:10px;border:1px solid #cbd5e1;border-radius:9px;min-width:160px';
+    [['pending','Pendiente'],['contacted','Contactado'],['completed','Completado'],['cancelled','Cancelado']].forEach(([value,label]) => {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      select.appendChild(option);
+    });
+    select.value = order.status || 'pending';
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.textContent = 'Guardar estado';
+    save.addEventListener('click', async () => {
+      if (select.value === order.status) return;
+      save.disabled = true;
+      save.textContent = 'Guardando...';
+      const { error: updateError } = await supabase.from('orders').update({status:select.value}).eq('id',order.id);
+      if (updateError) {
+        dashboardMessage.textContent = 'No se pudo actualizar el pedido: ' + updateError.message;
+        dashboardMessage.className = 'message error';
+        save.disabled = false;
+        save.textContent = 'Guardar estado';
+        return;
+      }
+      dashboardMessage.textContent = 'Estado del pedido actualizado. Se generó el aviso correspondiente si el cliente tiene cuenta.';
+      dashboardMessage.className = 'message info';
+      await loadAdminOrders();
+    });
+    controls.append(select, save);
+    item.appendChild(controls);
+    list.appendChild(item);
+  });
 }
 
 async function loadDashboardCounts() {

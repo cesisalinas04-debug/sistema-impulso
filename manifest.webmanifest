@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "IMPULSO NEGOCIOS",
+  "short_name": "IMPULSO",
+  "description": "Tu negocio, en movimiento. Descubre tiendas, productos y emprendedores.",
+  "lang": "es-HN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071a35",
+  "theme_color": "#071a35",
+  "icons": [
+    {"src":"icon-impulso.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

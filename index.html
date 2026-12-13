@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071a35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="IMPULSO">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-impulso.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-impulso.svg">
   <title>IMPULSO NEGOCIOS | Tu negocio, en movimiento</title>
   <style>
     :root{--navy:#071a35;--blue:#103765;--blue2:#174a80;--gold:#e4b84f;--cream:#f6f8fc;--muted:#b9c7d9}
@@ -77,6 +83,7 @@
     <div class="price">Suscripción para negocios: <strong>US$15</strong> / mes</div><br>
     <a class="btn" href="#negocios">Explorar negocios</a>
     <a class="btn" href="registro.html" style="margin-left:8px">Registrar mi negocio</a>
+    <button class="btn" id="installAppBtn" type="button" style="margin:10px 0 0 8px;background:#fff;color:#103765">Instalar IMPULSO</button>
   </div>
 </section>
 
@@ -128,6 +135,39 @@
   const SUPABASE_URL = "https://zuwtgglbjxxozhypxucr.supabase.co";
   const SUPABASE_KEY = "sb_publishable_RDprODytm8SdfOJxtDsE5Q_v5uNy6Ro";
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // Instalación PWA: Android/Chrome muestra el diálogo nativo; iPhone recibe instrucciones.
+  let deferredInstallPrompt = null;
+  const installAppBtn = document.getElementById("installAppBtn");
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (isStandalone) {
+    installAppBtn.hidden = true;
+  } else if (isIOS) {
+    installAppBtn.textContent = "Cómo instalar en iPhone";
+    installAppBtn.addEventListener("click", () => alert("Para instalar IMPULSO NEGOCIOS: abre esta página en Safari, toca el botón Compartir y elige «Añadir a pantalla de inicio». Después toca «Añadir»."));
+  } else {
+    installAppBtn.hidden = true;
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      installAppBtn.hidden = false;
+    });
+    installAppBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installAppBtn.hidden = true;
+    });
+    window.addEventListener("appinstalled", () => {
+      installAppBtn.hidden = true;
+      deferredInstallPrompt = null;
+    });
+  }
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.error("No se pudo registrar el modo instalable:", error)));
+  }
 
   async function shareStore(name,businessId){
     const storeUrl=businessId?new URL("productos.html?negocio="+encodeURIComponent(businessId),location.href).href:location.href;

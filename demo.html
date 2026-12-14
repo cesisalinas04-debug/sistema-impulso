@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071a35">
+<title>Así funciona | IMPULSO NEGOCIOS</title>
+<style>
+:root{--navy:#06152c;--blue:#155ca4;--gold:#f2c44f;--cream:#f4f7fc}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#06152c,#0c3470);color:#fff;min-height:100vh}
+header{padding:18px 5%;border-bottom:2px solid var(--gold);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:1px}a{color:var(--gold);text-decoration:none}
+main{max-width:1000px;margin:auto;padding:34px 18px 55px}
+.intro{text-align:center;margin:8px auto 28px;max-width:720px}.intro h1{font-size:clamp(30px,6vw,48px);margin:0 0 10px}.intro p{color:#d8e5f5;line-height:1.6}
+.player{background:#f4f7fc;color:#14243b;border-radius:22px;overflow:hidden;box-shadow:0 18px 55px #0005}
+.screen{min-height:390px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;background:radial-gradient(circle at 80% 15%,#dcecff,#f7f9fd 52%)}
+.copy .kicker{color:#98701d;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.copy h2{font-size:clamp(25px,4vw,38px);color:#0b2c55;margin:10px 0}.copy p{color:#586b83;line-height:1.6;font-size:16px}
+.mock{background:linear-gradient(145deg,#06152c,#155ca4);border:5px solid #0b1d35;border-radius:28px;padding:17px;color:white;min-height:300px;box-shadow:0 15px 30px #0b244033;position:relative;overflow:hidden}
+.mock-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff35;padding-bottom:12px;font-weight:800;font-size:13px}.mock-head span:last-child{color:var(--gold)}
+.mock-title{font-size:24px;font-weight:900;margin:20px 0 8px}.mock-sub{color:#d8e5f5;font-size:13px;line-height:1.5}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:17px}.tile{background:#ffffff16;border:1px solid #ffffff30;border-radius:12px;padding:13px;min-height:72px}.tile b{display:block;color:var(--gold);font-size:14px;margin-bottom:5px}.tile small{color:#e2eaf5}
+.product{display:flex;gap:10px;align-items:center;background:#fff;color:#17365d;border-radius:11px;padding:10px;margin-top:10px}.product .pic{width:48px;height:48px;border-radius:9px;background:linear-gradient(135deg,#f3d58a,#fff);display:grid;place-items:center;font-size:24px}.product small{display:block;color:#65758b;margin-top:4px}
+.livebox{height:150px;background:linear-gradient(135deg,#182b47,#275f91);border-radius:14px;display:grid;place-items:center;font-size:46px;margin-top:14px;position:relative}.livebox:after{content:'EN VIVO';position:absolute;top:10px;left:10px;background:#c62828;color:#fff;border-radius:5px;padding:4px 8px;font-size:10px;font-weight:bold}
+.controls{display:flex;align-items:center;gap:12px;padding:17px 20px;background:#fff;flex-wrap:wrap}.controls button{border:0;border-radius:10px;padding:11px 16px;background:#0b3470;color:#fff;font-weight:700;cursor:pointer}.controls button.primary{background:linear-gradient(135deg,#ffe17b,#e4b13a);color:#071a35}.controls button:disabled{opacity:.4;cursor:not-allowed}.progress{height:7px;background:#dce5ef;border-radius:10px;overflow:hidden;flex:1;min-width:100px}.bar{height:100%;width:0;background:#d7a72e;transition:width .3s}.counter{color:#61738a;font-size:13px;white-space:nowrap}
+.disclaimer{font-size:12px;color:#b9c7d9;line-height:1.5;text-align:center;margin:18px auto;max-width:760px}
+@media(max-width:700px){.screen{grid-template-columns:1fr;padding:20px;min-height:unset}.mock{min-height:270px}.copy{order:0}.mock{order:1}.controls{gap:8px}.controls button{padding:10px 12px}}
+</style>
+</head>
+<body>
+<header><div class="brand">◆ IMPULSO NEGOCIOS</div><a href="./">Volver a la página principal</a></header>
+<main>
+<div class="intro"><h1>Tu negocio, en movimiento.</h1><p>Conoce en este recorrido cómo IMPULSO NEGOCIOS reúne tiendas, productos, pedidos y transmisiones en vivo en un solo espacio.</p></div>
+<div class="player" aria-label="Presentación animada de las funciones de Impulso Negocios">
+<div class="screen">
+<div class="copy"><div class="kicker" id="kicker">Bienvenida</div><h2 id="heading">Una plataforma para impulsar tu negocio</h2><p id="description">Descubre un espacio digital donde cada emprendimiento puede mostrar lo que vende y conectar con nuevos clientes.</p></div>
+<div class="mock" id="mock" aria-hidden="true">
+<div class="mock-head"><span>◆ IMPULSO NEGOCIOS</span><span>Tu negocio, en movimiento.</span></div>
+<div class="mock-title">Todo tu negocio<br>en un solo lugar</div><div class="mock-sub">Explora tiendas y encuentra productos de negocios locales.</div>
+<div class="tiles"><div class="tile"><b>TIENDAS</b><small>Directorio de negocios</small></div><div class="tile"><b>PRODUCTOS</b><small>Catálogo y precios</small></div><div class="tile"><b>PEDIDOS</b><small>Contacta al vendedor</small></div><div class="tile"><b>LIVE</b><small>Transmisiones propias</small></div></div>
+</div>
+</div>
+<div class="controls"><button id="prev" type="button">← Anterior</button><button id="play" class="primary" type="button">▶ Reproducir recorrido</button><button id="next" type="button">Siguiente →</button><div class="progress"><div class="bar" id="bar"></div></div><span class="counter" id="counter">1 / 5</span></div>
+</div>
+<p class="disclaimer">Presentación visual explicativa. Las pantallas son ilustrativas; algunas funciones pueden requerir pruebas finales o estar pendientes de activación. La suscripción anunciada es de US$15 al mes por negocio.</p>
+</main>
+<script>
+const scenes=[
+{k:'Bienvenida',h:'Una plataforma para impulsar tu negocio',d:'Descubre un espacio digital donde cada emprendimiento puede mostrar lo que vende y conectar con nuevos clientes.',title:'Todo tu negocio',sub:'Explora tiendas y encuentra productos de negocios locales.',tiles:[['TIENDAS','Directorio de negocios'],['PRODUCTOS','Catálogo y precios'],['PEDIDOS','Contacta al vendedor'],['LIVE','Transmisiones propias']]},
+{k:'Tu mini tienda',h:'Tu negocio tiene su propio espacio',d:'Cada negocio puede presentar su nombre, información, productos, precios y publicaciones en una mini tienda que puede compartir con sus clientes.',title:'Moda Luna',sub:'Ropa y accesorios · Conoce nuestra colección',products:true},
+{k:'Pedidos',h:'Conecta con tus clientes',d:'Los visitantes pueden explorar los productos y comunicarse con el negocio para consultar y realizar sus pedidos.',title:'Productos y pedidos',sub:'Consulta los detalles y contacta directamente al negocio.',tiles:[['CATÁLOGO','Productos y precios'],['CONTACTO','Comunicación con la tienda'],['COMPARTIR','Enlace de tu mini tienda'],['NOVEDADES','Publicaciones recientes']]},
+{k:'Transmisiones LIVE',h:'Muestra tus productos en directo',d:'Los negocios pueden realizar transmisiones LIVE propias dentro de IMPULSO NEGOCIOS para que sus clientes las vean desde la plataforma.',title:'Estamos en vivo',sub:'Mira la transmisión del negocio desde IMPULSO NEGOCIOS.',live:true},
+{k:'Suscripción',h:'Crece con IMPULSO NEGOCIOS',d:'La suscripción es de US$15 al mes por negocio. La activación se realiza después de confirmar el pago.',title:'Tu negocio, en movimiento.',sub:'US$15 / mes · Suscripción por negocio',tiles:[['REGISTRO','Registra tu negocio'],['MINI TIENDA','Tu espacio digital'],['PEDIDOS','Conecta con clientes'],['LIVE','Transmite en directo']]}
+];
+let current=0,timer=null;
+const $=id=>document.getElementById(id);
+function render(){const s=scenes[current];$('kicker').textContent=s.k;$('heading').textContent=s.h;$('description').textContent=s.d;const m=$('mock');m.replaceChildren();const head=document.createElement('div');head.className='mock-head';head.innerHTML='<span>◆ IMPULSO NEGOCIOS</span><span>AZUL · DORADO</span>';m.append(head);const title=document.createElement('div');title.className='mock-title';title.textContent=s.title;m.append(title);const sub=document.createElement('div');sub.className='mock-sub';sub.textContent=s.sub;m.append(sub);if(s.live){const live=document.createElement('div');live.className='livebox';live.textContent='▶';m.append(live)}else if(s.products){[['👜','Bolso de temporada','L 450'],['👗','Vestido elegante','L 620']].forEach(p=>{const row=document.createElement('div');row.className='product';row.innerHTML='<div class="pic">'+p[0]+'</div><div><b>'+p[1]+'</b><small>'+p[2]+'</small></div>';m.append(row)})}else{const grid=document.createElement('div');grid.className='tiles';(s.tiles||[]).forEach(t=>{const tile=document.createElement('div');tile.className='tile';const b=document.createElement('b');b.textContent=t[0];const sm=document.createElement('small');sm.textContent=t[1];tile.append(b,sm);grid.append(tile)});m.append(grid)}$('counter').textContent=(current+1)+' / '+scenes.length;$('bar').style.width=((current+1)/scenes.length*100)+'%';$('prev').disabled=current===0;$('next').disabled=current===scenes.length-1}
+function stop(){if(timer){clearInterval(timer);timer=null}$('play').textContent='▶ Reproducir recorrido'}
+function next(){if(current<scenes.length-1){current++;render()}else stop()}
+$('prev').addEventListener('click',()=>{stop();current=Math.max(0,current-1);render()});$('next').addEventListener('click',()=>{stop();next()});$('play').addEventListener('click',()=>{if(timer){stop();return}if(current===scenes.length-1){current=0;render()}$('play').textContent='Ⅱ Pausar';timer=setInterval(next,5500)});
+render();
+</script>
+</body>
+</html>

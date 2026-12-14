@@ -377,7 +377,13 @@
       share.type = "button";
       share.textContent = "Compartir negocio";
       share.addEventListener("click", () => shareStore(business.name,business.id));
-      body.append(tag,title,details,favorite,follow,storeLink,share);
+      const socialRow=document.createElement("div");socialRow.className="socialRow";
+      const storeUrl=new URL(storeLink.href,location.href).href;
+      const waShare=document.createElement("a");waShare.href="https://wa.me/?text="+encodeURIComponent("Conoce "+business.name+" en IMPULSO NEGOCIOS: "+storeUrl);waShare.target="_blank";waShare.rel="noopener noreferrer";waShare.textContent="WhatsApp";waShare.className="share";
+      const fbShare=document.createElement("a");fbShare.href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(storeUrl);fbShare.target="_blank";fbShare.rel="noopener noreferrer";fbShare.textContent="Facebook";fbShare.className="share";
+      const moreShare=document.createElement("button");moreShare.type="button";moreShare.className="share";moreShare.textContent="Instagram · TikTok · Más";moreShare.addEventListener("click",()=>shareStore(business.name,business.id));
+      socialRow.append(waShare,fbShare,moreShare);
+      body.append(tag,title,details,favorite,follow,storeLink,share,socialRow);
       article.append(art,body);
       directory.appendChild(article);
     });

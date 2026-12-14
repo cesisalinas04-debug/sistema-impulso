@@ -145,6 +145,8 @@ footer{text-align:center;color:#7b8798;font-size:12px;padding:22px}
 <p class="intro">Cada mini tienda cuesta US$15 al mes. No hay período de prueba ni cobros automáticos. Activa una suscripción únicamente después de confirmar el pago.</p>
 <div id="subscriptionList" aria-live="polite"><div class="empty-list">Cargando suscripciones...</div></div>
 
+<h2 class="section-title">Comprobantes de pago recibidos</h2><p class="intro">Revisa el comprobante y confirma que el dinero llegó a tu cuenta antes de aprobarlo. Aprobar el reporte no activa por sí solo la suscripción; luego puedes activarla en la sección de suscripciones.</p><div id="paymentReportsList" aria-live="polite"><div class="empty-list">Cargando comprobantes...</div></div>
+
 <h2 class="section-title">Pedidos de clientes</h2>
 <p class="intro">Consulta los pedidos recibidos en toda la plataforma y actualiza su estado. El cliente verá el cambio en sus avisos.</p>
 <div id="adminOrderList" aria-live="polite"><div class="empty-list">Cargando pedidos...</div></div>
@@ -294,6 +296,7 @@ function subscriptionStatusLabel(status) {
   return labels[status] || status || 'Sin estado';
 }
 
+async function loadPaymentReports(){const list=document.getElementById("paymentReportsList");if(!list)return;list.replaceChildren();const {data,error}=await supabase.from("business_payment_reports").select("id,business_id,owner_user_id,payment_method,amount,currency,reference_code,receipt_path,notes,status,admin_note,created_at,businesses(name,city,contact)").order("created_at",{ascending:false}).limit(100);if(error){list.textContent="No se pudieron cargar los comprobantes: "+error.message;return}if(!data?.length){list.innerHTML='<div class="empty-list">Todavía no hay comprobantes enviados.</div>';return}for(const r of data){const item=document.createElement("article");item.className="subscription-item";const b=r.businesses||{};const title=document.createElement("strong");title.textContent=b.name||"Negocio";const meta=document.createElement("div");meta.className="subscription-meta";meta.textContent=(r.payment_method==="banco_occidente"?"Banco de Occidente":"PayPal")+" · "+Number(r.amount).toFixed(2)+" "+r.currency+" · "+new Date(r.created_at).toLocaleString("es-HN")+" · Referencia: "+(r.reference_code||"No indicada")+(r.notes?" · "+r.notes:"");const state=document.createElement("div");state.className="subscription-status "+r.status;state.textContent=({pending:"Pendiente",approved:"Aprobado",rejected:"Rechazado"})[r.status]||r.status;item.append(title,meta,state);if(r.receipt_path){const fileBtn=document.createElement("button");fileBtn.type="button";fileBtn.textContent="Ver comprobante";fileBtn.addEventListener("click",async()=>{const {data,error}=await supabase.storage.from("payment-receipts").createSignedUrl(r.receipt_path,300);if(error){dashboardMessage.textContent="No se pudo abrir el comprobante: "+error.message;dashboardMessage.className="message error";return}window.open(data.signedUrl,"_blank","noopener")});item.append(fileBtn)}if(r.status==="pending"){const actions=document.createElement("div");actions.className="review-actions";for(const [status,label,cls] of [["approved","Marcar como verificado",""],["rejected","Rechazar reporte","reject"]]){const btn=document.createElement("button");btn.type="button";btn.textContent=label;if(cls)btn.className=cls;btn.addEventListener("click",async()=>{if(status==="approved"&&!confirm("¿Ya comprobaste en el banco o PayPal que el dinero llegó?"))return;const note=status==="approved"?"Pago verificado por la propietaria.":"Reporte rechazado por la propietaria.";const {error}=await supabase.from("business_payment_reports").update({status,admin_note:note,reviewed_at:new Date().toISOString()}).eq("id",r.id);if(error){dashboardMessage.textContent="No se pudo actualizar el reporte: "+error.message;dashboardMessage.className="message error";return}dashboardMessage.textContent="Reporte actualizado. "+(status==="approved"?"Ahora activa el mes en Suscripciones de negocios si corresponde.":"");dashboardMessage.className="message info";await loadPaymentReports()});actions.append(btn)}item.append(actions)}list.append(item)}}
 async function loadSubscriptions() {
   const list = document.getElementById('subscriptionList');
   list.replaceChildren();
@@ -534,7 +537,7 @@ async function verifyOwner() {
   }
 
   showDashboard();
-  await Promise.all([loadDashboardCounts(), loadBusinesses(), loadSubscriptions()]);
+  await Promise.all([loadDashboardCounts(), loadBusinesses(), loadSubscriptions(), loadPaymentReports()]);
 }
 
 loginForm.addEventListener('submit', async (event) => {

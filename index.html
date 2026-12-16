@@ -115,6 +115,42 @@ footer{text-align:center;background:#06152c;color:#b9c7d9;padding:28px 16px;bord
 @media(max-width:900px){.hero-layout{grid-template-columns:1fr .9fr;gap:25px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.float-chip.one{left:-8px}.float-chip.two{right:-8px}}
 @media(max-width:680px){header{position:relative;padding:13px 16px}.top{align-items:flex-start;flex-direction:column;gap:10px}nav{justify-content:flex-start;gap:3px}nav a{font-size:12px;padding:8px 9px;margin:0}.hero{padding:44px 18px 52px}.hero-layout{grid-template-columns:1fr;gap:35px}.hero-copy{text-align:left}.hero h1{font-size:clamp(39px,11vw,55px)}.hero-visual{max-width:430px}.mock-window{padding:11px}.float-chip.one{left:-7px;top:13%}.float-chip.two{right:-6px;bottom:8%}main{padding:34px 15px 48px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{padding:16px}.card h3{font-size:15px}.card p{font-size:13px}.section-head{align-items:flex-start;flex-direction:column}.subscription-panel{grid-template-columns:1fr}.price-bubble{width:100%}.directory-tools{align-items:stretch}.directory-tools input,.directory-tools select{min-width:100%}.filter-label{margin-top:5px}}
 @media(max-width:390px){.grid{grid-template-columns:1fr}.hero-actions .btn{width:100%}.mock-cover h3{font-size:21px}}
+
+/* APP SHELL · IMPULSO NEGOCIOS */
+:root{--app-shadow:0 12px 34px #102b4c12}
+html{scroll-padding-top:88px}
+body{padding-bottom:82px;background:#f1f5fb}
+header{padding:11px 4%;background:#071a35f5}
+.top{max-width:1280px}
+.brand{font-size:20px}
+.top nav a{border-radius:12px}
+.hero{padding:clamp(30px,5vw,62px) 4%;border-bottom:0}
+.hero-layout{max-width:1280px}
+.hero h1{font-size:clamp(36px,5vw,60px)}
+main{max-width:1280px;padding:30px 20px 45px}
+section{scroll-margin-top:90px}
+#beneficios .grid .card{border-radius:22px;min-height:185px}
+#negocios{background:#fff;border:1px solid #e3eaf3;border-radius:25px;padding:clamp(18px,3vw,28px);box-shadow:var(--app-shadow)}
+#negocios h2{display:flex;align-items:center;gap:10px}
+#negocios h2:before{content:"";width:5px;height:26px;border-radius:9px;background:#e4b84f}
+.directory{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.store{border-radius:20px}
+.updates{border-radius:24px}
+.subscription-panel{border-radius:24px}
+.app-shortcuts{max-width:1280px;margin:20px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.app-shortcut{min-height:112px;padding:17px;border-radius:19px;background:#fff;border:1px solid #e3eaf3;box-shadow:0 8px 24px #102b4c0a;text-decoration:none;color:#15345a;display:flex;flex-direction:column;justify-content:space-between;transition:.18s}
+.app-shortcut:hover{transform:translateY(-3px);box-shadow:var(--app-shadow)}
+.app-shortcut .shortcut-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:#eaf2fc;font-size:23px}
+.app-shortcut strong{font-size:14px}
+.app-shortcut small{font-size:11px;color:#77869a}
+.app-bottom-nav{position:fixed;z-index:60;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:3px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#fffffff0;backdrop-filter:blur(18px);border-top:1px solid #dce5f0;box-shadow:0 -8px 28px #0b244018}
+.app-bottom-nav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;color:#64748b;text-decoration:none;font-size:10px;font-weight:800}
+.app-bottom-nav a span:first-child{font-size:21px;line-height:1.15}
+.app-bottom-nav a.active{color:#123d70}
+.app-bottom-nav a.active span:first-child{color:#b88924}
+@media(min-width:800px){body{padding-bottom:0}.app-bottom-nav{position:static;max-width:760px;margin:0 auto 20px;border:1px solid #dce5f0;border-radius:18px;box-shadow:0 8px 24px #0b24400c}.app-bottom-nav a{flex-direction:row;gap:8px;font-size:12px;padding:8px}}
+@media(max-width:680px){header{position:sticky;padding:11px 15px}.top{flex-direction:row;align-items:center}.top nav{display:none}.brand{font-size:17px}.hero{padding:32px 17px 39px}.hero-layout{grid-template-columns:1fr;gap:25px}.hero-visual{max-width:360px}.hero h1{font-size:40px}.hero p{font-size:14px}.hero-note{font-size:11px}.hero-actions .btn{flex:1;min-width:145px;padding:12px 10px;font-size:12px}.app-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 14px;gap:10px;margin-top:14px}.app-shortcut{min-height:98px;padding:13px;border-radius:17px}.app-shortcut strong{font-size:13px}main{padding:24px 14px 35px}#negocios{padding:17px;border-radius:20px}.grid{gap:10px}.card{border-radius:17px}.live{border-radius:20px}}
+@media(max-width:390px){.app-shortcut{min-height:90px}.app-shortcut small{font-size:10px}.brand{font-size:15px}}
 </style>
 </head>
 <body>
@@ -167,7 +203,7 @@ footer{text-align:center;background:#06152c;color:#b9c7d9;padding:28px 16px;bord
   </div>
 </section>
 
-<main>
+<section class="app-shortcuts" aria-label="Accesos rápidos"><a class="app-shortcut" href="#negocios"><span class="shortcut-icon">🛍️</span><strong>Explorar negocios</strong><small>Encuentra tiendas</small></a><a class="app-shortcut" href="registro.html"><span class="shortcut-icon">＋</span><strong>Registrar negocio</strong><small>Abre tu mini tienda</small></a><a class="app-shortcut" href="mi-cuenta.html"><span class="shortcut-icon">♡</span><strong>Mis favoritos</strong><small>Tiendas que sigues</small></a><a class="app-shortcut" href="#live"><span class="shortcut-icon">🔴</span><strong>En vivo</strong><small>Descubre transmisiones</small></a></section><main>
   <section id="beneficios">
     <div class="section-head"><div><p class="section-kicker">Todo conectado</p><h2>Tu negocio tiene su propio espacio</h2><p class="intro">Herramientas para mostrar, conectar y vender desde un solo lugar.</p></div></div>
     <div class="grid">
@@ -207,7 +243,7 @@ footer{text-align:center;background:#06152c;color:#b9c7d9;padding:28px 16px;bord
   </section>
 </main>
 
-<footer>© 2026 IMPULSO NEGOCIOS · <a href="ayuda.html" style="color:#f2c44f">Centro de ayuda</a> · Tu negocio, en movimiento. · Contacto: <a href="mailto:impulsonegociocs@gmail.com">impulsonegociocs@gmail.com</a></footer>
+<nav class="app-bottom-nav" aria-label="Navegación de IMPULSO"><a class="active" href="index.html"><span>⌂</span><span>Inicio</span></a><a href="#negocios"><span>▦</span><span>Negocios</span></a><a href="#live"><span>◉</span><span>LIVE</span></a><a href="mi-cuenta.html"><span>♡</span><span>Mi cuenta</span></a><a href="ayuda.html"><span>☰</span><span>Ayuda</span></a></nav><footer>© 2026 IMPULSO NEGOCIOS · <a href="ayuda.html" style="color:#f2c44f">Centro de ayuda</a> · Tu negocio, en movimiento. · Contacto: <a href="mailto:impulsonegociocs@gmail.com">impulsonegociocs@gmail.com</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const SUPABASE_URL = "https://zuwtgglbjxxozhypxucr.supabase.co";

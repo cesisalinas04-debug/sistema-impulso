@@ -151,6 +151,26 @@ section{scroll-margin-top:90px}
 @media(min-width:800px){body{padding-bottom:0}.app-bottom-nav{position:static;max-width:760px;margin:0 auto 20px;border:1px solid #dce5f0;border-radius:18px;box-shadow:0 8px 24px #0b24400c}.app-bottom-nav a{flex-direction:row;gap:8px;font-size:12px;padding:8px}}
 @media(max-width:680px){header{position:sticky;padding:11px 15px}.top{flex-direction:row;align-items:center}.top nav{display:none}.brand{font-size:17px}.hero{padding:32px 17px 39px}.hero-layout{grid-template-columns:1fr;gap:25px}.hero-visual{max-width:360px}.hero h1{font-size:40px}.hero p{font-size:14px}.hero-note{font-size:11px}.hero-actions .btn{flex:1;min-width:145px;padding:12px 10px;font-size:12px}.app-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 14px;gap:10px;margin-top:14px}.app-shortcut{min-height:98px;padding:13px;border-radius:17px}.app-shortcut strong{font-size:13px}main{padding:24px 14px 35px}#negocios{padding:17px;border-radius:20px}.grid{gap:10px}.card{border-radius:17px}.live{border-radius:20px}}
 @media(max-width:390px){.app-shortcut{min-height:90px}.app-shortcut small{font-size:10px}.brand{font-size:15px}}
+
+/* HOME APP EXPERIENCE · tarjetas visuales y categorias */
+.category-strip{max-width:1280px;margin:22px auto 8px;padding:0 20px}
+.category-strip-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 14px}
+.category-strip-head h2{font-size:clamp(20px,2.5vw,26px);margin:0;color:#102d50}
+.category-strip-head p{margin:5px 0 0;color:#718096;font-size:13px}
+.category-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.category-tile{min-height:122px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:15px;border-radius:19px;background:linear-gradient(150deg,#fff,#f5f9ff);border:1px solid #dfe8f3;box-shadow:0 8px 22px #102b4c0a;text-decoration:none;color:#15345a;transition:transform .18s,box-shadow .18s}
+.category-tile:hover{transform:translateY(-4px);box-shadow:0 14px 28px #102b4c18}
+.category-tile .cat-icon{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#e9f2ff,#d9e9fc);font-size:24px}
+.category-tile:nth-child(2) .cat-icon,.category-tile:nth-child(5) .cat-icon{background:linear-gradient(145deg,#fff4d9,#f9e6b7)}
+.category-tile strong{font-size:13px;line-height:1.25}
+.category-tile small{font-size:10px;color:#8492a5}
+#beneficios .section-head{margin-bottom:18px}
+#beneficios .card{position:relative;overflow:hidden}
+#beneficios .card:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-42px;bottom:-48px;background:#eaf2fc}
+#negocios .directory-tools input:focus,#negocios .directory-tools select:focus{outline:3px solid #d9e9fc;border-color:#397fc1}
+@media(max-width:900px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.category-strip{padding:0 14px;margin:18px auto 5px}.category-strip-head{align-items:flex-start;flex-direction:column}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.category-tile{min-height:105px;padding:11px;border-radius:16px}.category-tile .cat-icon{width:38px;height:38px;font-size:21px}.category-tile strong{font-size:11px}.category-tile small{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -203,6 +223,17 @@ section{scroll-margin-top:90px}
   </div>
 </section>
 
+<section class="category-strip" aria-label="Explorar por categoría">
+  <div class="category-strip-head"><div><h2>¿Qué estás buscando?</h2><p>Explora negocios por categoría.</p></div><a href="#negocios" style="color:#15569a;font-size:13px;font-weight:850;text-decoration:none">Ver directorio →</a></div>
+  <div class="category-grid">
+    <a class="category-tile" href="#negocios"><span class="cat-icon">👗</span><strong>Ropa y accesorios</strong><small>Moda y estilo</small></a>
+    <a class="category-tile" href="#negocios"><span class="cat-icon">🍔</span><strong>Restaurantes y comida</strong><small>Sabores cerca de ti</small></a>
+    <a class="category-tile" href="#negocios"><span class="cat-icon">💇</span><strong>Belleza y salones</strong><small>Cuida tu imagen</small></a>
+    <a class="category-tile" href="#negocios"><span class="cat-icon">📱</span><strong>Celulares y tecnología</strong><small>Conecta y descubre</small></a>
+    <a class="category-tile" href="#negocios"><span class="cat-icon">🏡</span><strong>Hogar y decoración</strong><small>Ideas para tu espacio</small></a>
+    <a class="category-tile" href="#negocios"><span class="cat-icon">🛍️</span><strong>Otros negocios</strong><small>Mucho por descubrir</small></a>
+  </div>
+</section>
 <section class="app-shortcuts" aria-label="Accesos rápidos"><a class="app-shortcut" href="#negocios"><span class="shortcut-icon">🛍️</span><strong>Explorar negocios</strong><small>Encuentra tiendas</small></a><a class="app-shortcut" href="registro.html"><span class="shortcut-icon">＋</span><strong>Registrar negocio</strong><small>Abre tu mini tienda</small></a><a class="app-shortcut" href="mi-cuenta.html"><span class="shortcut-icon">♡</span><strong>Mis favoritos</strong><small>Tiendas que sigues</small></a><a class="app-shortcut" href="#live"><span class="shortcut-icon">🔴</span><strong>En vivo</strong><small>Descubre transmisiones</small></a></section><main>
   <section id="beneficios">
     <div class="section-head"><div><p class="section-kicker">Todo conectado</p><h2>Tu negocio tiene su propio espacio</h2><p class="intro">Herramientas para mostrar, conectar y vender desde un solo lugar.</p></div></div>

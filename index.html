@@ -12,54 +12,110 @@
   <link rel="apple-touch-icon" href="icon-impulso.svg">
   <title>IMPULSO NEGOCIOS | Tu negocio, en movimiento</title>
   <style>
-    :root{--navy:#06152c;--blue:#0b3c78;--blue2:#1760ad;--gold:#f2c44f;--cream:#f4f7fc;--muted:#b9c7d9}
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#f4f7fc 0%,#eaf0f8 100%);color:#17243a}
-    header{background:linear-gradient(115deg,#041126,#0b3470 68%,#12539b);color:white;padding:18px 5%;border-bottom:3px solid var(--gold);box-shadow:0 8px 28px #06152c25;position:relative;z-index:2}
-    .top{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-    .brand{font-size:25px;font-weight:900;letter-spacing:1px;color:#fff;text-shadow:0 2px 14px #6abaff55}.brand::first-letter{color:var(--gold)}
-    nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
-    .hero{background:radial-gradient(circle at 82% 25%,#2377c9 0%,transparent 28%),linear-gradient(125deg,#04152e 0%,#0b3470 58%,#155ca4 100%);color:white;padding:72px 20px;text-align:center;border-bottom:4px solid var(--gold);position:relative;overflow:hidden}
-    .hero .inner{max-width:850px;margin:auto;position:relative;z-index:1}
-    .hero h1{font-size:clamp(34px,6vw,56px);margin:0 0 14px;font-weight:900;letter-spacing:-1px;text-shadow:0 5px 20px #00132d66}
-    .hero h1 span{color:var(--gold)}
-    .hero p{font-size:18px;line-height:1.6;color:#e1eaf5;margin:0 auto 24px;max-width:700px}
-    .price{display:inline-block;border:1px solid var(--gold);border-radius:12px;padding:12px 20px;margin-bottom:22px;color:#fff}
-    .price strong{color:var(--gold);font-size:25px}
-    .btn{display:inline-block;background:linear-gradient(135deg,#ffe17b,#e4b13a);color:#071a35;text-decoration:none;font-weight:800;padding:14px 23px;border-radius:12px;border:0;cursor:pointer;box-shadow:0 6px 16px #0003;transition:transform .18s,box-shadow .18s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px #0004}
-    main{max-width:1100px;margin:auto;padding:34px 18px 55px}
-    section{margin:0 0 38px}
-    h2{color:#0c2b50;margin:0 0 10px;font-size:27px}
-    .intro{color:#607086;line-height:1.6;margin-top:0}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-    .card{background:linear-gradient(160deg,#fff,#f8fbff);border:1px solid #dce6f2;border-radius:18px;padding:22px;box-shadow:0 9px 26px #0b244012;transition:transform .18s,box-shadow .18s}.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0b24401c}
-    .icon{font-size:30px}
-    .card h3{margin:10px 0 7px;color:#12365e}
-    .card p{color:#627187;line-height:1.5;margin:0}
-    .directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.directory-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}.directory-tools input,.directory-tools select{flex:1;min-width:200px;padding:13px 15px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff;color:#17243a}.filter-label{font-size:14px;font-weight:700;color:#12365e}.directory-count{font-size:13px;color:#607086}
-    .store{background:white;border-radius:17px;overflow:hidden;border:1px solid #dce6f2;box-shadow:0 8px 22px #0b244012;transition:transform .18s}.store:hover{transform:translateY(-3px)}
-    .store-art{height:110px;display:grid;place-items:center;background:linear-gradient(135deg,#123765,#24619a);font-size:42px;overflow:hidden}.store-art img{width:100%;height:100%;object-fit:cover}
-    .store-body{padding:16px}
-    .tag{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:#98701d;font-weight:bold}
-    .store h3{margin:7px 0;color:#12365e}
-    .store p{margin:0;color:#627187;font-size:14px;line-height:1.5}
-    .share{margin-top:12px;background:#edf3fa;color:#12365e;border:0;border-radius:8px;padding:10px 12px;font-weight:bold;cursor:pointer}
-    .favorite{margin:12px 7px 0 0;background:#fff7e6;color:#805b12;border:1px solid #e4b84f;border-radius:8px;padding:10px 12px;font-weight:bold;cursor:pointer}.favorite.saved{background:#eaf2ff;color:#123765;border-color:#8db5e5}
-    .follow{margin:12px 7px 0 0;background:#eaf7f1;color:#176044;border:1px solid #9bd2b8;border-radius:8px;padding:10px 12px;font-weight:bold;cursor:pointer}.follow.following{background:#176044;color:white;border-color:#176044}.updates{background:#fff;border:1px solid #e1e7ef;border-radius:15px;padding:20px}.updates-list{display:grid;gap:12px}.update-item{border:1px solid #e1e7ef;border-radius:12px;padding:14px;background:#f9fbfe}.update-item h3{margin:0 0 6px;color:#12365e;font-size:17px}.update-item p{margin:0;color:#52647b;line-height:1.5}.update-item img{width:100%;max-height:220px;object-fit:cover;border-radius:9px;margin-top:10px}.update-date{font-size:12px;color:#7b8798;margin-bottom:7px}
-    .live{background:#0b2443;color:white;border-radius:17px;padding:25px}
-    .live h2{color:white}
-    .live p{color:#d0dced;line-height:1.6}
-    .live-streams{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
-    .live-card{background:#fff;color:#17243a;border-radius:12px;padding:16px;border:1px solid #dce5ef}
-    .live-card strong{display:block;color:#12365e;font-size:16px;margin-bottom:6px}
-    .live-card p{color:#607086;margin:6px 0 12px;font-size:14px}
-    .live-open{display:inline-block;background:#e4b84f;color:#071a35;text-decoration:none;font-weight:bold;padding:10px 14px;border-radius:8px}
-    .live-empty{color:#d0dced!important}.live-note{font-size:12px;color:#b9c7d9!important;margin-top:15px}
-    .pill{display:inline-block;color:#ffe3a0;border:1px solid #b88c32;border-radius:30px;padding:6px 11px;font-size:12px;font-weight:bold}
-    .note{font-size:12px;color:#718096;line-height:1.5}
-    footer{text-align:center;background:#06152c;color:#b9c7d9;padding:24px 16px;border-top:3px solid var(--gold);font-size:13px}
-    @media(max-width:600px){nav a{margin:0 10px 0 0}.hero{padding:48px 18px}}
-  </style>
+:root{--navy:#071a35;--navy2:#0b2b52;--blue:#15569a;--blue2:#2478c8;--gold:#e4b84f;--ink:#14263e;--muted:#62748a;--paper:#f4f7fc;--line:#e1e9f3;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:rgba(5,22,47,.97);color:white;padding:13px 5%;border-bottom:1px solid #d8ad43;box-shadow:0 8px 30px #071a3526;position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+.top{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:clamp(18px,2.4vw,24px);font-weight:950;letter-spacing:.7px;color:#fff;white-space:nowrap;text-shadow:0 2px 16px #65b5ff40}
+.brand::first-letter{color:var(--gold)}
+nav{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+nav a{color:#e9f1fb;text-decoration:none;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700;transition:.2s}
+nav a:hover{background:#ffffff16;color:var(--gold)}
+nav a:last-child{background:linear-gradient(135deg,#f7d978,#dcae3d);color:#102746}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 78% 20%,#2a78bd88 0,transparent 33%),radial-gradient(ellipse at 12% 100%,#164b83 0,transparent 42%),linear-gradient(120deg,#06152c 0%,#0a2b55 54%,#124c86 100%);color:white;padding:clamp(45px,7vw,86px) 5% clamp(52px,7vw,88px);border-bottom:4px solid var(--gold)}
+.hero:before{content:"";position:absolute;z-index:-1;width:440px;height:440px;border:1px solid #ffffff12;border-radius:50%;right:-140px;top:-210px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}
+.hero-layout{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:44px}
+.hero-copy{max-width:650px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #e4b84f77;background:#e4b84f18;color:#ffe5a0;border-radius:99px;padding:8px 13px;font-size:12px;font-weight:850;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px}
+.eyebrow:before{content:"";width:7px;height:7px;background:#e4b84f;border-radius:50%;box-shadow:0 0 12px #e4b84f}
+.hero h1{font-size:clamp(38px,5.6vw,68px);line-height:1.02;letter-spacing:-2.2px;margin:0 0 20px;font-weight:950;color:#fff}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:clamp(16px,1.7vw,19px);line-height:1.7;color:#d9e6f5;margin:0 0 23px;max-width:590px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#ffe28a,#e2b341);color:#102746;text-decoration:none;font-weight:900;padding:14px 20px;border-radius:13px;border:1px solid #f6d77c;cursor:pointer;box-shadow:0 9px 24px #0003;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px #0004}
+.btn.secondary{background:#ffffff12;color:#fff;border:1px solid #ffffff50;box-shadow:none}
+.btn.secondary:hover{background:#ffffff20}
+.hero-note{font-size:13px;color:#b9cbe0;line-height:1.6}
+.hero-note strong{color:#ffe3a0}
+.hero-visual{position:relative;max-width:500px;width:100%;margin:auto}
+.visual-glow{position:absolute;inset:8% 3%;background:#49a6ff3b;filter:blur(45px);border-radius:50%}
+.mock-window{position:relative;background:#f8fbff;border:1px solid #ffffff88;border-radius:24px;padding:15px;box-shadow:0 28px 75px #0006;transform:rotate(1.2deg)}
+.mock-top{display:flex;align-items:center;justify-content:space-between;padding:3px 5px 13px;color:#17365d;font-size:12px;font-weight:900}
+.mock-dots{display:flex;gap:4px}.mock-dots i{width:6px;height:6px;background:#d4deea;border-radius:50%}
+.mock-store{overflow:hidden;border-radius:17px;background:white;border:1px solid #e3eaf2}
+.mock-cover{min-height:145px;background:linear-gradient(125deg,#0b2b52,#1b65a4 65%,#e4b84f);padding:20px;color:white;position:relative;overflow:hidden}
+.mock-cover:after{content:"✦";position:absolute;right:22px;top:12px;font-size:84px;color:#ffffff22}
+.mock-label{font-size:10px;letter-spacing:1.5px;font-weight:900;color:#ffe4a0}
+.mock-cover h3{font-size:24px;line-height:1.1;margin:9px 0 6px;max-width:240px}
+.mock-cover p{font-size:11px;color:#e5eef9;margin:0}
+.mock-products{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:13px}
+.mock-product{border:1px solid #e5ebf3;border-radius:12px;overflow:hidden;color:#17365d}
+.mock-product-art{height:88px;display:grid;place-items:center;font-size:40px;background:linear-gradient(145deg,#e9f1fa,#d6e6f7)}
+.mock-product:nth-child(2) .mock-product-art{background:linear-gradient(145deg,#fff0cf,#f3dba6)}
+.mock-product b{display:block;font-size:11px;padding:8px 8px 2px}
+.mock-product small{display:block;padding:0 8px 9px;color:#1760a4;font-size:11px;font-weight:900}
+.mock-bottom{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border-top:1px solid #edf1f6;color:#5c6f85;font-size:10px}
+.mock-bottom strong{color:#0b8a59}
+.float-chip{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 13px;background:#fff;color:#17365d;border:1px solid #e4eaf2;border-radius:13px;box-shadow:0 12px 30px #0003;font-size:11px;font-weight:900}
+.float-chip span{font-size:19px}.float-chip.one{left:-24px;top:20%}.float-chip.two{right:-20px;bottom:12%}
+main{max-width:1200px;margin:auto;padding:44px 22px 65px}
+section{margin:0 0 48px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}
+.section-kicker{color:#a77b20;font-size:11px;font-weight:950;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 7px}
+h2{color:#102d50;margin:0 0 8px;font-size:clamp(24px,3vw,32px);letter-spacing:-.7px}
+.intro{color:var(--muted);line-height:1.65;margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.card{background:linear-gradient(155deg,#fff,#f9fbff);border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:0 9px 26px #0b24400c;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #0b244018}
+.icon{width:49px;height:49px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#e7f1ff,#d5e7fb);font-size:25px}
+.card h3{margin:14px 0 7px;color:#12365e;font-size:17px}
+.card p{color:#627187;line-height:1.55;margin:0;font-size:14px}
+.directory-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.directory-tools input,.directory-tools select{flex:1;min-width:200px;padding:14px 15px;border:1px solid #d4deea;border-radius:12px;font-size:15px;background:#fff;color:#17243a;box-shadow:0 3px 12px #0b244008}
+.filter-label{font-size:13px;font-weight:800;color:#12365e}
+.directory-count{font-size:13px;color:#607086}
+.directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:17px}
+.store{background:white;border-radius:18px;overflow:hidden;border:1px solid #dce6f2;box-shadow:0 8px 22px #0b244012;transition:transform .2s,box-shadow .2s}
+.store:hover{transform:translateY(-4px);box-shadow:0 15px 32px #0b244020}
+.store-art{height:145px;display:grid;place-items:center;background:linear-gradient(135deg,#123765,#24619a);font-size:48px;overflow:hidden}
+.store-art img{width:100%;height:100%;object-fit:cover}
+.store-body{padding:17px}
+.tag{font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:#98701d;font-weight:950}
+.store h3{margin:8px 0;color:#12365e;font-size:18px}
+.store p{margin:0;color:#627187;font-size:13px;line-height:1.55}
+.share{margin-top:13px;background:#edf3fa;color:#12365e;border:0;border-radius:9px;padding:10px 13px;font-weight:850;cursor:pointer}
+.favorite{margin:12px 7px 0 0;background:#fff7e6;color:#805b12;border:1px solid #e4b84f;border-radius:9px;padding:10px 12px;font-weight:bold;cursor:pointer}
+.favorite.saved{background:#eaf2ff;color:#123765;border-color:#8db5e5}
+.follow{margin:12px 7px 0 0;background:#eaf7f1;color:#176044;border:1px solid #9bd2b8;border-radius:9px;padding:10px 12px;font-weight:bold;cursor:pointer}
+.follow.following{background:#176044;color:white;border-color:#176044}
+.updates{background:#fff;border:1px solid var(--line);border-radius:21px;padding:24px;box-shadow:0 8px 25px #0b24400a}
+.updates-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px;margin-top:17px}
+.update-item{border:1px solid #e1e7ef;border-radius:14px;padding:15px;background:#f9fbfe}
+.update-item h3{margin:0 0 6px;color:#12365e;font-size:16px}
+.update-item p{margin:0;color:#52647b;line-height:1.5;font-size:14px}
+.update-item img{width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-top:10px}
+.update-date{font-size:11px;color:#7b8798;margin-bottom:7px}
+.live{background:radial-gradient(circle at 90% 0,#1d5790 0,transparent 32%),linear-gradient(125deg,#071a35,#0d315c);color:white;border-radius:23px;padding:clamp(22px,4vw,34px);box-shadow:0 16px 38px #071a3528}
+.live h2{color:white}.live p{color:#d0dced;line-height:1.6}
+.live-streams{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.live-card{background:#fff;color:#17243a;border-radius:14px;padding:17px;border:1px solid #dce5ef}
+.live-card strong{display:block;color:#12365e;font-size:16px;margin-bottom:6px}
+.live-card p{color:#607086;margin:6px 0 12px;font-size:13px}
+.live-open{display:inline-block;background:#e4b84f;color:#071a35;text-decoration:none;font-weight:900;padding:10px 14px;border-radius:9px}
+.live-empty{color:#d0dced!important}.live-note{font-size:12px;color:#b9c7d9!important;margin-top:15px}
+.pill{display:inline-block;color:#ffe3a0;border:1px solid #b88c32;border-radius:30px;padding:7px 12px;font-size:11px;font-weight:900;letter-spacing:.7px}
+.subscription-panel{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;background:linear-gradient(115deg,#fff,#f7faff);border:1px solid #dce6f2;border-radius:22px;padding:clamp(22px,4vw,34px);box-shadow:0 10px 30px #0b24400c}
+.price-bubble{min-width:160px;text-align:center;padding:19px;background:#0b2b52;border-radius:17px;color:white;border:1px solid #d9ae48}
+.price-bubble strong{display:block;color:#ffe08a;font-size:33px}
+.note{font-size:12px;color:#718096;line-height:1.5}
+footer{text-align:center;background:#06152c;color:#b9c7d9;padding:28px 16px;border-top:3px solid var(--gold);font-size:13px}
+@media(max-width:900px){.hero-layout{grid-template-columns:1fr .9fr;gap:25px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.float-chip.one{left:-8px}.float-chip.two{right:-8px}}
+@media(max-width:680px){header{position:relative;padding:13px 16px}.top{align-items:flex-start;flex-direction:column;gap:10px}nav{justify-content:flex-start;gap:3px}nav a{font-size:12px;padding:8px 9px;margin:0}.hero{padding:44px 18px 52px}.hero-layout{grid-template-columns:1fr;gap:35px}.hero-copy{text-align:left}.hero h1{font-size:clamp(39px,11vw,55px)}.hero-visual{max-width:430px}.mock-window{padding:11px}.float-chip.one{left:-7px;top:13%}.float-chip.two{right:-6px;bottom:8%}main{padding:34px 15px 48px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{padding:16px}.card h3{font-size:15px}.card p{font-size:13px}.section-head{align-items:flex-start;flex-direction:column}.subscription-panel{grid-template-columns:1fr}.price-bubble{width:100%}.directory-tools{align-items:stretch}.directory-tools input,.directory-tools select{min-width:100%}.filter-label{margin-top:5px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.hero-actions .btn{width:100%}.mock-cover h3{font-size:21px}}
+</style>
 </head>
 <body>
 <header>
@@ -79,26 +135,46 @@
 </header>
 
 <section class="hero">
-  <div class="inner">
-    <h1>Tu negocio, <span>en movimiento.</span></h1>
-    <p>Un espacio para que los negocios muestren sus productos, reciban pedidos, compartan sus tiendas y se conecten con nuevos clientes.</p>
-    <div class="price">Suscripción para negocios: <strong>US$15</strong> / mes</div><br>
-    <a class="btn" href="demo.html" style="margin:0 8px 8px 0">▶ Ver cómo funciona</a>
-    <a class="btn" href="#negocios">Explorar negocios</a>
-    <a class="btn" href="registro.html" style="margin-left:8px">Registrar mi negocio</a>
-    <button class="btn" id="installAppBtn" type="button" style="margin:10px 0 0 8px;background:#fff;color:#103765">Instalar IMPULSO</button>
+  <div class="hero-layout">
+    <div class="hero-copy">
+      <div class="eyebrow">El espacio donde los negocios avanzan</div>
+      <h1>Tu negocio,<br><span>en movimiento.</span></h1>
+      <p>Descubre tiendas, encuentra productos y conecta con emprendedores. Y si tienes un negocio, crea tu espacio para mostrar lo que haces y recibir pedidos.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#negocios">🛍️ Explorar tiendas</a>
+        <a class="btn secondary" href="registro.html">＋ Registrar mi negocio</a>
+        <a class="btn secondary" href="demo.html">▶ Ver cómo funciona</a>
+      </div>
+      <div class="hero-note"><strong>US$15 al mes</strong> por mini tienda · Sin cobros automáticos · Activación tras confirmar el pago</div>
+      <button class="btn secondary" id="installAppBtn" type="button" style="margin-top:15px">📲 Instalar IMPULSO</button>
+    </div>
+    <div class="hero-visual" aria-label="Vista ilustrativa de una mini tienda en IMPULSO NEGOCIOS">
+      <div class="visual-glow"></div>
+      <div class="float-chip one"><span>📦</span> Pedidos en un solo lugar</div>
+      <div class="mock-window">
+        <div class="mock-top"><span>◆ IMPULSO NEGOCIOS</span><span class="mock-dots"><i></i><i></i><i></i></span></div>
+        <div class="mock-store">
+          <div class="mock-cover"><div class="mock-label">MINI TIENDA</div><h3>Tu marca merece brillar.</h3><p>Productos · Novedades · Pedidos</p></div>
+          <div class="mock-products">
+            <div class="mock-product"><div class="mock-product-art">🎧</div><b>Accesorios</b><small>Ver productos</small></div>
+            <div class="mock-product"><div class="mock-product-art">📱</div><b>Tecnología</b><small>Hacer pedido</small></div>
+          </div>
+          <div class="mock-bottom"><span>♡ Favoritos　↗ Compartir</span><strong>● NEGOCIO ACTIVO</strong></div>
+        </div>
+      </div>
+      <div class="float-chip two"><span>🔴</span> LIVE dentro de tu tienda</div>
+    </div>
   </div>
 </section>
 
 <main>
   <section id="beneficios">
-    <h2>Todo tu negocio en un solo lugar</h2>
-    <p class="intro">Impulso Negocios reúne tiendas y comercios en una plataforma fácil de explorar.</p>
+    <div class="section-head"><div><p class="section-kicker">Todo conectado</p><h2>Tu negocio tiene su propio espacio</h2><p class="intro">Herramientas para mostrar, conectar y vender desde un solo lugar.</p></div></div>
     <div class="grid">
-      <article class="card"><div class="icon">🛍️</div><h3>Mini tienda propia</h3><p>Cada negocio podrá presentar su marca, productos, precios e información.</p></article>
-      <article class="card"><div class="icon">📦</div><h3>Pedidos de clientes</h3><p>Los clientes podrán conocer los productos y ponerse en contacto con cada negocio para hacer sus pedidos.</p></article>
-      <article class="card"><div class="icon">📲</div><h3>Compartir en redes</h3><p>Los negocios podrán compartir su mini tienda y publicaciones por WhatsApp y otras redes sociales.</p></article>
-      <article class="card"><div class="icon">🔴</div><h3>Transmisiones en vivo</h3><p>Transmite en directo desde tu mini tienda y permite que tus clientes te vean dentro de IMPULSO NEGOCIOS.</p></article>
+      <article class="card"><div class="icon">🛍️</div><h3>Tu mini tienda</h3><p>Presenta tu negocio, tus productos, precios, imágenes y novedades con tu propia página.</p></article>
+      <article class="card"><div class="icon">📦</div><h3>Pedidos organizados</h3><p>Recibe solicitudes de clientes y consulta el estado de cada pedido desde tu cuenta.</p></article>
+      <article class="card"><div class="icon">💙</div><h3>Conecta y comparte</h3><p>Comparte tu tienda, consigue seguidores y permite que tus clientes guarden sus favoritos.</p></article>
+      <article class="card"><div class="icon">🔴</div><h3>Transmite en LIVE</h3><p>Haz transmisiones propias dentro de IMPULSO NEGOCIOS y acerca tus productos a tus clientes.</p></article>
     </div>
   </section>
 
@@ -125,10 +201,9 @@
     <p class="live-note">Los LIVE propios se reproducen aquí mismo. Los enlaces de TikTok, YouTube y Facebook se abren en su plataforma original.</p>
   </section>
 
-  <section id="suscripcion" class="card">
-    <h2>Crece con Impulso Negocios</h2>
-    <p class="intro">La suscripción mensual de cada negocio es de <strong>US$15</strong>.</p>
-    <p class="note">El registro, las mini tiendas, los productos, las publicaciones y los pedidos cuentan con funciones conectadas. Las transmisiones LIVE propias se reproducen dentro de IMPULSO NEGOCIOS. La suscripción cuesta US$15 al mes y su confirmación es manual por ahora; el cobro automático aún no está habilitado.</p>
+  <section id="suscripcion" class="subscription-panel">
+    <div><p class="section-kicker">Crece con nosotros</p><h2>Haz que más clientes descubran tu negocio.</h2><p class="intro">Crea tu mini tienda y empieza a mostrar tus productos en IMPULSO NEGOCIOS.</p><p class="note">El registro no activa la tienda. La activación se realiza después de confirmar el pago. No hay período de prueba ni cobros automáticos.</p><a class="btn" href="registro.html">Comenzar mi registro →</a></div>
+    <div class="price-bubble"><span>Plan mensual</span><strong>US$15</strong><span>por negocio / mes</span></div>
   </section>
 </main>
 

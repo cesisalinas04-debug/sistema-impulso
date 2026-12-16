@@ -30,6 +30,18 @@ button:disabled{opacity:.6}
 .notice{display:none;padding:14px;margin-top:15px;border-radius:9px;line-height:1.5;overflow-wrap:anywhere}
 .small{font-size:13px;color:#667;line-height:1.5}
 footer{text-align:center;padding:25px;color:#667}
+
+/* CAPA DE APLICACIÓN IMPULSO */
+body{padding-bottom:82px;background:#f2f6fc;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky!important;top:0;z-index:40;background:#071a35!important;color:#fff!important;border-bottom:2px solid #e4b84f!important;box-shadow:0 8px 24px #071a3520}
+header a{color:#fff}
+main{max-width:1100px;margin-left:auto;margin-right:auto}
+.panel,.hero,.card,form{border-radius:20px}
+.app-bottom-nav{position:fixed;z-index:60;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:3px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#fffffff0;backdrop-filter:blur(18px);border-top:1px solid #dce5f0;box-shadow:0 -8px 28px #0b244018}
+.app-bottom-nav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;color:#64748b;text-decoration:none;font-size:10px;font-weight:800}
+.app-bottom-nav a span:first-child{font-size:21px;line-height:1.15}
+.app-bottom-nav a.active{color:#123d70}
+@media(min-width:800px){body{padding-bottom:0}.app-bottom-nav{position:static;max-width:680px;margin:0 auto 20px;border:1px solid #dce5f0;border-radius:18px;box-shadow:0 8px 24px #0b24400c}.app-bottom-nav a{flex-direction:row;gap:8px;font-size:12px;padding:8px}}
 </style>
 </head>
 <body>
@@ -245,5 +257,5 @@ form.addEventListener("submit",async function(event){
  }
 });
 </script>
-</body>
+<nav class="app-bottom-nav" aria-label="Navegación de IMPULSO"><a href="index.html"><span>⌂</span><span>Inicio</span></a><a href="index.html#negocios"><span>▦</span><span>Negocios</span></a><a href="registro.html" class="active"><span>＋</span><span>Registrar</span></a><a href="transmitir.html" ><span>◉</span><span>LIVE</span></a><a href="ayuda.html" ><span>☰</span><span>Ayuda</span></a></nav></body>
 </html>

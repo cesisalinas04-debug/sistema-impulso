@@ -367,7 +367,7 @@ async function loadSubscriptions() {
 }
 
 async function activateSubscription(sub) {
-  if (!confirm('¿Confirmas que recibiste US$15 de este negocio y deseas activar un mes?')) return;
+  if (!confirm('¿Confirmas que recibiste el pago completo de la suscripción mensual (equivalente a US$15) y deseas activar un mes?')) return;
   const now = new Date();
   const end = new Date(now);
   end.setMonth(end.getMonth() + 1);

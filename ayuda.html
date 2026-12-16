@@ -6,6 +6,18 @@
 <title>Ayuda | IMPULSO NEGOCIOS</title>
 <style>
 :root{--navy:#06152c;--blue:#0b3c78;--gold:#f2c44f;--bg:#f4f7fc}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#17243a}header{background:linear-gradient(120deg,#041126,#0b3470);color:white;padding:20px 5%;border-bottom:3px solid var(--gold)}header a{color:#fff;text-decoration:none;margin-right:16px}header strong{color:var(--gold);font-size:21px}.wrap{max-width:900px;margin:26px auto;padding:0 16px}.hero{background:linear-gradient(125deg,#04152e,#155ca4);color:white;padding:30px;border-radius:18px;margin-bottom:18px}.hero h1{color:var(--gold);margin-top:0}.panel{background:white;border:1px solid #dce6f2;border-radius:15px;padding:21px;margin:15px 0;box-shadow:0 7px 22px #0b244010}.panel h2{color:var(--blue);margin-top:0}.panel p,.panel li{line-height:1.6;color:#52647b}.step{font-weight:bold;color:#123d70}.btn{display:inline-block;background:var(--gold);color:#071a35;text-decoration:none;font-weight:bold;padding:12px 17px;border-radius:10px;margin:7px 7px 0 0}footer{text-align:center;padding:24px;color:#718096;font-size:13px}
+
+/* CAPA DE APLICACIÓN IMPULSO */
+body{padding-bottom:82px;background:#f2f6fc;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky!important;top:0;z-index:40;background:#071a35!important;color:#fff!important;border-bottom:2px solid #e4b84f!important;box-shadow:0 8px 24px #071a3520}
+header a{color:#fff}
+main{max-width:1100px;margin-left:auto;margin-right:auto}
+.panel,.hero,.card,form{border-radius:20px}
+.app-bottom-nav{position:fixed;z-index:60;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:3px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#fffffff0;backdrop-filter:blur(18px);border-top:1px solid #dce5f0;box-shadow:0 -8px 28px #0b244018}
+.app-bottom-nav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;color:#64748b;text-decoration:none;font-size:10px;font-weight:800}
+.app-bottom-nav a span:first-child{font-size:21px;line-height:1.15}
+.app-bottom-nav a.active{color:#123d70}
+@media(min-width:800px){body{padding-bottom:0}.app-bottom-nav{position:static;max-width:680px;margin:0 auto 20px;border:1px solid #dce5f0;border-radius:18px;box-shadow:0 8px 24px #0b24400c}.app-bottom-nav a{flex-direction:row;gap:8px;font-size:12px;padding:8px}}
 </style></head>
 <body><header><strong>◆ IMPULSO NEGOCIOS</strong><nav style="margin-top:12px"><a href="index.html">Inicio</a><a href="registro.html">Registrar negocio</a><a href="mi-cuenta.html">Mi cuenta</a></nav></header>
 <main class="wrap">
@@ -18,4 +30,4 @@
 <section class="panel"><h2>6. Ver transmisiones EN VIVO</h2><p>Cuando un negocio esté transmitiendo dentro de IMPULSO NEGOCIOS, podrás abrir su LIVE desde la página principal o su mini tienda. Los enlaces de TikTok, YouTube o Facebook pueden abrirse en la plataforma original; no todos los directos externos se reproducen dentro de Impulso.</p></section>
 <section class="panel"><h2>7. ¿Cómo funciona la suscripción del negocio?</h2><p>La suscripción para cada negocio es de <strong>US$15 al mes</strong>. El registro no incluye prueba gratuita. La tienda se publica después de la revisión y de que la administración confirme el pago y active la suscripción. Los clientes pueden explorar los negocios públicos sin pagar una suscripción.</p></section>
 <section class="panel"><h2>¿Necesitas ayuda?</h2><p>Escríbenos al correo de contacto de IMPULSO NEGOCIOS. No envíes contraseñas, claves bancarias ni códigos de verificación.</p><a class="btn" href="mailto:impulsonegociocs@gmail.com?subject=Ayuda%20IMPULSO%20NEGOCIOS">Contactar por correo</a><a class="btn" href="index.html">Volver al directorio</a></section>
-</main><footer>© 2026 IMPULSO NEGOCIOS · Tu negocio, en movimiento.</footer></body></html>
+</main><footer>© 2026 IMPULSO NEGOCIOS · Tu negocio, en movimiento.</footer><nav class="app-bottom-nav" aria-label="Navegación de IMPULSO"><a href="index.html"><span>⌂</span><span>Inicio</span></a><a href="index.html#negocios"><span>▦</span><span>Negocios</span></a><a href="registro.html" ><span>＋</span><span>Registrar</span></a><a href="transmitir.html" ><span>◉</span><span>LIVE</span></a><a href="ayuda.html" class="active"><span>☰</span><span>Ayuda</span></a></nav></body></html>

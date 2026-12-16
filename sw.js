@@ -1,5 +1,5 @@
 const CACHE_NAME = "impulso-negocios-shell-v2";
-const APP_SHELL = ["./", "./index.html", "./registro.html", "./productos.html", "./mi-cuenta.html", "./tienda.html", "./transmitir.html", "./recuperar-contrasena.html", "./ayuda.html", "./manifest.webmanifest", "./icon-impulso.svg"];
+const APP_SHELL = ["./", "./index.html", "./demo.html", "./registro.html", "./productos.html", "./mi-cuenta.html", "./tienda.html", "./transmitir.html", "./recuperar-contrasena.html", "./ayuda.html", "./manifest.webmanifest", "./icon-impulso.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });

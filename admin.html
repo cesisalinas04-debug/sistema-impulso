@@ -355,7 +355,7 @@ async function loadSubscriptions() {
     const meta = document.createElement('div');
     meta.className = 'subscription-meta';
     const endDate = sub.current_period_end ? new Date(sub.current_period_end).toLocaleDateString('es-HN') : 'Sin fecha de vencimiento';
-    meta.textContent = (business.city || 'Ciudad no indicada') + ' · ' + (business.contact || 'Sin contacto') + ' · US$' + Number(sub.amount).toFixed(2) + ' / mes · Vence: ' + endDate;
+    meta.textContent = (business.city || 'Ciudad no indicada') + ' · ' + (business.contact || 'Sin contacto') + ' · Tarifa vigente: Honduras L 390 / otros países US$15 al mes · Vence: ' + endDate;
     const effectiveStatus = sub.status === 'active' &&
       (!sub.current_period_end || new Date(sub.current_period_end) <= new Date())
       ? 'expired' : sub.status;

@@ -274,8 +274,11 @@ async function setup(){
   if(ownedError){loginPanel.classList.remove("hidden");loginMessage("No pudimos localizar tu negocio. Inténtalo de nuevo.");return}
   const eligible=(owned||[]).find(item=>item.status==="approved");
   if(!eligible){
-   loginPanel.classList.remove("hidden");
-   loginMessage("Tu cuenta todavía no tiene un negocio aprobado. Registra tu negocio y espera la aprobación para usar LIVE.");
+   loginPanel.classList.add("hidden");hostPanel.classList.remove("hidden");
+   document.getElementById("businessName").textContent="Vista previa del estudio LIVE · sin negocio vinculado";
+   document.getElementById("startBtn").disabled=true;
+   document.getElementById("startBtn").title="Para transmitir necesitas un negocio aprobado y una suscripción activa.";
+   message("Estás en modo de vista previa. Puedes explorar los filtros y el diseño; para transmitir vincula un negocio aprobado y una suscripción activa.");
    return;
   }
   businessId=eligible.id;
@@ -294,6 +297,7 @@ async function setup(){
 }
 document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;const {error}=await db.auth.signInWithPassword({email:document.getElementById("email").value.trim(),password:document.getElementById("password").value});btn.disabled=false;if(error){loginMessage("No se pudo iniciar sesión. Revisa el correo y la contraseña.");return}document.getElementById("loginMsg").classList.add("hidden");await setup()});
 async function requestHostToken(){
+ if(!businessId)throw new Error("Esta es una vista previa. Vincula un negocio aprobado y una suscripción activa para iniciar LIVE.");
  const {data:{session}}=await db.auth.getSession();if(!session)throw new Error("Tu sesión terminó. Inicia sesión nuevamente.");
  const response=await fetch(SUPABASE_URL+"/functions/v1/livekit-token",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify({business_id:businessId,role:"host"})});
  const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"No se pudo autorizar el LIVE.");return data;

@@ -155,7 +155,7 @@ function drawFaceEffects(ctx,w,h,landmarks){
   ctx.fillStyle="rgba(117,177,215,.88)";ctx.strokeStyle="#fff";ctx.lineWidth=s*.04;ctx.beginPath();ctx.moveTo(left.x, nose.y-s*.2);ctx.quadraticCurveTo(top.x,nose.y-s*.55,right.x,nose.y-s*.2);ctx.lineTo(right.x-s*.08,chin.y-s*.08);ctx.quadraticCurveTo(top.x,chin.y+s*.15,left.x+s*.08,chin.y-s*.08);ctx.closePath();ctx.fill();ctx.stroke();ctx.strokeStyle="#fff";ctx.lineWidth=s*.06;ctx.beginPath();ctx.moveTo(left.x,nose.y);ctx.lineTo(left.x-s*.25,nose.y+s*.25);ctx.moveTo(right.x,nose.y);ctx.lineTo(right.x+s*.25,nose.y+s*.25);ctx.stroke();
  }else if(effect==="flowerCrown"){
   const colors=["#ff7da7","#f8c84d","#a78bfa","#f48b65","#74c9a5"];for(let i=0;i<9;i++){const a=Math.PI+i*Math.PI/8,x=top.x+Math.cos(a)*faceW*.53,y=top.y-faceH*.2+Math.sin(a)*faceH*.24;ctx.fillStyle=colors[i%colors.length];for(let j=0;j<5;j++){const q=j*Math.PI*2/5;ctx.beginPath();ctx.ellipse(x+Math.cos(q)*s*.16,y+Math.sin(q)*s*.16,s*.15,s*.1,q,0,Math.PI*2);ctx.fill()}ctx.fillStyle="#ffe58b";ctx.beginPath();ctx.arc(x,y,s*.09,0,Math.PI*2);ctx.fill()}}
- }else if(effect==="glam"||effect==="softBeauty"){
+ else if(effect==="glam"||effect==="softBeauty"){
   ctx.globalAlpha=effect==="glam"?.28:.18;ctx.fillStyle=effect==="glam"?"#f4c8df":"#f5b9c8";
   [p(50),p(280)].forEach(q=>{ctx.beginPath();ctx.ellipse(q.x,q.y,s*.68,s*.38,-.12,0,Math.PI*2);ctx.fill()});
   ctx.globalAlpha=.9;ctx.fillStyle=effect==="glam"?"#f9e5a5":"#f6d9e2";

@@ -28,8 +28,27 @@ main{max-width:1100px;margin-left:auto;margin-right:auto}
 <div class="face-effects" style="margin:14px 0;padding:14px;border:1px solid #d9e4f2;border-radius:14px;background:#f8fbff">
 <strong style="color:#12365e">✨ Efectos de rostro estilo TikTok</strong>
 <p class="muted">Efectos que siguen tu cara mientras te mueves. Se aplican al video que ven tus espectadores.</p>
+<div style="display:flex;gap:10px;overflow-x:auto;padding:10px 2px 14px;scroll-snap-type:x mandatory" id="faceEffectPicker" aria-label="Carrusel de efectos">
+<button type="button" class="effect-tile active" data-effect="off"><span>🚫</span><small>Original</small></button>
+<button type="button" class="effect-tile" data-effect="makeup"><span>💄</span><small>Glam</small></button>
+<button type="button" class="effect-tile" data-effect="dog"><span>🐶</span><small>Perrito</small></button>
+<button type="button" class="effect-tile" data-effect="cat"><span>🐱</span><small>Gatito</small></button>
+<button type="button" class="effect-tile" data-effect="bunny"><span>🐰</span><small>Conejo</small></button>
+<button type="button" class="effect-tile" data-effect="bear"><span>🐻</span><small>Osito</small></button>
+<button type="button" class="effect-tile" data-effect="glasses"><span>🕶️</span><small>Gafas</small></button>
+<button type="button" class="effect-tile" data-effect="crown"><span>👑</span><small>Corona</small></button>
+<button type="button" class="effect-tile" data-effect="halo"><span>😇</span><small>Ángel</small></button>
+<button type="button" class="effect-tile" data-effect="hearts"><span>💗</span><small>Corazones</small></button>
+<button type="button" class="effect-tile" data-effect="sparkles"><span>✨</span><small>Brillos</small></button>
+<button type="button" class="effect-tile" data-effect="butterfly"><span>🦋</span><small>Mariposa</small></button>
+</div>
+<style>
+.effect-tile{flex:0 0 76px;scroll-snap-align:start;border:1px solid #d5dfeb;background:#fff;border-radius:13px;padding:9px 5px;color:#17375d;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-height:83px}
+.effect-tile span{font-size:29px;line-height:1.2}.effect-tile small{font-size:11px;white-space:nowrap}
+.effect-tile.active{border:2px solid #e4b84f;background:#fff8e6;box-shadow:0 0 0 2px #e4b84f33}
+</style>
 <label for="faceEffectSelect">Elige un efecto</label>
-<select id="faceEffectSelect" style="width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px">
+<select id="faceEffectSelect" aria-label="Efecto seleccionado" style="display:none;width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px">
 <option value="off">Sin efecto de rostro</option>
 <option value="makeup">💄 Maquillaje glam</option>
 <option value="dog">🐶 Perrito</option>
@@ -188,6 +207,12 @@ function drawFaceEffects(ctx,w,h,landmarks){
  }
  ctx.restore();
 }
+document.querySelectorAll("#faceEffectPicker .effect-tile").forEach(tile=>tile.addEventListener("click",()=>{
+ const select=document.getElementById("faceEffectSelect");
+ select.value=tile.dataset.effect;
+ document.querySelectorAll("#faceEffectPicker .effect-tile").forEach(x=>x.classList.toggle("active",x===tile));
+ document.getElementById("faceEffectStatus").textContent="Efecto seleccionado: "+tile.innerText.trim()+". Se aplicará a la vista previa y al LIVE.";
+}));
 function loginMessage(t){const m=document.getElementById("loginMsg");m.textContent=t;m.classList.remove("hidden")}
 async function setup(){
  if(!businessId){loginMessage("Falta identificar el negocio en el enlace.");return}

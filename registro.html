@@ -67,15 +67,28 @@ main{max-width:1100px;margin-left:auto;margin-right:auto}
 .app-bottom-nav a{border-radius:12px;transition:background .18s,color .18s}
 .app-bottom-nav a:hover{background:#edf4fc;color:#123d70}
 @media(max-width:680px){.hero{padding:25px 19px;border-radius:20px}.hero:after{right:0;top:5%}#registerForm{padding:15px}.panel{border-radius:18px}.app-bottom-nav a{font-size:9px}}
+
+/* CABECERA DE APP · REGISTRO */
+.impulso-header{display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;padding:14px clamp(16px,4vw,42px);min-height:66px}
+.impulso-header .brand{color:#fff;text-decoration:none;font-size:17px;font-weight:950;letter-spacing:.2px;white-space:nowrap}
+.impulso-header .brand span{color:#e4b84f}
+.impulso-header nav{display:flex;align-items:center;gap:8px;margin:0}
+.impulso-header nav a{margin:0;padding:9px 12px;border-radius:11px;font-size:12px;font-weight:800;color:#dce8f7}
+.impulso-header nav a.current{background:#e4b84f;color:#102746}
+@media(max-width:560px){.impulso-header{align-items:flex-start;flex-direction:column;gap:8px;padding:12px 15px}.impulso-header .brand{font-size:16px}.impulso-header nav{width:100%;gap:5px;flex-wrap:wrap}.impulso-header nav a{padding:7px 9px;font-size:11px}}
+.app-bottom-nav{background:rgba(7,26,53,.97);border-top:2px solid #e4b84f;box-shadow:0 -8px 28px #071a3526}
+.app-bottom-nav a{color:#dce8f7}
+.app-bottom-nav a.active{color:#ffe08a;background:#ffffff12}
+@media(min-width:800px){.app-bottom-nav{background:#071a35;border-color:#e4b84f88}.app-bottom-nav a{color:#dce8f7}}
 </style>
 </head>
 <body>
-<header>
-<h2>◆ IMPULSO NEGOCIOS</h2>
-<nav>
-<a href="index.html">Negocios</a>
-<a href="index.html#beneficios">Beneficios</a>
-<a href="registro.html">Registrar negocio</a>
+<header class="impulso-header">
+<a class="brand" href="index.html">◆ IMPULSO <span>NEGOCIOS</span></a>
+<nav aria-label="Accesos rápidos">
+<a href="index.html">Explorar tiendas</a>
+<a href="ayuda.html">Ayuda</a>
+<a class="current" href="registro.html">Registrar negocio</a>
 </nav>
 </header>
 

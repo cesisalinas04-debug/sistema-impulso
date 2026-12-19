@@ -167,6 +167,7 @@ footer{text-align:center;color:#7b8798;font-size:12px;padding:22px}
 <p class="intro">Cada mini tienda cuesta L 390 al mes en Honduras o US$15 al mes en otros países. No hay período de prueba ni cobros automáticos. Activa o renueva únicamente después de confirmar que recibiste el pago completo.</p>
 <div id="subscriptionList" aria-live="polite"><div class="empty-list">Cargando suscripciones...</div></div>
 
+<h2 class="section-title">Reportes de negocios</h2><p class="intro">Revisa los avisos enviados por clientes. Los reportes son privados y solo los ve la administración.</p><div id="businessReportsList" aria-live="polite"><div class="empty-list">Cargando reportes...</div></div>
 <h2 class="section-title">Pedidos de clientes</h2>
 <p class="intro">Consulta los pedidos recibidos en toda la plataforma y actualiza su estado. El cliente verá el cambio en sus avisos.</p>
 <div id="adminOrderList" aria-live="polite"><div class="empty-list">Cargando pedidos...</div></div>
@@ -424,6 +425,8 @@ async function pauseSubscription(sub) {
   await Promise.all([loadSubscriptions(), loadDashboardCounts()]);
 }
 
+async function loadBusinessReports(){const list=document.getElementById('businessReportsList');if(!list)return;list.replaceChildren();const {data,error}=await supabase.from('business_reports').select('id,business_id,reason,details,status,admin_note,created_at,reviewed_at,businesses(name,city)').order('created_at',{ascending:false}).limit(100);if(error){const item=document.createElement('div');item.className='empty-list';item.textContent='No se pudieron cargar los reportes: '+error.message;list.append(item);return}if(!data?.length){const item=document.createElement('div');item.className='empty-list';item.textContent='No hay reportes pendientes. ¡Todo en orden!';list.append(item);return}const labels={informacion_falsa:'Información falsa o engañosa',posible_estafa:'Posible estafa',producto_prohibido:'Producto o servicio no permitido',contenido_ofensivo:'Contenido ofensivo',negocio_no_responde:'El negocio no responde',otro:'Otro motivo'};data.forEach(r=>{const item=document.createElement('article');item.className='business-item';const title=document.createElement('strong');title.textContent=(r.businesses?.name||'Negocio')+' · '+(labels[r.reason]||r.reason);const meta=document.createElement('div');meta.className='business-meta';meta.textContent=(r.businesses?.city||'Ciudad no indicada')+' · '+new Date(r.created_at).toLocaleString('es-HN')+(r.details?' · Detalles: '+r.details:'');const status=document.createElement('span');status.className='business-status '+(r.status==='pending'?'pending':'approved');status.textContent=r.status==='pending'?'Pendiente':r.status==='reviewed'?'Revisado':'Descartado';item.append(title,meta,status);if(r.admin_note){const note=document.createElement('p');note.className='business-meta';note.textContent='Nota administrativa: '+r.admin_note;item.append(note)}if(r.status==='pending'){const actions=document.createElement('div');actions.className='review-actions';[['reviewed','Marcar revisado'],['dismissed','Descartar']].forEach(([state,label])=>{const btn=document.createElement('button');btn.type='button';btn.textContent=label;if(state==='dismissed')btn.className='reject';btn.addEventListener('click',async()=>{const {error:updateError}=await supabase.from('business_reports').update({status:state,reviewed_at:new Date().toISOString(),admin_note:state==='reviewed'?'Revisado por la administración.':'Reporte descartado por la administración.'}).eq('id',r.id);if(updateError){dashboardMessage.textContent='No se pudo actualizar el reporte: '+updateError.message;dashboardMessage.className='message error';return}await loadBusinessReports()});actions.append(btn)});item.append(actions)}list.append(item)})}
+
 function orderStatusLabel(status) {
   return ({pending:'Pendiente',contacted:'Contactado',completed:'Completado',cancelled:'Cancelado'})[status] || status || 'Sin estado';
 }
@@ -557,7 +560,7 @@ async function verifyOwner() {
   }
 
   showDashboard();
-  await Promise.all([loadDashboardCounts(), loadBusinesses(), loadSubscriptions(), loadPaymentReports()]);
+  await Promise.all([loadDashboardCounts(), loadBusinesses(), loadSubscriptions(), loadPaymentReports(), loadBusinessReports(), loadAdminOrders()]);
 }
 
 loginForm.addEventListener('submit', async (event) => {

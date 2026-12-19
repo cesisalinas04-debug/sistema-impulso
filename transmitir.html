@@ -45,6 +45,18 @@ main{max-width:1100px;margin-left:auto;margin-right:auto}
 <option value="freckles">🌸 Pecas y rubor</option>
 <option value="alien">👽 Alienígena</option>
 <option value="flower">🌼 Flores</option>
+<option value="fox">🦊 Zorrito</option>
+<option value="panda">🐼 Panda</option>
+<option value="deer">🦌 Ciervito</option>
+<option value="unicorn">🦄 Unicornio</option>
+<option value="devil">😈 Diablito</option>
+<option value="angel">👼 Angelito</option>
+<option value="heartEyes">😍 Ojos de corazón</option>
+<option value="starEyes">🤩 Ojos brillantes</option>
+<option value="moustache">🥸 Bigote divertido</option>
+<option value="mask">🎭 Máscara elegante</option>
+<option value="flowerCrown">🌺 Corona de flores</option>
+<option value="rainbow">🌈 Arcoíris</option>
 </select>
 <div id="faceEffectStatus" class="msg" aria-live="polite">Los efectos faciales se preparan al iniciar la cámara. Necesitas buena iluminación para un mejor seguimiento.</div>
 </div><label for="filterSelect">✨ Filtros estilo TikTok</label><select id="filterSelect" style="width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px"><optgroup label="Natural y belleza"><option value="none">Natural</option><option value="beauty">Belleza suave</option><option value="glow">Piel luminosa</option><option value="rosy">Rosado</option><option value="fresh">Fresco</option></optgroup><optgroup label="Color y ambiente"><option value="warm">Cálido</option><option value="golden">Dorado</option><option value="cool">Frío</option><option value="vivid">Colores vivos</option><option value="dreamy">Sueño</option></optgroup><optgroup label="Estilos"><option value="cinema">Cinemático</option><option value="vintage">Vintage</option><option value="bw">Blanco y negro</option><option value="sepia">Sepia</option><option value="bright">Brillante</option></optgroup></select><label for="filterStrength">Intensidad del filtro</label><input id="filterStrength" type="range" min="0" max="100" value="75" style="width:100%;accent-color:#123d70"><p class="muted">Puedes cambiar el filtro y su intensidad antes o durante el LIVE. Se aplica también al video que reciben tus espectadores.</p><div><button id="startBtn" class="gold" type="button">🔴 Iniciar LIVE</button><button id="stopBtn" class="stop hidden" type="button">Terminar LIVE</button></div><div id="status" class="msg" aria-live="polite">Preparada para iniciar. Permite el acceso a la cámara y al micrófono cuando el navegador lo solicite.</div><p class="muted">La cámara y el micrófono se activan únicamente cuando pulses Iniciar LIVE. No hay período de prueba gratuito. El LIVE se habilita únicamente para negocios aprobados con suscripción activa.</p></section></main>
@@ -116,6 +128,23 @@ function drawFaceEffects(ctx,w,h,landmarks){
   points.forEach((q,i)=>{const pulse=Math.sin(Date.now()/300+i*1.7);text(symbols[i],q.x,q.y+pulse*s*.18,s*(effect==="butterflies"?1.1:1.0))});
  }else if(effect==="alien"){
   ctx.fillStyle="#76e36b";ctx.globalAlpha=.8;[eyeL,eyeR].forEach(q=>{ctx.beginPath();ctx.ellipse(q.x,q.y,s*.25,s*.43,-.12,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;text("👽",top.x,top.y-faceH*.55,s*1.4);
+ }else if(["fox","panda","deer","unicorn","devil","angel"].includes(effect)){
+  if(effect==="fox"){ears("#d87532","#fff0d9","point");noseShape("#30252a");ctx.fillStyle="#fff0d9";[left,right].forEach(q=>{ctx.beginPath();ctx.ellipse(q.x+(q===left?s*.2:-s*.2),q.y+faceH*.24,s*.38,s*.22,0,0,Math.PI*2);ctx.fill()})}
+  if(effect==="panda"){ctx.fillStyle="#25242b";[eyeL,eyeR].forEach(q=>{ctx.beginPath();ctx.ellipse(q.x,q.y,s*.48,s*.6,-.35,0,Math.PI*2);ctx.fill()});noseShape("#25242b");ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(top.x,top.y-faceH*.28,s*.16,0,Math.PI*2);ctx.fill()}
+  if(effect==="deer"){ears("#80502f","#d8a27d","long");ctx.strokeStyle="#80502f";ctx.lineWidth=s*.13;[-1,1].forEach(side=>{const x=top.x+side*s*.52,y=top.y-faceH*.42;ctx.beginPath();ctx.moveTo(x,y+s*.45);ctx.lineTo(x+side*s*.22,y-s*.65);ctx.moveTo(x+side*s*.22,y-s*.12);ctx.lineTo(x+side*s*.55,y-s*.42);ctx.moveTo(x+side*s*.22,y-s*.12);ctx.lineTo(x-side*s*.08,y-s*.48);ctx.stroke()});noseShape("#49302b");text("✨",top.x,top.y-faceH*.58,s*.55)}
+  if(effect==="unicorn"){ears("#fff2fa","#e8a3d0","point");ctx.fillStyle="#f4cf63";ctx.beginPath();ctx.moveTo(top.x-s*.25,top.y-faceH*.18);ctx.lineTo(top.x,top.y-faceH*.92);ctx.lineTo(top.x+s*.25,top.y-faceH*.18);ctx.closePath();ctx.fill();ctx.strokeStyle="#d9a7df";ctx.lineWidth=s*.07;ctx.beginPath();ctx.moveTo(top.x,top.y-faceH*.75);ctx.lineTo(top.x,top.y-faceH*.22);ctx.stroke();text("🌈",top.x,top.y-faceH*.98,s*.65)}
+  if(effect==="devil"){ears("#d83b43","#ff9c88","point");ctx.fillStyle="#d83b43";ctx.beginPath();ctx.arc(top.x,top.y-faceH*.36,s*.18,Math.PI,0);ctx.lineTo(top.x,top.y-faceH*.12);ctx.closePath();ctx.fill();text("😈",top.x,top.y-faceH*.56,s*.65)}
+  if(effect==="angel"){ears("#fff","#e9dfff","round");ctx.strokeStyle="#f8d76b";ctx.shadowColor="#f8d76b";ctx.shadowBlur=s*.4;ctx.lineWidth=s*.1;ctx.beginPath();ctx.ellipse(top.x,top.y-faceH*.4,s*.9,s*.2,0,0,Math.PI*2);ctx.stroke();ctx.shadowBlur=0;text("🪽",left.x-s*.35,top.y+faceH*.2,s*.75);text("🪽",right.x+s*.35,top.y+faceH*.2,s*.75)}
+ }else if(effect==="heartEyes"||effect==="starEyes"){
+  [eyeL,eyeR].forEach(q=>{ctx.save();ctx.translate(q.x,q.y);ctx.fillStyle=effect==="heartEyes"?"#f34b78":"#ffd45e";ctx.strokeStyle=effect==="heartEyes"?"#b91f51":"#c28a22";ctx.lineWidth=s*.035;ctx.beginPath();if(effect==="heartEyes"){ctx.moveTo(0,s*.34);ctx.bezierCurveTo(-s*.95,-s*.2,-s*.45,-s*.78,0,-s*.34);ctx.bezierCurveTo(s*.45,-s*.78,s*.95,-s*.2,0,s*.34)}else{for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?s*.28:s*.58;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath()}ctx.fill();ctx.stroke();ctx.restore()});
+ }else if(effect==="moustache"){
+  ctx.fillStyle="#30252a";[-1,1].forEach(side=>{ctx.beginPath();ctx.moveTo(nose.x,nose.y+s*.25);ctx.bezierCurveTo(nose.x+side*s*.35,nose.y-s*.05,nose.x+side*s*.9,nose.y+s*.05,nose.x+side*s*1.05,nose.y+s*.48);ctx.bezierCurveTo(nose.x+side*s*.55,nose.y+s*.68,nose.x+side*s*.2,nose.y+s*.42,nose.x,nose.y+s*.25);ctx.fill()});
+ }else if(effect==="mask"){
+  ctx.fillStyle="rgba(117,177,215,.88)";ctx.strokeStyle="#fff";ctx.lineWidth=s*.04;ctx.beginPath();ctx.moveTo(left.x, nose.y-s*.2);ctx.quadraticCurveTo(top.x,nose.y-s*.55,right.x,nose.y-s*.2);ctx.lineTo(right.x-s*.08,chin.y-s*.08);ctx.quadraticCurveTo(top.x,chin.y+s*.15,left.x+s*.08,chin.y-s*.08);ctx.closePath();ctx.fill();ctx.stroke();ctx.strokeStyle="#fff";ctx.lineWidth=s*.06;ctx.beginPath();ctx.moveTo(left.x,nose.y);ctx.lineTo(left.x-s*.25,nose.y+s*.25);ctx.moveTo(right.x,nose.y);ctx.lineTo(right.x+s*.25,nose.y+s*.25);ctx.stroke();
+ }else if(effect==="flowerCrown"){
+  const colors=["#ff7da7","#f8c84d","#a78bfa","#f48b65","#74c9a5"];for(let i=0;i<9;i++){const a=Math.PI+i*Math.PI/8,x=top.x+Math.cos(a)*faceW*.53,y=top.y-faceH*.2+Math.sin(a)*faceH*.24;ctx.fillStyle=colors[i%colors.length];for(let j=0;j<5;j++){const q=j*Math.PI*2/5;ctx.beginPath();ctx.ellipse(x+Math.cos(q)*s*.16,y+Math.sin(q)*s*.16,s*.15,s*.1,q,0,Math.PI*2);ctx.fill()}ctx.fillStyle="#ffe58b";ctx.beginPath();ctx.arc(x,y,s*.09,0,Math.PI*2);ctx.fill()}}
+ }else if(effect==="rainbow"){
+  const x=top.x,y=top.y-faceH*.36;ctx.lineWidth=s*.12;["#ed6473","#f3b64e","#f4df67","#65c98a","#66a9e8","#a78bdf"].forEach((color,i)=>{ctx.strokeStyle=color;ctx.beginPath();ctx.arc(x,y+s*.25,s*(1.0-i*.11),Math.PI,Math.PI*2);ctx.stroke()});text("☁️",x-s*.95,y+s*.2,s*.5);text("☁️",x+s*.95,y+s*.2,s*.5)
  }
  ctx.restore();
 }

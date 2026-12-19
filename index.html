@@ -235,6 +235,91 @@ section{scroll-margin-top:90px}
 #live .live-empty-card small{display:block;color:#c3d2e5;font-size:12px;margin-top:4px}
 @media(max-width:680px){#novedades{padding:17px;border-radius:20px}#novedades .updates-list{grid-template-columns:1fr}#novedades .update-item img{height:205px}#live{padding:20px 16px;border-radius:20px}#live .live-streams{grid-template-columns:1fr}#live .live-card{min-height:190px}#live .live-card .live-cover{height:125px}}
 
+
+/* REAL APP FINISH · interfaz de tienda y navegación */
+.hero{padding-top:clamp(28px,4.5vw,54px);padding-bottom:clamp(38px,5vw,62px)}
+.hero-copy{position:relative;z-index:1}
+.hero .eyebrow{box-shadow:inset 0 0 0 1px #e4b84f18}
+.hero-actions .btn{min-height:48px}
+.mock-window{transform:none;border:1px solid #ffffffb8;border-radius:28px;padding:12px;background:linear-gradient(145deg,#fff,#eaf1f9);box-shadow:0 30px 80px #0007}
+.mock-store{border-radius:19px;box-shadow:0 8px 24px #102b4c12}
+.mock-cover{min-height:158px;background:linear-gradient(115deg,#071a35 0%,#124b83 68%,#d5a83d 150%)}
+.mock-products{gap:11px;padding:14px}
+.mock-product{background:#fff;box-shadow:0 5px 14px #102b4c0b}
+.mock-product-art{height:104px;font-size:43px}
+.mock-bottom{min-height:43px;font-size:10px}
+.float-chip{z-index:2;border-radius:14px;padding:11px 14px;box-shadow:0 14px 34px #06152c35}
+.category-tile{position:relative;min-height:132px;border-radius:21px;padding:16px;background:#fff;box-shadow:0 9px 25px #102b4c0c}
+.category-tile .cat-icon{width:48px;height:48px;border-radius:16px}
+.app-shortcut{position:relative;overflow:hidden;min-height:120px;border-radius:21px;padding:17px;background:linear-gradient(145deg,#fff,#f4f8fd)}
+.app-shortcut:after{content:"";position:absolute;width:75px;height:75px;right:-34px;bottom:-36px;border-radius:50%;background:#eaf2fc}
+.app-shortcut .shortcut-icon{position:relative;z-index:1;width:46px;height:46px;border:1px solid #dce8f6}
+.app-shortcut strong,.app-shortcut small{position:relative;z-index:1}
+#beneficios .card{background:#fff;box-shadow:0 10px 28px #102b4c0c}
+#beneficios .card .icon{box-shadow:inset 0 0 0 1px #dce8f6}
+#negocios .directory-tools{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(190px,.55fr) auto;align-items:center}
+#negocios .directory-tools input{width:100%;min-width:0}
+#negocios .directory-tools select{width:100%;min-width:0}
+#negocios .store{box-shadow:0 12px 30px #102b4c12}
+#negocios .store-art{height:190px}
+#negocios .store-body{gap:2px}
+#negocios .store-body .share,#negocios .store-body .favorite,#negocios .store-body .follow{cursor:pointer;transition:background .18s,transform .18s}
+#negocios .store-body button:active{transform:scale(.98)}
+#novedades .updates-empty{min-height:92px}
+#live .live-card{box-shadow:0 12px 28px #0002}
+#suscripcion{box-shadow:0 12px 32px #102b4c10}
+.app-bottom-nav{max-width:820px;border-radius:20px}
+.app-bottom-nav a{transition:color .18s,transform .18s}
+.app-bottom-nav a:active{transform:scale(.96)}
+.app-bottom-nav a.active{font-weight:950}
+@media(max-width:900px){
+  #negocios .directory-tools{grid-template-columns:1fr 1fr}
+  #negocios .directory-tools input{grid-column:1/-1}
+  #negocios .directory-tools .directory-count{justify-self:start}
+}
+@media(max-width:680px){
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  .hero{padding:29px 16px 35px}
+  .hero-layout{gap:22px}
+  .hero-copy{text-align:left}
+  .hero h1{font-size:clamp(37px,10.5vw,48px);letter-spacing:-1.7px}
+  .hero p{max-width:540px;line-height:1.55}
+  .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .hero-actions .btn{width:100%;min-width:0;min-height:48px;font-size:11px;padding:11px 8px;border-radius:12px}
+  .hero-actions .btn:first-child{grid-column:1/-1}
+  .hero-note{max-width:440px}
+  .hero-visual{max-width:390px;margin:5px auto 0;padding:0 8px}
+  .mock-window{padding:9px;border-radius:23px}
+  .mock-top{padding:3px 5px 10px;font-size:10px}
+  .mock-cover{min-height:132px;padding:17px}
+  .mock-cover h3{font-size:22px}
+  .mock-product-art{height:82px}
+  .float-chip{font-size:10px;padding:8px 10px}
+  .float-chip.one{left:-3px;top:11%}
+  .float-chip.two{right:-2px;bottom:6%}
+  .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .category-tile{min-height:112px;padding:12px;border-radius:17px}
+  .category-tile .cat-icon{width:40px;height:40px;font-size:21px}
+  .category-tile strong{font-size:12px}
+  .category-tile small{font-size:10px}
+  .app-shortcuts{gap:9px}
+  .app-shortcut{min-height:105px;padding:13px;border-radius:17px}
+  #negocios .directory-tools{display:flex;align-items:stretch}
+  #negocios .directory-tools input,#negocios .directory-tools select{width:100%;min-width:100%}
+  #negocios .filter-label{margin:3px 0 -4px}
+  #negocios .directory-count{align-self:flex-start}
+  #negocios .store-art{height:170px}
+  #negocios .store-body{padding:15px}
+  .app-bottom-nav{left:8px;right:8px;bottom:7px;border:1px solid #dce5f0;border-radius:19px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));box-shadow:0 8px 30px #071a3530}
+  .app-bottom-nav a{font-size:9px}
+  .app-bottom-nav a span:first-child{font-size:19px}
+}
+@media(min-width:681px) and (max-width:900px){
+  .hero-layout{grid-template-columns:1fr .9fr}
+  .hero h1{font-size:clamp(38px,5.2vw,52px)}
+  .app-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
 </style>
 </head>
 <body>
@@ -338,7 +423,7 @@ section{scroll-margin-top:90px}
   </section>
 </main>
 
-<nav class="app-bottom-nav" aria-label="Navegación de IMPULSO"><a class="active" href="index.html"><span>⌂</span><span>Inicio</span></a><a href="#negocios"><span>▣</span><span>Tiendas</span></a><a href="transmitir.html"><span>▶</span><span>LIVE</span></a><a href="mi-cuenta.html#orders"><span>▣</span><span>Pedidos</span></a><a href="mi-cuenta.html"><span>●</span><span>Cuenta</span></a></nav><footer>© 2026 IMPULSO NEGOCIOS · <a href="ayuda.html" style="color:#f2c44f">Centro de ayuda</a> · Tu negocio, en movimiento. · Contacto: <a href="mailto:impulsonegociocs@gmail.com">impulsonegociocs@gmail.com</a></footer>
+<nav class="app-bottom-nav" aria-label="Navegación de IMPULSO"><a class="active" href="index.html"><span>🏠</span><span>Inicio</span></a><a href="#negocios"><span>🛍️</span><span>Tiendas</span></a><a href="transmitir.html"><span>🔴</span><span>LIVE</span></a><a href="mi-cuenta.html#orders"><span>📦</span><span>Pedidos</span></a><a href="mi-cuenta.html"><span>👤</span><span>Cuenta</span></a></nav><footer>© 2026 IMPULSO NEGOCIOS · <a href="ayuda.html" style="color:#f2c44f">Centro de ayuda</a> · Tu negocio, en movimiento. · Contacto: <a href="mailto:impulsonegociocs@gmail.com">impulsonegociocs@gmail.com</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const SUPABASE_URL = "https://zuwtgglbjxxozhypxucr.supabase.co";

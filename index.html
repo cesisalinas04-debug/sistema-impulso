@@ -200,6 +200,41 @@ section{scroll-margin-top:90px}
 #negocios .directory-empty p{max-width:440px;color:#718096;font-size:13px;line-height:1.55;margin:0}
 @media(max-width:680px){#negocios .directory-tools{padding:11px;gap:9px}#negocios .directory-tools input,#negocios .directory-tools select{min-width:100%;width:100%}#negocios .store-art{height:158px}#negocios .store-body{padding:15px}#negocios .store-body>button,#negocios .store-body>a.share{flex:1}}
 
+/* SOCIAL FEED + LIVE EXPERIENCE · IMPULSO */
+#novedades{margin-top:22px;padding:clamp(18px,3vw,26px);border-radius:25px;background:linear-gradient(145deg,#fff,#f8fbff);box-shadow:var(--app-shadow)}
+#novedades>h2{display:flex;align-items:center;gap:10px}
+#novedades>h2:before{content:"";width:5px;height:26px;border-radius:9px;background:#e4b84f}
+#novedades>.intro{font-size:13px}
+#novedades .updates-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:15px}
+#novedades .update-item{overflow:hidden;padding:0;border:1px solid #dce6f2;border-radius:20px;background:#fff;box-shadow:0 8px 22px #102b4c0b;display:flex;flex-direction:column}
+#novedades .update-item img{order:0;width:100%;height:190px;max-height:none;object-fit:cover;border-radius:0;margin:0;background:#eaf1f9}
+#novedades .update-item h3{order:1;padding:15px 16px 0;margin:0;font-size:16px}
+#novedades .update-item .update-date{order:2;padding:5px 16px 0;color:#8793a4}
+#novedades .update-item p{order:3;padding:10px 16px 17px;font-size:13px;line-height:1.55}
+#novedades .updates-empty{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:20px;border:1px dashed #cbd9e9;border-radius:18px;background:#f7faff}
+#novedades .updates-empty .empty-icon{flex:0 0 48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#e8f1fc;font-size:24px}
+#novedades .updates-empty strong{display:block;color:#173b65;font-size:14px}
+#novedades .updates-empty small{display:block;color:#78879a;font-size:12px;line-height:1.5;margin-top:4px}
+#live{position:relative;overflow:hidden;margin-top:22px}
+#live:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff12;border-radius:50%;right:-95px;top:-120px;pointer-events:none}
+#live .pill{display:inline-flex;align-items:center;gap:7px;background:#ffffff10}
+#live>h2{margin-top:13px;font-size:clamp(23px,3vw,32px)}
+#live>.intro{max-width:760px}
+#live .live-streams{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+#live .live-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:205px;padding:0;border:1px solid #dce5ef;border-radius:19px;box-shadow:0 10px 25px #00000018}
+#live .live-card .live-cover{height:116px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#0b2344,#24619a);color:#fff;font-size:40px}
+#live .live-card .live-cover img{width:100%;height:100%;object-fit:cover}
+#live .live-card .live-card-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:14px}
+#live .live-card .live-status{display:inline-flex;padding:5px 8px;border-radius:999px;background:#fff0f0;color:#c32636;font-size:9px;font-weight:950;letter-spacing:.7px;margin-bottom:8px}
+#live .live-card strong{font-size:15px;margin-bottom:4px}
+#live .live-card p{line-height:1.45}
+#live .live-card .live-open{margin-top:auto;min-height:38px;display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer}
+#live .live-empty-card{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:19px;border:1px dashed #ffffff55;border-radius:18px;background:#ffffff0b}
+#live .live-empty-card .empty-icon{font-size:30px}
+#live .live-empty-card strong{display:block;color:#fff;font-size:14px}
+#live .live-empty-card small{display:block;color:#c3d2e5;font-size:12px;margin-top:4px}
+@media(max-width:680px){#novedades{padding:17px;border-radius:20px}#novedades .updates-list{grid-template-columns:1fr}#novedades .update-item img{height:205px}#live{padding:20px 16px;border-radius:20px}#live .live-streams{grid-template-columns:1fr}#live .live-card{min-height:190px}#live .live-card .live-cover{height:125px}}
+
 </style>
 </head>
 <body>
@@ -417,9 +452,9 @@ section{scroll-margin-top:90px}
     container.replaceChildren();
     const followed = approvedBusinesses.filter(b => followedStoreIds.includes(String(b.id)));
     if (!followed.length) {
-      const empty = document.createElement("p");
-      empty.className = "intro";
-      empty.textContent = "Todavía no sigues tiendas. Pulsa «Seguir tienda» en un negocio para ver aquí sus novedades.";
+      const empty = document.createElement("div");
+      empty.className = "updates-empty";
+      empty.innerHTML = '<span class="empty-icon">♡</span><div><strong>Tus tiendas favoritas tendrán su espacio aquí</strong><small>Sigue un negocio desde el directorio y sus nuevas publicaciones aparecerán en esta sección.</small></div>';
       container.appendChild(empty);
       return;
     }
@@ -437,9 +472,9 @@ section{scroll-margin-top:90px}
       return;
     }
     if (!data || !data.length) {
-      const empty = document.createElement("p");
-      empty.className = "intro";
-      empty.textContent = "Las tiendas que sigues todavía no tienen publicaciones nuevas.";
+      const empty = document.createElement("div");
+      empty.className = "updates-empty";
+      empty.innerHTML = '<span class="empty-icon">📰</span><div><strong>Aún no hay novedades</strong><small>Cuando tus tiendas publiquen productos o noticias, podrás verlas aquí.</small></div>';
       container.appendChild(empty);
       return;
     }
@@ -454,7 +489,6 @@ section{scroll-margin-top:90px}
       date.textContent = post.created_at ? new Date(post.created_at).toLocaleString("es-HN") : "";
       const message = document.createElement("p");
       message.textContent = post.content || "";
-      item.append(name,date,message);
       if (post.image_url) {
         const img = document.createElement("img");
         img.src = post.image_url;
@@ -462,6 +496,7 @@ section{scroll-margin-top:90px}
         img.loading = "lazy";
         item.appendChild(img);
       }
+      item.append(name,date,message);
       container.appendChild(item);
     });
   }
@@ -601,19 +636,23 @@ section{scroll-margin-top:90px}
     box.replaceChildren();
     if(error){const p=document.createElement("p");p.className="live-empty";p.textContent="No pudimos cargar las transmisiones ahora mismo.";box.append(p);console.error("Error al cargar LIVE:",error);return;}
     const visible=(data||[]).filter(row=>approvedBusinesses.some(b=>String(b.id)===String(row.business_id)));
-    if(!visible.length){const p=document.createElement("p");p.className="live-empty";p.textContent="Todavía no hay negocios transmitiendo. ¡Vuelve pronto!";box.append(p);return;}
+    if(!visible.length){const empty=document.createElement("div");empty.className="live-empty-card";empty.innerHTML='<span class="empty-icon">📡</span><div><strong>Ahora mismo no hay transmisiones activas</strong><small>Cuando un negocio comience su LIVE, aparecerá aquí para que puedas verlo.</small></div>';box.append(empty);return;}
     const labels={tiktok:"TikTok LIVE",youtube:"YouTube LIVE",facebook:"Facebook LIVE",impulso:"LIVE dentro de IMPULSO NEGOCIOS"};
     visible.forEach(row=>{
       const business=approvedBusinesses.find(b=>String(b.id)===String(row.business_id));
       const card=document.createElement("article");card.className="live-card";
-      const name=document.createElement("strong");name.textContent="🔴 "+(business?.name||"Negocio");
+      const cover=document.createElement("div");cover.className="live-cover";
+      if(business?.logo_url){const img=document.createElement("img");img.src=business.logo_url;img.alt="Imagen de "+(business.name||"negocio");img.loading="lazy";cover.appendChild(img);}else{cover.textContent="📹";}
+      const body=document.createElement("div");body.className="live-card-body";
+      const status=document.createElement("span");status.className="live-status";status.textContent="● EN VIVO";
+      const name=document.createElement("strong");name.textContent=business?.name||"Negocio";
       const platform=document.createElement("p");platform.textContent=labels[row.platform]||"Transmisión en vivo";
       const title=document.createElement("p");title.textContent=row.title||"Estamos en vivo";
       const action=document.createElement(row.platform==="impulso"?"button":"a");
       action.className="live-open";action.textContent=row.platform==="impulso"?"Ver LIVE aquí":"Ver transmisión";
       if(row.platform==="impulso"){action.type="button";action.addEventListener("click",()=>openImpulsoLive(row.business_id,row.title||"Estamos en vivo",business?.name||"Negocio"));}
       else{action.href=row.stream_url;action.target="_blank";action.rel="noopener noreferrer";}
-      card.append(name,platform,title,action);box.append(card);
+      body.append(status,name,platform,title,action);card.append(cover,body);box.append(card);
     });
   }
   async function loadApprovedBusinesses(){

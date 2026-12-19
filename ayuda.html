@@ -18,6 +18,13 @@ main{max-width:1100px;margin-left:auto;margin-right:auto}
 .app-bottom-nav a span:first-child{font-size:21px;line-height:1.15}
 .app-bottom-nav a.active{color:#123d70}
 @media(min-width:800px){body{padding-bottom:0}.app-bottom-nav{position:static;max-width:680px;margin:0 auto 20px;border:1px solid #dce5f0;border-radius:18px;box-shadow:0 8px 24px #0b24400c}.app-bottom-nav a{flex-direction:row;gap:8px;font-size:12px;padding:8px}}
+
+/* NAVEGACIÓN PRINCIPAL UNIFICADA · IMPULSO NEGOCIOS */
+.impulso-nav-unified{position:fixed;left:0;right:0;bottom:0;z-index:100;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(7,26,53,.97);border-top:2px solid #e4b84f;box-shadow:0 -8px 28px #071a3526}
+.impulso-nav-unified a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:48px;padding:4px 2px;border-radius:10px;color:#dce8f7;text-decoration:none;font-size:10px;font-weight:800}
+.impulso-nav-unified a span:first-child{font-size:19px;line-height:1.1}
+.impulso-nav-unified a.active{color:#ffe08a;background:#ffffff12}
+@media(min-width:760px){.impulso-nav-unified{position:static;max-width:680px;margin:0 auto 20px;border:1px solid #e4b84f88;border-radius:18px;padding:8px}.impulso-nav-unified a{flex-direction:row;gap:8px;font-size:12px}}
 </style></head>
 <body><header><strong>◆ IMPULSO NEGOCIOS</strong><nav style="margin-top:12px"><a href="index.html">Inicio</a><a href="registro.html">Registrar negocio</a><a href="mi-cuenta.html">Mi cuenta</a></nav></header>
 <main class="wrap">
@@ -30,4 +37,4 @@ main{max-width:1100px;margin-left:auto;margin-right:auto}
 <section class="panel"><h2>6. Ver transmisiones EN VIVO</h2><p>Cuando un negocio esté transmitiendo dentro de IMPULSO NEGOCIOS, podrás abrir su LIVE desde la página principal o su mini tienda. Los enlaces de TikTok, YouTube o Facebook pueden abrirse en la plataforma original; no todos los directos externos se reproducen dentro de Impulso.</p></section>
 <section class="panel"><h2>7. ¿Cómo funciona la suscripción del negocio?</h2><p>La suscripción para cada negocio es de <strong>US$15 al mes</strong>. El registro no incluye prueba gratuita. La tienda se publica después de la revisión y de que la administración confirme el pago y active la suscripción. Los clientes pueden explorar los negocios públicos sin pagar una suscripción.</p></section>
 <section class="panel"><h2>¿Necesitas ayuda?</h2><p>Escríbenos al correo de contacto de IMPULSO NEGOCIOS. No envíes contraseñas, claves bancarias ni códigos de verificación.</p><a class="btn" href="mailto:impulsonegociocs@gmail.com?subject=Ayuda%20IMPULSO%20NEGOCIOS">Contactar por correo</a><a class="btn" href="index.html">Volver al directorio</a></section>
-</main><footer>© 2026 IMPULSO NEGOCIOS · Tu negocio, en movimiento.</footer><nav class="app-bottom-nav" aria-label="Navegación de IMPULSO"><a href="index.html"><span>⌂</span><span>Inicio</span></a><a href="index.html#negocios"><span>▦</span><span>Negocios</span></a><a href="registro.html" ><span>＋</span><span>Registrar</span></a><a href="transmitir.html" ><span>◉</span><span>LIVE</span></a><a href="ayuda.html" class="active"><span>☰</span><span>Ayuda</span></a></nav></body></html>
+</main><footer>© 2026 IMPULSO NEGOCIOS · Tu negocio, en movimiento.</footer><nav class="app-bottom-nav impulso-nav-unified" aria-label="Navegación principal"><a href="index.html"><span>🏠</span><span>Inicio</span></a><a href="index.html#negocios"><span>🛍️</span><span>Tiendas</span></a><a href="transmitir.html"><span>🔴</span><span>LIVE</span></a><a href="mi-cuenta.html#orders"><span>📦</span><span>Pedidos</span></a><a href="mi-cuenta.html"><span>👤</span><span>Cuenta</span></a></nav></body></html>

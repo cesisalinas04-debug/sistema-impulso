@@ -31,10 +31,20 @@ main{max-width:1100px;margin-left:auto;margin-right:auto}
 <label for="faceEffectSelect">Elige un efecto</label>
 <select id="faceEffectSelect" style="width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px">
 <option value="off">Sin efecto de rostro</option>
-<option value="makeup">💄 Maquillaje virtual</option>
-<option value="dog">🐶 Orejas y nariz de perrito</option>
-<option value="hearts">💗 Corazones flotantes</option>
-<option value="sparkles">✨ Brillos alrededor del rostro</option>
+<option value="makeup">💄 Maquillaje glam</option>
+<option value="dog">🐶 Perrito</option>
+<option value="cat">🐱 Gatito</option>
+<option value="bunny">🐰 Conejito</option>
+<option value="bear">🐻 Osito</option>
+<option value="glasses">🕶️ Gafas divertidas</option>
+<option value="crown">👑 Corona real</option>
+<option value="halo">😇 Halo angelical</option>
+<option value="hearts">💗 Lluvia de corazones</option>
+<option value="sparkles">✨ Destellos mágicos</option>
+<option value="butterflies">🦋 Mariposas</option>
+<option value="freckles">🌸 Pecas y rubor</option>
+<option value="alien">👽 Alienígena</option>
+<option value="flower">🌼 Flores</option>
 </select>
 <div id="faceEffectStatus" class="msg" aria-live="polite">Los efectos faciales se preparan al iniciar la cámara. Necesitas buena iluminación para un mejor seguimiento.</div>
 </div><label for="filterSelect">✨ Filtros estilo TikTok</label><select id="filterSelect" style="width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px"><optgroup label="Natural y belleza"><option value="none">Natural</option><option value="beauty">Belleza suave</option><option value="glow">Piel luminosa</option><option value="rosy">Rosado</option><option value="fresh">Fresco</option></optgroup><optgroup label="Color y ambiente"><option value="warm">Cálido</option><option value="golden">Dorado</option><option value="cool">Frío</option><option value="vivid">Colores vivos</option><option value="dreamy">Sueño</option></optgroup><optgroup label="Estilos"><option value="cinema">Cinemático</option><option value="vintage">Vintage</option><option value="bw">Blanco y negro</option><option value="sepia">Sepia</option><option value="bright">Brillante</option></optgroup></select><label for="filterStrength">Intensidad del filtro</label><input id="filterStrength" type="range" min="0" max="100" value="75" style="width:100%;accent-color:#123d70"><p class="muted">Puedes cambiar el filtro y su intensidad antes o durante el LIVE. Se aplica también al video que reciben tus espectadores.</p><div><button id="startBtn" class="gold" type="button">🔴 Iniciar LIVE</button><button id="stopBtn" class="stop hidden" type="button">Terminar LIVE</button></div><div id="status" class="msg" aria-live="polite">Preparada para iniciar. Permite el acceso a la cámara y al micrófono cuando el navegador lo solicite.</div><p class="muted">La cámara y el micrófono se activan únicamente cuando pulses Iniciar LIVE. No hay período de prueba gratuito. El LIVE se habilita únicamente para negocios aprobados con suscripción activa.</p></section></main>
@@ -68,25 +78,44 @@ function drawFaceEffects(ctx,w,h,landmarks){
  const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  const top=p(10),left=p(234),right=p(454),chin=p(152),mouthL=p(61),mouthR=p(291),eyeL=p(33),eyeR=p(263);
- const faceW=dist(left,right),faceH=dist(top,chin),size=Math.max(18,faceW*.11);
+ const faceW=dist(left,right),faceH=dist(top,chin),s=Math.max(18,faceW*.12),nose=mid(mouthL,mouthR);
+ const text=(symbol,x,y,size)=>{ctx.font=`${size}px "Apple Color Emoji","Segoe UI Emoji",sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(symbol,x,y)};
+ const ears=(color,innerColor,style="point")=>{
+  ctx.fillStyle=color;ctx.strokeStyle="#563b35";ctx.lineWidth=Math.max(1.5,s*.035);
+  [-1,1].forEach(side=>{const bx=side<0?left.x:right.x,by=top.y+faceH*.08,tx=bx+side*s*(style==="long"?1.05:.72),ty=top.y-s*(style==="long"?2.0:1.05);
+   ctx.beginPath();ctx.moveTo(bx,by);if(style==="round"){ctx.quadraticCurveTo(tx-side*s*.2,ty-s*.3,tx,ty+s*.18);ctx.quadraticCurveTo(tx+side*s*.25,ty+s*.8,bx+side*s*.45,by+s*.3)}else{ctx.quadraticCurveTo(tx-side*s*.18,ty+s*.45,tx,ty);ctx.quadraticCurveTo(tx+side*s*.18,ty+s*.75,bx+side*s*.42,by+s*.32)}ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.fillStyle=innerColor;ctx.beginPath();ctx.ellipse(bx+side*s*.3,by-s*.2,s*.2,s*.48,side*.3,0,Math.PI*2);ctx.fill();ctx.fillStyle=color;
+  });
+ };
+ const noseShape=(color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(nose.x-s*.28,nose.y-s*.12);ctx.quadraticCurveTo(nose.x,nose.y-s*.38,nose.x+s*.28,nose.y-s*.12);ctx.quadraticCurveTo(nose.x,nose.y+s*.22,nose.x-s*.28,nose.y-s*.12);ctx.fill()};
  ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
- if(effect==="makeup"){
-  const cheekL=p(50),cheekR=p(280);
-  ctx.globalAlpha=.28;ctx.fillStyle="#f05b83";
-  [cheekL,cheekR].forEach(q=>{ctx.beginPath();ctx.ellipse(q.x,q.y,size*.65,size*.38,-.12,0,Math.PI*2);ctx.fill()});
-  const lipIds=[61,146,91,181,84,17,314,405,321,375,291,409,270,269,267,0,37,39,40,185];
-  ctx.globalAlpha=.48;ctx.fillStyle="#d92760";ctx.beginPath();lipIds.forEach((id,i)=>{const q=p(id);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)});ctx.closePath();ctx.fill();
-  ctx.globalAlpha=.18;ctx.fillStyle="#fff";[eyeL,eyeR].forEach(q=>{ctx.beginPath();ctx.ellipse(q.x,q.y-size*.35,size*.52,size*.2,0,0,Math.PI*2);ctx.fill()});
- }else if(effect==="dog"){
-  ctx.globalAlpha=.95;ctx.fillStyle="#8b552f";ctx.strokeStyle="#60391f";ctx.lineWidth=Math.max(2,faceW*.012);
-  const ear=(base,tip,inner)=>{ctx.beginPath();ctx.moveTo(base.x,base.y);ctx.quadraticCurveTo(tip.x-size*.35,tip.y-size*.3,tip.x,tip.y);ctx.quadraticCurveTo(tip.x+size*.45,tip.y+size*.55,inner.x,inner.y);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle="#e99b9b";ctx.globalAlpha=.8;ctx.beginPath();ctx.moveTo(base.x+(tip.x-base.x)*.2,base.y+(tip.y-base.y)*.2);ctx.lineTo(tip.x,tip.y+size*.22);ctx.lineTo(inner.x,inner.y);ctx.closePath();ctx.fill();ctx.fillStyle="#8b552f";ctx.globalAlpha=.95};
-  ear(left,{x:left.x-size*.5,y:top.y-faceH*.2},{x:left.x+size*.65,y:top.y+faceH*.12});
-  ear(right,{x:right.x+size*.5,y:top.y-faceH*.2},{x:right.x-size*.65,y:top.y+faceH*.12});
-  const nose=mid(mouthL,mouthR);ctx.fillStyle="#29202a";ctx.beginPath();ctx.ellipse(nose.x,nose.y-size*.12,size*.32,size*.22,0,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle="#29202a";ctx.lineWidth=Math.max(2,size*.07);ctx.beginPath();ctx.moveTo(nose.x,nose.y);ctx.lineTo(nose.x,nose.y+size*.27);ctx.stroke();ctx.beginPath();ctx.arc(nose.x-size*.13,nose.y+size*.27,size*.14,0,Math.PI);ctx.stroke();ctx.beginPath();ctx.arc(nose.x+size*.13,nose.y+size*.27,size*.14,0,Math.PI);ctx.stroke();
- }else if(effect==="hearts"||effect==="sparkles"){
-  const points=[{x:top.x,y:top.y-faceH*.22},{x:left.x-size*.25,y:left.y-faceH*.12},{x:right.x+size*.25,y:right.y-faceH*.12},{x:chin.x,y:chin.y+size*.3}];
-  points.forEach((q,i)=>{const x=q.x,y=q.y+(Math.sin(Date.now()/330+i*2)*size*.18);ctx.save();ctx.translate(x,y);ctx.rotate((i%2?-.25:.25));if(effect==="hearts"){ctx.font=`${size*1.35}px sans-serif`;ctx.textAlign="center";ctx.fillText("💗",0,0)}else{ctx.fillStyle="#ffe27a";ctx.shadowColor="#fff3a6";ctx.shadowBlur=size*.8;ctx.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?size*.22:size*.58;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill()}ctx.restore()});
+ if(effect==="makeup"||effect==="freckles"){
+  const blush=effect==="freckles"?"#ed8c9d":"#f05b83";
+  ctx.globalAlpha=effect==="freckles"?.42:.28;ctx.fillStyle=blush;
+  [p(50),p(280)].forEach(q=>{ctx.beginPath();ctx.ellipse(q.x,q.y,s*.62,s*.34,-.12,0,Math.PI*2);ctx.fill()});
+  if(effect==="makeup"){const ids=[61,146,91,181,84,17,314,405,321,375,291,409,270,269,267,0,37,39,40,185];ctx.globalAlpha=.48;ctx.fillStyle="#d92760";ctx.beginPath();ids.forEach((id,i)=>{const q=p(id);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)});ctx.closePath();ctx.fill()}
+  else{ctx.globalAlpha=.85;ctx.fillStyle="#a95c45";[p(50),p(280)].forEach(q=>{for(let i=0;i<7;i++){const dx=(i%4-1.5)*s*.19,dy=(Math.floor(i/4)-.2)*s*.2;ctx.beginPath();ctx.arc(q.x+dx,q.y+dy,s*.035,0,Math.PI*2);ctx.fill()}})}
+ }else if(effect==="dog"||effect==="cat"||effect==="bunny"||effect==="bear"){
+  if(effect==="dog")ears("#9a623b","#e9a0a0","round");
+  if(effect==="cat")ears("#34313d","#ef9eae","point");
+  if(effect==="bunny")ears("#f4eee9","#ed9caf","long");
+  if(effect==="bear")ears("#81543c","#e7b2a0","round");
+  if(effect==="dog")noseShape("#29202a");else if(effect==="cat")noseShape("#ed91a7");else if(effect==="bunny")noseShape("#ef9aaf");else noseShape("#56372e");
+  if(effect==="cat"||effect==="dog"){ctx.strokeStyle="#fff";ctx.globalAlpha=.8;ctx.lineWidth=Math.max(1.5,s*.025);[-1,1].forEach(side=>{for(let j=0;j<2;j++){ctx.beginPath();ctx.moveTo(nose.x+side*s*.18,nose.y+s*.04);ctx.lineTo(nose.x+side*s*(.9+j*.12),nose.y+s*(.02+j*.22));ctx.stroke()}})}
+ }else if(effect==="glasses"){
+  ctx.strokeStyle="#171c2b";ctx.lineWidth=s*.12;ctx.fillStyle="rgba(35,55,80,.38)";
+  [eyeL,eyeR].forEach(q=>{ctx.beginPath();ctx.ellipse(q.x,q.y,s*.56,s*.37,0,0,Math.PI*2);ctx.fill();ctx.stroke()});
+  ctx.beginPath();ctx.moveTo(eyeL.x+s*.52,eyeL.y);ctx.lineTo(eyeR.x-s*.52,eyeR.y);ctx.stroke();
+ }else if(effect==="crown"){
+  const y=top.y-faceH*.28;ctx.fillStyle="#f6c844";ctx.strokeStyle="#9a6a12";ctx.lineWidth=s*.06;ctx.beginPath();ctx.moveTo(top.x-s*1.05,y+s*.55);ctx.lineTo(top.x-s*.9,y-s*.45);ctx.lineTo(top.x-s*.35,y+s*.02);ctx.lineTo(top.x,y-s*.7);ctx.lineTo(top.x+s*.35,y+s*.02);ctx.lineTo(top.x+s*.9,y-s*.45);ctx.lineTo(top.x+s*1.05,y+s*.55);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle="#e64c70";[-.55,0,.55].forEach(v=>{ctx.beginPath();ctx.arc(top.x+s*v,y+s*.3,s*.09,0,Math.PI*2);ctx.fill()});
+ }else if(effect==="halo"){
+  ctx.strokeStyle="#ffe88a";ctx.shadowColor="#ffe88a";ctx.shadowBlur=s*.5;ctx.lineWidth=s*.12;ctx.beginPath();ctx.ellipse(top.x,top.y-faceH*.38,s*.85,s*.22,0,0,Math.PI*2);ctx.stroke();ctx.shadowBlur=0;
+ }else if(effect==="hearts"||effect==="sparkles"||effect==="butterflies"||effect==="flower"){
+  const symbols=effect==="hearts"?["💗","💕","💖","💞"]:effect==="butterflies"?["🦋","🦋","🦋","🦋"]:effect==="flower"?["🌼","🌸","🌺","🌷"]:["✨","⭐","✦","✨"];
+  const points=[{x:top.x,y:top.y-faceH*.28},{x:left.x-s*.3,y:left.y-faceH*.18},{x:right.x+s*.3,y:right.y-faceH*.18},{x:chin.x,y:chin.y+s*.38}];
+  points.forEach((q,i)=>{const pulse=Math.sin(Date.now()/300+i*1.7);text(symbols[i],q.x,q.y+pulse*s*.18,s*(effect==="butterflies"?1.1:1.0))});
+ }else if(effect==="alien"){
+  ctx.fillStyle="#76e36b";ctx.globalAlpha=.8;[eyeL,eyeR].forEach(q=>{ctx.beginPath();ctx.ellipse(q.x,q.y,s*.25,s*.43,-.12,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;text("👽",top.x,top.y-faceH*.55,s*1.4);
  }
  ctx.restore();
 }

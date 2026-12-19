@@ -149,7 +149,7 @@ footer{text-align:center;color:#7b8798;font-size:12px;padding:22px}
 <div class="process-guide" aria-label="Proceso de activación de negocios">
   <article class="process-step"><span class="number">1</span><strong>Revisar el negocio</strong><p>Comprueba los datos y aprueba el perfil si cumple los requisitos.</p></article>
   <article class="process-step"><span class="number">2</span><strong>Verificar el pago</strong><p>Abre el comprobante y confirma el ingreso real del dinero en tu cuenta.</p></article>
-  <article class="process-step"><span class="number">3</span><strong>Activar un mes</strong><p>En suscripciones, confirma manualmente el pago y activa el período de US$15.</p></article>
+  <article class="process-step"><span class="number">3</span><strong>Activar un mes</strong><p>En suscripciones, confirma manualmente el pago y activa un mes según la tarifa correspondiente: L 390 en Honduras o US$15 en otros países.</p></article>
 </div>
 
 <span class="section-kicker">Paso 1 · Revisión del perfil</span>
@@ -164,7 +164,7 @@ footer{text-align:center;color:#7b8798;font-size:12px;padding:22px}
 
 <span class="section-kicker">Paso 3 · Acceso por suscripción</span>
 <h2 class="section-title" style="margin-top:0">Suscripciones de negocios</h2>
-<p class="intro">Cada mini tienda cuesta US$15 al mes. No hay período de prueba ni cobros automáticos. Activa o renueva únicamente después de confirmar que recibiste el pago completo.</p>
+<p class="intro">Cada mini tienda cuesta L 390 al mes en Honduras o US$15 al mes en otros países. No hay período de prueba ni cobros automáticos. Activa o renueva únicamente después de confirmar que recibiste el pago completo.</p>
 <div id="subscriptionList" aria-live="polite"><div class="empty-list">Cargando suscripciones...</div></div>
 
 <h2 class="section-title">Pedidos de clientes</h2>
@@ -177,7 +177,7 @@ footer{text-align:center;color:#7b8798;font-size:12px;padding:22px}
 <div class="action"><div class="ico">👥</div><div><strong>Administrar negocios</strong><span>Consultar y gestionar los perfiles de los comercios</span></div></div>
 <div class="action"><div class="ico">✅</div><div><strong>Aprobar solicitudes</strong><span>Revisar nuevos registros antes de publicarlos</span></div></div>
 <div class="action"><div class="ico">🛒</div><div><strong>Gestionar mini tiendas</strong><span>Revisar tiendas, productos y publicaciones</span></div></div>
-<div class="action"><div class="ico">💰</div><div><strong>Suscripciones</strong><span>Controlar los planes de US$15 al mes</span></div></div>
+<div class="action"><div class="ico">💰</div><div><strong>Suscripciones</strong><span>Controlar las tarifas de L 390 (Honduras) y US$15 (otros países)</span></div></div>
 <div class="action"><div class="ico">📦</div><div><strong>Pedidos</strong><span>Supervisar el sistema de pedidos de clientes</span></div></div>
 <div class="action"><div class="ico">⚙️</div><div><strong>Configuración</strong><span>Administrar las opciones generales de la plataforma</span></div></div>
 </div>
@@ -387,7 +387,7 @@ async function loadSubscriptions() {
 }
 
 async function activateSubscription(sub) {
-  if (!confirm('¿Confirmas que recibiste el pago completo de la suscripción mensual (equivalente a US$15) y deseas activar un mes?')) return;
+  if (!confirm('¿Confirmas que verificaste el pago completo según la tarifa correspondiente (L 390 en Honduras o US$15 en otros países) y deseas activar un mes?')) return;
   const now = new Date();
   const end = new Date(now);
   end.setMonth(end.getMonth() + 1);

@@ -226,12 +226,12 @@ section{scroll-margin-top:90px}
 <section class="category-strip" aria-label="Explorar por categoría">
   <div class="category-strip-head"><div><h2>¿Qué estás buscando?</h2><p>Explora negocios por categoría.</p></div><a href="#negocios" style="color:#15569a;font-size:13px;font-weight:850;text-decoration:none">Ver directorio →</a></div>
   <div class="category-grid">
-    <a class="category-tile" href="#negocios"><span class="cat-icon">👗</span><strong>Ropa y accesorios</strong><small>Moda y estilo</small></a>
-    <a class="category-tile" href="#negocios"><span class="cat-icon">🍔</span><strong>Restaurantes y comida</strong><small>Sabores cerca de ti</small></a>
-    <a class="category-tile" href="#negocios"><span class="cat-icon">💇</span><strong>Belleza y salones</strong><small>Cuida tu imagen</small></a>
-    <a class="category-tile" href="#negocios"><span class="cat-icon">📱</span><strong>Celulares y tecnología</strong><small>Conecta y descubre</small></a>
-    <a class="category-tile" href="#negocios"><span class="cat-icon">🏡</span><strong>Hogar y decoración</strong><small>Ideas para tu espacio</small></a>
-    <a class="category-tile" href="#negocios"><span class="cat-icon">🛍️</span><strong>Otros negocios</strong><small>Mucho por descubrir</small></a>
+    <a class="category-tile" href="#negocios" data-category="Ropa y accesorios"><span class="cat-icon">👗</span><strong>Ropa y accesorios</strong><small>Moda y estilo</small></a>
+    <a class="category-tile" href="#negocios" data-category="Restaurantes y comida"><span class="cat-icon">🍔</span><strong>Restaurantes y comida</strong><small>Sabores cerca de ti</small></a>
+    <a class="category-tile" href="#negocios" data-category="Belleza y salones"><span class="cat-icon">💇</span><strong>Belleza y salones</strong><small>Cuida tu imagen</small></a>
+    <a class="category-tile" href="#negocios" data-category="Celulares y tecnología"><span class="cat-icon">📱</span><strong>Celulares y tecnología</strong><small>Conecta y descubre</small></a>
+    <a class="category-tile" href="#negocios" data-category="Hogar y decoración"><span class="cat-icon">🏡</span><strong>Hogar y decoración</strong><small>Ideas para tu espacio</small></a>
+    <a class="category-tile" href="#negocios" data-category="Otros negocios"><span class="cat-icon">🛍️</span><strong>Otros negocios</strong><small>Mucho por descubrir</small></a>
   </div>
 </section>
 <section class="app-shortcuts" aria-label="Accesos rápidos"><a class="app-shortcut" href="#negocios"><span class="shortcut-icon">🛍️</span><strong>Explorar negocios</strong><small>Encuentra tiendas</small></a><a class="app-shortcut" href="registro.html"><span class="shortcut-icon">＋</span><strong>Registrar negocio</strong><small>Abre tu mini tienda</small></a><a class="app-shortcut" href="mi-cuenta.html"><span class="shortcut-icon">♡</span><strong>Mis favoritos</strong><small>Tiendas que sigues</small></a><a class="app-shortcut" href="#live"><span class="shortcut-icon">🔴</span><strong>En vivo</strong><small>Descubre transmisiones</small></a></section><main>
@@ -619,6 +619,23 @@ section{scroll-margin-top:90px}
   }
   directorySearch.addEventListener("input", renderDirectory);
   categoryFilter.addEventListener("change", renderDirectory);
+
+  // Las tarjetas de categoría llevan al directorio con el filtro correspondiente.
+  document.querySelectorAll(".category-tile[data-category]").forEach(tile => {
+    tile.addEventListener("click", () => {
+      const category = tile.dataset.category;
+      const optionExists = [...categoryFilter.options].some(option => option.value === category);
+      if (optionExists) {
+        categoryFilter.value = category;
+        directorySearch.value = "";
+      } else {
+        categoryFilter.value = "";
+        directorySearch.value = category;
+      }
+      renderDirectory();
+    });
+  });
+
   loadApprovedBusinesses();
 </script>
 </body>

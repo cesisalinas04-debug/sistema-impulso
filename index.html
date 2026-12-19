@@ -320,6 +320,14 @@ section{scroll-margin-top:90px}
   .app-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 
+/* IMPULSO DESPEGA · escaparate de exposición rotativa */
+.despega-panel{margin:28px 0;padding:clamp(20px,4vw,32px);border:1px solid #d8e4f2;border-radius:24px;background:radial-gradient(circle at 90% 5%,#e8f2ff 0,transparent 34%),linear-gradient(145deg,#fff,#f4f8fd);box-shadow:0 12px 34px #102b4c0c}
+.despega-heading{max-width:760px;margin-bottom:18px}.despega-kicker{font-size:10px;font-weight:900;letter-spacing:1.5px;color:#b18425}.despega-heading h2{margin:7px 0;color:#102d51;font-size:clamp(24px,4vw,34px)}.despega-heading p{margin:0;color:#64748b;line-height:1.65;font-size:14px}
+.despega-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:13px}
+.despega-card{display:flex;gap:13px;align-items:center;min-width:0;padding:13px;border:1px solid #dfe8f3;border-radius:17px;background:#fff;box-shadow:0 6px 18px #102b4c09}
+.despega-art{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;overflow:hidden;border-radius:14px;background:linear-gradient(140deg,#0b2b52,#1d5792);color:#f5d77e;font-size:29px}.despega-art img{width:100%;height:100%;object-fit:cover}
+.despega-info{min-width:0;flex:1}.despega-info small{display:block;color:#b18425;font-size:9px;font-weight:900;letter-spacing:.8px;text-transform:uppercase}.despega-info h3{margin:5px 0;color:#15345a;font-size:15px;overflow-wrap:anywhere}.despega-info p{margin:0 0 9px;color:#718096;font-size:11px;line-height:1.4}.despega-info a{display:inline-flex;padding:8px 11px;border-radius:9px;background:#123d70;color:#fff;text-decoration:none;font-size:11px;font-weight:800}
+@media(max-width:560px){.despega-card{padding:10px}.despega-art{width:64px;height:64px;flex-basis:64px}}
 </style>
 </head>
 <body>
@@ -401,6 +409,11 @@ section{scroll-margin-top:90px}
     <div class="directory" id="businessDirectory" aria-live="polite">
       <p class="intro">Cargando negocios aprobados...</p>
     </div>
+  </section>
+
+  <section id="despega" class="despega-panel">
+    <div class="despega-heading"><span class="despega-kicker">◆ OPORTUNIDADES PARA EMPRENDER</span><h2>IMPULSO DESPEGA</h2><p>Descubre negocios que merecen una oportunidad. Nuestro escaparate rota diariamente para dar visibilidad a distintas tiendas aprobadas, no solamente a las que tienen más seguidores.</p></div>
+    <div id="despegaBusinesses" class="despega-grid"><p class="intro">Preparando oportunidades para descubrir...</p></div>
   </section>
 
   <section id="novedades" class="updates">
@@ -740,6 +753,52 @@ section{scroll-margin-top:90px}
       body.append(status,name,platform,title,action);card.append(cover,body);box.append(card);
     });
   }
+  function renderImpulsoDespega(){
+    const container=document.getElementById("despegaBusinesses");
+    if(!container)return;
+    container.replaceChildren();
+    if(!approvedBusinesses.length){
+      const empty=document.createElement("p");
+      empty.className="intro";
+      empty.textContent="Pronto podrás descubrir aquí negocios participantes.";
+      container.appendChild(empty);
+      return;
+    }
+    // Rotación diaria determinista: todos los negocios aprobados pueden aparecer,
+    // sin ordenar por seguidores, likes ni ventas.
+    const stable=[...approvedBusinesses].sort((a,b)=>String(a.id).localeCompare(String(b.id)));
+    const day=Math.floor(Date.now()/86400000);
+    const offset=day%stable.length;
+    const rotated=[...stable.slice(offset),...stable.slice(0,offset)];
+    rotated.slice(0,3).forEach(business=>{
+      const card=document.createElement("article");
+      card.className="despega-card";
+      const art=document.createElement("div");
+      art.className="despega-art";
+      if(business.logo_url){
+        const img=document.createElement("img");
+        img.src=business.logo_url;
+        img.alt="Imagen de "+(business.name||"negocio");
+        img.loading="lazy";
+        art.appendChild(img);
+      }else{art.textContent="🏪";}
+      const info=document.createElement("div");
+      info.className="despega-info";
+      const kicker=document.createElement("small");
+      kicker.textContent="Oportunidad para descubrir";
+      const title=document.createElement("h3");
+      title.textContent=business.name||"Negocio participante";
+      const detail=document.createElement("p");
+      detail.textContent=[business.category,business.city].filter(Boolean).join(" · ")||"Conoce esta tienda";
+      const link=document.createElement("a");
+      link.href="productos.html?negocio="+encodeURIComponent(business.id);
+      link.textContent="Conocer tienda →";
+      info.append(kicker,title,detail,link);
+      card.append(art,info);
+      container.appendChild(card);
+    });
+  }
+
   async function loadApprovedBusinesses(){
     const directory = document.getElementById("businessDirectory");
     try {
@@ -747,6 +806,7 @@ section{scroll-margin-top:90px}
         .rpc("get_public_business_directory");
       if(error) throw error;
       approvedBusinesses = data || [];
+      renderImpulsoDespega();
       const {data:{user}} = await db.auth.getUser();
       if(user){
         const [favorites, follows] = await Promise.all([

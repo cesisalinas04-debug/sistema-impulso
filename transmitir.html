@@ -26,43 +26,71 @@ main{max-width:1100px;margin-left:auto;margin-right:auto}
 <main><section id="loginPanel" class="panel"><h1>Inicia sesión para transmitir</h1><p>Usa la cuenta propietaria del negocio. No compartas tu contraseña.</p><form id="loginForm"><label>Correo electrónico</label><input id="email" type="email" autocomplete="username" required><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" required><button class="gold" type="submit">Iniciar sesión</button></form><div id="loginMsg" class="msg hidden"></div></section>
 <section id="hostPanel" class="panel hidden"><h1>Transmitir desde IMPULSO NEGOCIOS</h1><p id="businessName"></p><div class="destinations"><h2>¿Dónde quieres transmitir?</h2><p class="muted">Elige dónde quieres que aparezca tu LIVE. La transmisión propia de Impulso ya está conectada.</p><label class="destination"><input type="checkbox" id="destImpulso" checked disabled><span><strong>🔵 Solo IMPULSO NEGOCIOS</strong><small>Disponible ahora · Tus clientes lo ven dentro de tu tienda.</small></span></label><label class="destination"><input type="checkbox" id="destTikTok"><span><strong>🎵 TikTok</strong><small>Opcional · requiere acceso RTMP de TikTok; no está verificado en esta cuenta.</small></span></label><label class="destination"><input type="checkbox" id="destFacebook"><span><strong>📘 Facebook</strong><small>Opcional · requiere credenciales RTMP de Facebook; no está verificado.</small></span></label><label class="destination"><input type="checkbox" id="destYoutube"><span><strong>▶ YouTube</strong><small>Conexión externa pendiente.</small></span></label><div id="destinationInfo" class="msg">Tu LIVE de IMPULSO NEGOCIOS está conectado. Para retransmitir a otras plataformas, introduce la dirección RTMP que cada una te proporciona. No compartas estas claves con nadie.</div><div id="rtmpFields" class="hidden"><label id="tiktokLabel" class="hidden" for="tiktokRtmp">Dirección RTMP de TikTok (servidor + clave)</label><input id="tiktokRtmp" class="hidden" type="password" autocomplete="off" placeholder="Pega aquí la dirección RTMP de TikTok"><label id="facebookLabel" class="hidden" for="facebookRtmp">Dirección RTMP de Facebook (servidor + clave)</label><input id="facebookRtmp" class="hidden" type="password" autocomplete="off" placeholder="Pega aquí la dirección RTMP de Facebook"><label id="youtubeLabel" class="hidden" for="youtubeRtmp">Dirección RTMP de YouTube (servidor + clave)</label><input id="youtubeRtmp" class="hidden" type="password" autocomplete="off" placeholder="Pega aquí la dirección RTMP de YouTube"><p class="muted">Las direcciones se envían directamente a la función privada de LiveKit para iniciar la retransmisión. No se guardan en el perfil del negocio.</p></div></div><div class="panel" style="margin:14px 0;background:#f8fafc"><h2>🎵 Compartir LIVE de TikTok en tu tienda</h2><p>Cuando estés transmitiendo en TikTok, copia el enlace público de tu LIVE y pégalo aquí. Tus clientes verán un botón en esta tienda para abrir la transmisión en TikTok.</p><label for="tiktokLiveLink">Enlace público de tu LIVE de TikTok</label><input id="tiktokLiveLink" type="url" inputmode="url" placeholder="https://www.tiktok.com/@usuario/live"><button id="publishTikTokLink" type="button" class="gold">Publicar enlace en mi tienda</button><button id="removeTikTokLink" type="button" class="stop">Quitar enlace</button><div id="tiktokLinkStatus" class="msg" aria-live="polite">Este enlace no transmite el video dentro de la tienda; abre TikTok para verlo.</div></div><div class="panel" style="margin:14px 0;background:#f8fafc"><h2>🎵 Mostrar mi perfil y videos de TikTok en mi tienda</h2><p>Agrega el enlace público de tu perfil. IMPULSO mostrará tu perfil y hasta 10 videos recientes de TikTok dentro de tu tienda, si la cuenta es pública.</p><label for="tiktokProfileLink">Enlace de tu perfil de TikTok</label><input id="tiktokProfileLink" type="url" inputmode="url" placeholder="https://www.tiktok.com/@tunegocio"><button id="publishTikTokProfile" type="button" class="gold">Mostrar TikTok en mi tienda</button><button id="removeTikTokProfile" type="button" class="stop">Quitar perfil</button><div id="tiktokProfileStatus" class="msg" aria-live="polite">Este perfil se mostrará dentro de la tienda; los videos se reproducen desde el reproductor oficial de TikTok.</div></div><label for="liveTitle">Título de tu transmisión</label><input id="liveTitle" maxlength="120" value="Estamos en vivo"><video id="preview" autoplay playsinline muted></video>
 <div class="face-effects" style="margin:14px 0;padding:14px;border:1px solid #d9e4f2;border-radius:14px;background:#f8fbff">
-<strong style="color:#12365e">✨ Efectos de rostro estilo TikTok</strong>
-<p class="muted">Efectos que siguen tu cara mientras te mueves. Se aplican al video que ven tus espectadores.</p>
-<div style="display:flex;gap:10px;overflow-x:auto;padding:10px 2px 14px;scroll-snap-type:x mandatory" id="faceEffectPicker" aria-label="Carrusel de efectos">
-<button type="button" class="effect-tile active" data-effect="off"><span>🚫</span><small>Original</small></button>
-<button type="button" class="effect-tile" data-effect="makeup"><span>💄</span><small>Glam</small></button>
-<button type="button" class="effect-tile" data-effect="dog"><span>🐶</span><small>Perrito</small></button>
-<button type="button" class="effect-tile" data-effect="cat"><span>🐱</span><small>Gatito</small></button>
-<button type="button" class="effect-tile" data-effect="bunny"><span>🐰</span><small>Conejo</small></button>
-<button type="button" class="effect-tile" data-effect="bear"><span>🐻</span><small>Osito</small></button>
-<button type="button" class="effect-tile" data-effect="glasses"><span>🕶️</span><small>Gafas</small></button>
-<button type="button" class="effect-tile" data-effect="crown"><span>👑</span><small>Corona</small></button>
-<button type="button" class="effect-tile" data-effect="halo"><span>😇</span><small>Ángel</small></button>
-<button type="button" class="effect-tile" data-effect="hearts"><span>💗</span><small>Corazones</small></button>
-<button type="button" class="effect-tile" data-effect="sparkles"><span>✨</span><small>Brillos</small></button>
-<button type="button" class="effect-tile" data-effect="butterfly"><span>🦋</span><small>Mariposa</small></button>
+<strong style="color:#12365e">✨ Efectos de rostro estilo TikTok · 38 efectos</strong>
+<p class="muted">Elige cualquiera de los efectos visuales. Todos aparecen en pantalla y puedes cambiarlos antes o durante tu LIVE.</p>
+<div id="faceEffectPicker" class="effect-grid" aria-label="Galería de efectos">
+<button type="button" class="effect-tile active" data-effect="off" aria-label="Aplicar efecto Original"><span>🚫</span><small>Original</small></button>
+<button type="button" class="effect-tile" data-effect="makeup" aria-label="Aplicar efecto Maquillaje"><span>💄</span><small>Maquillaje</small></button>
+<button type="button" class="effect-tile" data-effect="dog" aria-label="Aplicar efecto Perrito"><span>🐶</span><small>Perrito</small></button>
+<button type="button" class="effect-tile" data-effect="cat" aria-label="Aplicar efecto Gatito"><span>🐱</span><small>Gatito</small></button>
+<button type="button" class="effect-tile" data-effect="bunny" aria-label="Aplicar efecto Conejito"><span>🐰</span><small>Conejito</small></button>
+<button type="button" class="effect-tile" data-effect="bear" aria-label="Aplicar efecto Osito"><span>🐻</span><small>Osito</small></button>
+<button type="button" class="effect-tile" data-effect="glasses" aria-label="Aplicar efecto Gafas"><span>🕶️</span><small>Gafas</small></button>
+<button type="button" class="effect-tile" data-effect="crown" aria-label="Aplicar efecto Corona"><span>👑</span><small>Corona</small></button>
+<button type="button" class="effect-tile" data-effect="halo" aria-label="Aplicar efecto Halo"><span>😇</span><small>Halo</small></button>
+<button type="button" class="effect-tile" data-effect="hearts" aria-label="Aplicar efecto Corazones"><span>💗</span><small>Corazones</small></button>
+<button type="button" class="effect-tile" data-effect="sparkles" aria-label="Aplicar efecto Brillos"><span>✨</span><small>Brillos</small></button>
+<button type="button" class="effect-tile" data-effect="butterflies" aria-label="Aplicar efecto Mariposas"><span>🦋</span><small>Mariposas</small></button>
+<button type="button" class="effect-tile" data-effect="freckles" aria-label="Aplicar efecto Pecas"><span>🌸</span><small>Pecas</small></button>
+<button type="button" class="effect-tile" data-effect="alien" aria-label="Aplicar efecto Alien"><span>👽</span><small>Alien</small></button>
+<button type="button" class="effect-tile" data-effect="flower" aria-label="Aplicar efecto Flores"><span>🌼</span><small>Flores</small></button>
+<button type="button" class="effect-tile" data-effect="fox" aria-label="Aplicar efecto Zorrito"><span>🦊</span><small>Zorrito</small></button>
+<button type="button" class="effect-tile" data-effect="panda" aria-label="Aplicar efecto Panda"><span>🐼</span><small>Panda</small></button>
+<button type="button" class="effect-tile" data-effect="deer" aria-label="Aplicar efecto Ciervito"><span>🦌</span><small>Ciervito</small></button>
+<button type="button" class="effect-tile" data-effect="unicorn" aria-label="Aplicar efecto Unicornio"><span>🦄</span><small>Unicornio</small></button>
+<button type="button" class="effect-tile" data-effect="devil" aria-label="Aplicar efecto Diablito"><span>😈</span><small>Diablito</small></button>
+<button type="button" class="effect-tile" data-effect="angel" aria-label="Aplicar efecto Angelito"><span>👼</span><small>Angelito</small></button>
+<button type="button" class="effect-tile" data-effect="heartEyes" aria-label="Aplicar efecto Ojos corazón"><span>😍</span><small>Ojos corazón</small></button>
+<button type="button" class="effect-tile" data-effect="starEyes" aria-label="Aplicar efecto Ojos estrella"><span>🤩</span><small>Ojos estrella</small></button>
+<button type="button" class="effect-tile" data-effect="moustache" aria-label="Aplicar efecto Bigote"><span>🥸</span><small>Bigote</small></button>
+<button type="button" class="effect-tile" data-effect="mask" aria-label="Aplicar efecto Máscara"><span>🎭</span><small>Máscara</small></button>
+<button type="button" class="effect-tile" data-effect="flowerCrown" aria-label="Aplicar efecto Corona floral"><span>🌺</span><small>Corona floral</small></button>
+<button type="button" class="effect-tile" data-effect="rainbow" aria-label="Aplicar efecto Arcoíris"><span>🌈</span><small>Arcoíris</small></button>
+<button type="button" class="effect-tile" data-effect="glam" aria-label="Aplicar efecto Glam"><span>💎</span><small>Glam</small></button>
+<button type="button" class="effect-tile" data-effect="softBeauty" aria-label="Aplicar efecto Belleza suave"><span>🌷</span><small>Belleza suave</small></button>
+<button type="button" class="effect-tile" data-effect="anime" aria-label="Aplicar efecto Anime"><span>🎀</span><small>Anime</small></button>
+<button type="button" class="effect-tile" data-effect="crying" aria-label="Aplicar efecto Lágrimas"><span>🥹</span><small>Lágrimas</small></button>
+<button type="button" class="effect-tile" data-effect="clown" aria-label="Aplicar efecto Payasito"><span>🤡</span><small>Payasito</small></button>
+<button type="button" class="effect-tile" data-effect="money" aria-label="Aplicar efecto Dinero"><span>💸</span><small>Dinero</small></button>
+<button type="button" class="effect-tile" data-effect="confetti" aria-label="Aplicar efecto Confeti"><span>🎉</span><small>Confeti</small></button>
+<button type="button" class="effect-tile" data-effect="snow" aria-label="Aplicar efecto Nieve"><span>❄️</span><small>Nieve</small></button>
+<button type="button" class="effect-tile" data-effect="neon" aria-label="Aplicar efecto Neón"><span>💜</span><small>Neón</small></button>
+<button type="button" class="effect-tile" data-effect="fire" aria-label="Aplicar efecto Fuego"><span>🔥</span><small>Fuego</small></button>
+<button type="button" class="effect-tile" data-effect="pixel" aria-label="Aplicar efecto Pixel"><span>👾</span><small>Pixel</small></button>
+<button type="button" class="effect-tile" data-effect="starsRain" aria-label="Aplicar efecto Lluvia estrellas"><span>🌟</span><small>Lluvia estrellas</small></button>
 </div>
 <style>
-.effect-tile{flex:0 0 76px;scroll-snap-align:start;border:1px solid #d5dfeb;background:#fff;border-radius:13px;padding:9px 5px;color:#17375d;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-height:83px}
-.effect-tile span{font-size:29px;line-height:1.2}.effect-tile small{font-size:11px;white-space:nowrap}
+.effect-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:10px 0}
+.effect-tile{width:100%;min-width:0;margin:0;border:1px solid #d5dfeb;background:#fff;border-radius:13px;padding:10px 4px;color:#17375d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;min-height:82px}
+.effect-tile span{font-size:28px;line-height:1.2}.effect-tile small{font-size:11px;white-space:normal;text-align:center}
 .effect-tile.active{border:2px solid #e4b84f;background:#fff8e6;box-shadow:0 0 0 2px #e4b84f33}
+@media(min-width:650px){.effect-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
-<label for="faceEffectSelect">Elige un efecto</label>
-<select id="faceEffectSelect" aria-label="Efecto seleccionado" style="display:none;width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px">
-<option value="off">Sin efecto de rostro</option>
-<option value="makeup">💄 Maquillaje glam</option>
+<select id="faceEffectSelect" aria-label="Efecto seleccionado" style="display:none">
+<option value="off">🚫 Original</option>
+<option value="makeup">💄 Maquillaje</option>
 <option value="dog">🐶 Perrito</option>
 <option value="cat">🐱 Gatito</option>
 <option value="bunny">🐰 Conejito</option>
 <option value="bear">🐻 Osito</option>
-<option value="glasses">🕶️ Gafas divertidas</option>
-<option value="crown">👑 Corona real</option>
-<option value="halo">😇 Halo angelical</option>
-<option value="hearts">💗 Lluvia de corazones</option>
-<option value="sparkles">✨ Destellos mágicos</option>
+<option value="glasses">🕶️ Gafas</option>
+<option value="crown">👑 Corona</option>
+<option value="halo">😇 Halo</option>
+<option value="hearts">💗 Corazones</option>
+<option value="sparkles">✨ Brillos</option>
 <option value="butterflies">🦋 Mariposas</option>
-<option value="freckles">🌸 Pecas y rubor</option>
-<option value="alien">👽 Alienígena</option>
+<option value="freckles">🌸 Pecas</option>
+<option value="alien">👽 Alien</option>
 <option value="flower">🌼 Flores</option>
 <option value="fox">🦊 Zorrito</option>
 <option value="panda">🐼 Panda</option>
@@ -70,26 +98,26 @@ main{max-width:1100px;margin-left:auto;margin-right:auto}
 <option value="unicorn">🦄 Unicornio</option>
 <option value="devil">😈 Diablito</option>
 <option value="angel">👼 Angelito</option>
-<option value="heartEyes">😍 Ojos de corazón</option>
-<option value="starEyes">🤩 Ojos brillantes</option>
-<option value="moustache">🥸 Bigote divertido</option>
-<option value="mask">🎭 Máscara elegante</option>
-<option value="flowerCrown">🌺 Corona de flores</option>
+<option value="heartEyes">😍 Ojos corazón</option>
+<option value="starEyes">🤩 Ojos estrella</option>
+<option value="moustache">🥸 Bigote</option>
+<option value="mask">🎭 Máscara</option>
+<option value="flowerCrown">🌺 Corona floral</option>
 <option value="rainbow">🌈 Arcoíris</option>
-<option value="glam">💎 Glam brillante</option>
-<option value="softBeauty">🌷 Belleza natural</option>
-<option value="anime">🎀 Ojos anime</option>
-<option value="crying">🥹 Lágrimas dramáticas</option>
+<option value="glam">💎 Glam</option>
+<option value="softBeauty">🌷 Belleza suave</option>
+<option value="anime">🎀 Anime</option>
+<option value="crying">🥹 Lágrimas</option>
 <option value="clown">🤡 Payasito</option>
-<option value="money">💸 Lluvia de dinero</option>
+<option value="money">💸 Dinero</option>
 <option value="confetti">🎉 Confeti</option>
-<option value="snow">❄️ Nieve mágica</option>
-<option value="neon">💜 Contorno neón</option>
-<option value="fire">🔥 Corona de fuego</option>
-<option value="pixel">👾 Pixel divertido</option>
-<option value="starsRain">🌟 Lluvia de estrellas</option>
+<option value="snow">❄️ Nieve</option>
+<option value="neon">💜 Neón</option>
+<option value="fire">🔥 Fuego</option>
+<option value="pixel">👾 Pixel</option>
+<option value="starsRain">🌟 Lluvia estrellas</option>
 </select>
-<div id="faceEffectStatus" class="msg" aria-live="polite">Los efectos faciales se preparan al iniciar la cámara. Necesitas buena iluminación para un mejor seguimiento.</div>
+<div id="faceEffectStatus" class="msg" aria-live="polite">Selecciona uno de los 38 efectos. El seguimiento facial se prepara al iniciar la cámara.</div>
 </div><label for="filterSelect">✨ Filtros estilo TikTok</label><select id="filterSelect" style="width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px"><optgroup label="Natural y belleza"><option value="none">Natural</option><option value="beauty">Belleza suave</option><option value="glow">Piel luminosa</option><option value="rosy">Rosado</option><option value="fresh">Fresco</option></optgroup><optgroup label="Color y ambiente"><option value="warm">Cálido</option><option value="golden">Dorado</option><option value="cool">Frío</option><option value="vivid">Colores vivos</option><option value="dreamy">Sueño</option></optgroup><optgroup label="Estilos"><option value="cinema">Cinemático</option><option value="vintage">Vintage</option><option value="bw">Blanco y negro</option><option value="sepia">Sepia</option><option value="bright">Brillante</option></optgroup></select><label for="filterStrength">Intensidad del filtro</label><input id="filterStrength" type="range" min="0" max="100" value="75" style="width:100%;accent-color:#123d70"><p class="muted">Puedes cambiar el filtro y su intensidad antes o durante el LIVE. Se aplica también al video que reciben tus espectadores.</p><div><button id="startBtn" class="gold" type="button">🔴 Iniciar LIVE</button><button id="stopBtn" class="stop hidden" type="button">Terminar LIVE</button></div><div id="status" class="msg" aria-live="polite">Preparada para iniciar. Permite el acceso a la cámara y al micrófono cuando el navegador lo solicite.</div><p class="muted">La cámara y el micrófono se activan únicamente cuando pulses Iniciar LIVE. No hay período de prueba gratuito. El LIVE se habilita únicamente para negocios aprobados con suscripción activa.</p></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_URL="https://zuwtgglbjxxozhypxucr.supabase.co",SUPABASE_KEY="sb_publishable_RDprODytm8SdfOJxtDsE5Q_v5uNy6Ro",db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);

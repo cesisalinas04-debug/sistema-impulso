@@ -64,6 +64,14 @@ footer{text-align:center;color:#7b8798;font-size:12px;padding:22px}
 .subscription-status.expired,.subscription-status.cancelled{background:#fde8e8;color:#9b1c1c}
 #dashboard{display:none}
 .small-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}
+.process-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 24px}
+.process-step{background:#fff;border:1px solid #dce5f0;border-radius:15px;padding:16px;box-shadow:0 5px 18px #0b244008}
+.process-step .number{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:50%;background:#e8f0fb;color:#123d70;font-weight:800;margin-bottom:9px}
+.process-step strong{display:block;color:#12365e;margin-bottom:5px}
+.process-step p{margin:0;color:#64748b;font-size:13px;line-height:1.5}
+.section-kicker{display:inline-block;margin-bottom:6px;color:#8a6819;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:680px){.process-guide{grid-template-columns:1fr}.process-step{display:grid;grid-template-columns:38px 1fr;column-gap:10px}.process-step .number{grid-row:span 2;margin:0}.process-step strong{align-self:end}}
+
 @media(max-width:600px){h1{font-size:23px}.login-card{margin:28px auto;padding:20px}}
 </style>
 </head>
@@ -138,14 +146,26 @@ footer{text-align:center;color:#7b8798;font-size:12px;padding:22px}
 
 <div id="dashboardMessage" class="message" role="status" aria-live="polite"></div>
 
-<h2 class="section-title">Negocios registrados</h2>
+<div class="process-guide" aria-label="Proceso de activación de negocios">
+  <article class="process-step"><span class="number">1</span><strong>Revisar el negocio</strong><p>Comprueba los datos y aprueba el perfil si cumple los requisitos.</p></article>
+  <article class="process-step"><span class="number">2</span><strong>Verificar el pago</strong><p>Abre el comprobante y confirma el ingreso real del dinero en tu cuenta.</p></article>
+  <article class="process-step"><span class="number">3</span><strong>Activar un mes</strong><p>En suscripciones, confirma manualmente el pago y activa el período de US$15.</p></article>
+</div>
+
+<span class="section-kicker">Paso 1 · Revisión del perfil</span>
+<h2 class="section-title" style="margin-top:0">Negocios registrados</h2>
+<p class="intro">Aprobar un negocio no activa su mini tienda. La activación requiere completar también la verificación y el pago.</p>
 <div id="businessList" aria-live="polite"><div class="empty-list">Cargando negocios...</div></div>
 
-<h2 class="section-title">Suscripciones de negocios</h2>
-<p class="intro">Cada mini tienda cuesta US$15 al mes. No hay período de prueba ni cobros automáticos. Activa una suscripción únicamente después de confirmar el pago.</p>
-<div id="subscriptionList" aria-live="polite"><div class="empty-list">Cargando suscripciones...</div></div>
+<span class="section-kicker">Paso 2 · Confirmación del dinero</span>
+<h2 class="section-title" style="margin-top:0">Comprobantes de pago recibidos</h2>
+<p class="intro">Revisa el comprobante y confirma que el dinero llegó a tu cuenta antes de marcarlo como verificado. Esta aprobación no activa por sí sola la suscripción.</p>
+<div id="paymentReportsList" aria-live="polite"><div class="empty-list">Cargando comprobantes...</div></div>
 
-<h2 class="section-title">Comprobantes de pago recibidos</h2><p class="intro">Revisa el comprobante y confirma que el dinero llegó a tu cuenta antes de aprobarlo. Aprobar el reporte no activa por sí solo la suscripción; luego puedes activarla en la sección de suscripciones.</p><div id="paymentReportsList" aria-live="polite"><div class="empty-list">Cargando comprobantes...</div></div>
+<span class="section-kicker">Paso 3 · Acceso por suscripción</span>
+<h2 class="section-title" style="margin-top:0">Suscripciones de negocios</h2>
+<p class="intro">Cada mini tienda cuesta US$15 al mes. No hay período de prueba ni cobros automáticos. Activa o renueva únicamente después de confirmar que recibiste el pago completo.</p>
+<div id="subscriptionList" aria-live="polite"><div class="empty-list">Cargando suscripciones...</div></div>
 
 <h2 class="section-title">Pedidos de clientes</h2>
 <p class="intro">Consulta los pedidos recibidos en toda la plataforma y actualiza su estado. El cliente verá el cambio en sus avisos.</p>

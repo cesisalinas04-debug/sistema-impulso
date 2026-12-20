@@ -33,3 +33,33 @@ body:not(.elegante):not(.moderna) .appBottomNav,
 body:not(.elegante):not(.moderna) .impulso-bottom-nav,
 body:not(.elegante):not(.moderna) .impulso-nav-unified{backdrop-filter:blur(16px)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}body:not(.elegante):not(.moderna) *,body:not(.elegante):not(.moderna) *::before,body:not(.elegante):not(.moderna) *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Marco de aplicación: navegación coherente, zonas táctiles y espacio seguro */
+body:not(.elegante):not(.moderna){min-height:100vh;min-height:100dvh;padding-bottom:92px!important;background-attachment:fixed!important}
+body:not(.elegante):not(.moderna)>header{position:sticky;top:0;z-index:80;padding-top:max(12px,env(safe-area-inset-top));backdrop-filter:blur(16px)}
+body:not(.elegante):not(.moderna)>main{width:min(100% - 24px,1040px);margin-left:auto;margin-right:auto;padding-bottom:24px}
+body:not(.elegante):not(.moderna) .app-bottom-nav,
+body:not(.elegante):not(.moderna) .impulso-bottom-nav,
+body:not(.elegante):not(.moderna) .impulso-nav-unified,
+body:not(.elegante):not(.moderna) nav.app-bottom-nav{position:fixed!important;left:8px!important;right:8px!important;bottom:max(7px,env(safe-area-inset-bottom))!important;z-index:120!important;width:auto!important;max-width:820px!important;margin:0 auto!important;display:flex!important;justify-content:space-around!important;align-items:stretch!important;gap:3px!important;padding:8px 6px!important;border:1px solid var(--imp-gold)!important;border-radius:19px!important;background:linear-gradient(105deg,#02091bf5,#082b63f5 55%,#03132ff5)!important;box-shadow:0 8px 30px #0009,0 0 18px #087bff44!important;backdrop-filter:blur(18px)!important}
+body:not(.elegante):not(.moderna) .app-bottom-nav a,
+body:not(.elegante):not(.moderna) .impulso-bottom-nav a,
+body:not(.elegante):not(.moderna) .impulso-nav-unified a{flex:1!important;min-width:0!important;min-height:48px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:4px!important;padding:5px 2px!important;border-radius:12px!important;color:#e9f2ff!important;text-decoration:none!important;font-size:10px!important;font-weight:850!important}
+body:not(.elegante):not(.moderna) .app-bottom-nav a span:first-child,
+body:not(.elegante):not(.moderna) .impulso-bottom-nav a span{font-size:20px!important;line-height:1.1!important}
+body:not(.elegante):not(.moderna) .app-bottom-nav a.active,
+body:not(.elegante):not(.moderna) .impulso-bottom-nav a.active,
+body:not(.elegante):not(.moderna) .impulso-nav-unified a.active{color:var(--imp-gold2)!important;background:#ffffff16!important}
+body:not(.elegante):not(.moderna) button,body:not(.elegante):not(.moderna) .btn,body:not(.elegante):not(.moderna) a.btn{min-height:42px}
+body:not(.elegante):not(.moderna) .panel,body:not(.elegante):not(.moderna) .hero,body:not(.elegante):not(.moderna) .studio-panel{overflow-wrap:anywhere}
+@media(min-width:800px){
+ body:not(.elegante):not(.moderna){padding-bottom:28px!important}
+ body:not(.elegante):not(.moderna)>main{width:min(100% - 40px,1040px)}
+ body:not(.elegante):not(.moderna) .app-bottom-nav,
+ body:not(.elegante):not(.moderna) .impulso-bottom-nav,
+ body:not(.elegante):not(.moderna) .impulso-nav-unified{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;margin:20px auto!important;width:min(820px,calc(100% - 40px))!important}
+ body:not(.elegante):not(.moderna) .app-bottom-nav a,
+ body:not(.elegante):not(.moderna) .impulso-bottom-nav a,
+ body:not(.elegante):not(.moderna) .impulso-nav-unified a{flex-direction:row!important;font-size:12px!important;gap:8px!important}
+}
+@media(max-width:380px){body:not(.elegante):not(.moderna) .app-bottom-nav a,body:not(.elegante):not(.moderna) .impulso-bottom-nav a,body:not(.elegante):not(.moderna) .impulso-nav-unified a{font-size:9px!important}}

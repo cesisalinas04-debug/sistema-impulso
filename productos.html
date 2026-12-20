@@ -85,7 +85,25 @@ body.moderna .catalog-count{background:#dff5f2;color:#08727a}body.moderna .catal
 @media(min-width:760px){.appBottomNav{background:#071a35;border-color:#e4b84f88}.appBottomNav a{color:#dce8f7}}
 .verified-business-badge{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:7px 12px;border:1px solid #b9e3c8;border-radius:999px;background:#e9f8ef;color:#176b39;font-size:12px;font-weight:800}.verified-business-badge[hidden]{display:none}body.elegante .verified-business-badge{background:#24372c;border-color:#55785e;color:#b8edc6}body.moderna .verified-business-badge{background:#dcf7f2;border-color:#9bd9ce;color:#08727a}</style><link rel="stylesheet" href="impulso-theme.css?v=2">
 </head><body><header><strong>◆ IMPULSO NEGOCIOS</strong><nav style="margin-top:10px"><a href="index.html" style="color:#fff;text-decoration:none;margin-right:16px">Directorio</a><a href="ayuda.html" style="color:#fff;text-decoration:none">Ayuda</a></nav></header><main class="wrap"><section class="hero"><h1 id="storeName">Cargando tienda...</h1><p id="storeDescription"></p><div id="contactArea"></div><div id="storeSocialShare" class="socialRow" aria-label="Compartir tienda"></div></section><section id="reportPanel" class="panel" hidden><h2>🛡️ ¿Detectaste un problema con este negocio?</h2><p>Ayúdanos a mantener IMPULSO NEGOCIOS confiable. Puedes enviar un reporte privado para que la administración lo revise.</p><button id="openReportForm" type="button" class="shareBtn">Reportar este negocio</button><form id="businessReportForm" class="orderBox"><label for="reportReason">Motivo del reporte</label><select id="reportReason" required><option value="">Selecciona un motivo</option><option value="informacion_falsa">Información falsa o engañosa</option><option value="posible_estafa">Posible estafa</option><option value="producto_prohibido">Producto o servicio no permitido</option><option value="contenido_ofensivo">Contenido ofensivo</option><option value="negocio_no_responde">El negocio no responde</option><option value="otro">Otro motivo</option></select><label for="reportDetails">Cuéntanos qué ocurrió (opcional)</label><textarea id="reportDetails" rows="3" maxlength="1000" placeholder="Describe el problema sin incluir contraseñas ni datos bancarios."></textarea><button type="submit">Enviar reporte privado</button><p id="reportMessage" class="orderMsg" role="status" aria-live="polite"></p></form></section><section id="tiktokLivePanel" class="panel" hidden><h2>🎵 LIVE en TikTok</h2><p>Este negocio está transmitiendo en TikTok.</p><a id="tiktokLiveButton" class="btn" href="#" target="_blank" rel="noopener noreferrer">▶ Ver LIVE en TikTok</a></section>
-<section id="tiktokProfilePanel" class="panel" hidden><h2>🎵 TikTok del negocio</h2><p>Videos recientes y perfil de TikTok.</p><div id="tiktokProfileEmbed"></div><a id="tiktokProfileOpen" class="btn" href="#" target="_blank" rel="noopener noreferrer">Ver perfil en TikTok</a></section><section id="livePanel" class="liveScreen" hidden><h2>🔴 EN VIVO</h2><p id="liveTitleText" class="liveState">Conectando con la transmisión...</p><div id="liveVideoBox"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><button id="livePlayButton" type="button" hidden style="padding:12px 18px;border:0;border-radius:10px;background:#123b70;color:white;font-weight:700;font-size:16px">▶ Ver LIVE con sonido</button><button id="liveFullscreenButton" type="button" hidden style="padding:12px 18px;border:0;border-radius:10px;background:#e4b84f;color:#071a35;font-weight:700;font-size:16px">⛶ Ver en pantalla completa</button></div><p class="liveNote">Estás viendo la transmisión en directo de este negocio.</p></section><section class="panel"><h2>Novedades del negocio</h2><div id="publicPosts"><p class="empty">Cargando publicaciones...</p></div></section><section class="panel" id="catalogPanel"><div class="catalog-heading"><div><span class="catalog-kicker">CATÁLOGO DE LA TIENDA</span><h2>Productos</h2><p>Encuentra lo que buscas y haz tu pedido directamente al negocio.</p></div><span id="productCount" class="catalog-count">Cargando...</span></div><div class="catalog-tools"><label class="catalog-search"><span>⌕</span><input id="productSearch" type="search" placeholder="Buscar un producto..." aria-label="Buscar productos"></label><label class="catalog-sort"><span>Ordenar</span><select id="productSort" aria-label="Ordenar productos"><option value="new">Más recientes</option><option value="low">Precio: menor a mayor</option><option value="high">Precio: mayor a menor</option><option value="az">Nombre: A a Z</option></select></label></div><div id="products" class="grid"><p class="empty">Cargando productos...</p></div><p id="productEmpty" class="catalog-empty" hidden>No encontramos productos con esa búsqueda. Prueba con otro nombre.</p></section></main><footer>© 2026 IMPULSO NEGOCIOS · Tu negocio, en movimiento.</footer>
+<section id="tiktokProfilePanel" class="panel" hidden><h2>🎵 TikTok del negocio</h2><p>Videos recientes y perfil de TikTok.</p><div id="tiktokProfileEmbed"></div><a id="tiktokProfileOpen" class="btn" href="#" target="_blank" rel="noopener noreferrer">Ver perfil en TikTok</a></section><section id="livePanel" class="liveScreen" hidden><h2>🔴 EN VIVO</h2><p id="liveTitleText" class="liveState">Conectando con la transmisión...</p><div id="liveVideoBox"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><button id="livePlayButton" type="button" hidden style="padding:12px 18px;border:0;border-radius:10px;background:#123b70;color:white;font-weight:700;font-size:16px">▶ Ver LIVE con sonido</button><button id="liveFullscreenButton" type="button" hidden style="padding:12px 18px;border:0;border-radius:10px;background:#e4b84f;color:#071a35;font-weight:700;font-size:16px">⛶ Ver en pantalla completa</button></div><section class="panel" id="liveViewerTools" style="margin-top:14px">
+ <p><strong>👀 Viendo ahora: <span id="liveViewerCount">1</span></strong></p>
+ <div id="livePinnedProduct" hidden style="display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #e4b84f;border-radius:14px;margin:10px 0">
+  <img id="livePinnedImage" alt="" style="width:82px;height:82px;object-fit:cover;border-radius:10px" hidden>
+  <div style="flex:1;min-width:0"><strong>🛍️ Producto destacado</strong><div id="livePinnedName"></div><strong id="livePinnedPrice"></strong><p style="margin:6px 0"><a id="livePinnedLink" href="#catalogPanel">Ver y pedir este producto</a></p></div>
+ </div>
+ <h3>💬 Chat en vivo</h3>
+ <div id="viewerLiveChat" style="max-height:220px;overflow:auto;padding:10px;border:1px solid #477fc5;border-radius:12px"></div>
+ <form id="viewerLiveChatForm" style="display:grid;gap:8px;margin-top:10px">
+  <input id="viewerChatName" maxlength="60" minlength="2" placeholder="Tu nombre" required>
+  <div style="display:flex;gap:8px"><input id="viewerChatText" maxlength="300" placeholder="Escribe un mensaje..." required style="flex:1;min-width:0"><button type="submit">Enviar</button></div>
+ </form>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" aria-label="Enviar reacción">
+  <button type="button" class="liveReactionBtn" data-reaction="💙">💙</button><button type="button" class="liveReactionBtn" data-reaction="❤️">❤️</button><button type="button" class="liveReactionBtn" data-reaction="👏">👏</button><button type="button" class="liveReactionBtn" data-reaction="🔥">🔥</button><button type="button" class="liveReactionBtn" data-reaction="😍">😍</button>
+ </div>
+ <div id="viewerReactionFloat" aria-live="polite" style="font-size:28px;min-height:38px;margin-top:8px"></div>
+ <p id="viewerLiveChatStatus" class="postMeta" role="status" aria-live="polite">Conectando con el chat...</p>
+</section>
+<p class="liveNote">Estás viendo la transmisión en directo de este negocio.</p></section><section class="panel"><h2>Novedades del negocio</h2><div id="publicPosts"><p class="empty">Cargando publicaciones...</p></div></section><section class="panel" id="catalogPanel"><div class="catalog-heading"><div><span class="catalog-kicker">CATÁLOGO DE LA TIENDA</span><h2>Productos</h2><p>Encuentra lo que buscas y haz tu pedido directamente al negocio.</p></div><span id="productCount" class="catalog-count">Cargando...</span></div><div class="catalog-tools"><label class="catalog-search"><span>⌕</span><input id="productSearch" type="search" placeholder="Buscar un producto..." aria-label="Buscar productos"></label><label class="catalog-sort"><span>Ordenar</span><select id="productSort" aria-label="Ordenar productos"><option value="new">Más recientes</option><option value="low">Precio: menor a mayor</option><option value="high">Precio: mayor a menor</option><option value="az">Nombre: A a Z</option></select></label></div><div id="products" class="grid"><p class="empty">Cargando productos...</p></div><p id="productEmpty" class="catalog-empty" hidden>No encontramos productos con esa búsqueda. Prueba con otro nombre.</p></section></main><footer>© 2026 IMPULSO NEGOCIOS · Tu negocio, en movimiento.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const db=window.supabase.createClient("https://zuwtgglbjxxozhypxucr.supabase.co","sb_publishable_RDprODytm8SdfOJxtDsE5Q_v5uNy6Ro");const id=new URLSearchParams(location.search).get("negocio");const products=document.getElementById("products");const reportPanel=document.getElementById("reportPanel"),reportForm=document.getElementById("businessReportForm"),reportOpen=document.getElementById("openReportForm"),reportMessage=document.getElementById("reportMessage");if(reportOpen&&reportForm){reportOpen.addEventListener("click",()=>{reportForm.classList.toggle("open");if(reportForm.classList.contains("open"))document.getElementById("reportReason").focus()});reportForm.addEventListener("submit",async ev=>{ev.preventDefault();const send=reportForm.querySelector('button[type="submit"]');send.disabled=true;send.textContent="Enviando...";const {data:{user}}=await db.auth.getUser();const {error}=await db.from("business_reports").insert({business_id:id,reporter_user_id:user?.id||null,reason:document.getElementById("reportReason").value,details:document.getElementById("reportDetails").value.trim()});send.disabled=false;send.textContent="Enviar reporte privado";if(error){reportMessage.textContent="No pudimos enviar el reporte. Inténtalo de nuevo.";return}reportMessage.textContent="Gracias. Tu reporte fue enviado de forma privada para revisión.";reportForm.reset();reportForm.classList.remove("open")}});
 async function load(){if(!id){document.getElementById("storeName").textContent="Tienda no encontrada";products.textContent="No se indicó qué tienda deseas visitar.";return}const {data:b,error}=await db.from("businesses").select("id,name,description,category,city,contact,status,store_template,is_verified").eq("id",id).eq("status","approved").maybeSingle();if(error||!b){document.getElementById("storeName").textContent="Tienda no disponible";products.textContent="Esta tienda no existe o todavía no está publicada.";return}document.body.classList.remove("elegante","moderna");if(b.store_template==="elegante")document.body.classList.add("elegante");if(b.store_template==="moderna")document.body.classList.add("moderna");document.title=b.name+" | IMPULSO NEGOCIOS";document.getElementById("storeName").textContent=b.name;const verifiedBadge=document.createElement("span");verifiedBadge.className="verified-business-badge";verifiedBadge.textContent="✓ Negocio verificado";verifiedBadge.hidden=!b.is_verified;document.getElementById("storeName").insertAdjacentElement("afterend",verifiedBadge);if(reportPanel)reportPanel.hidden=false;document.getElementById("storeDescription").textContent=[b.category,b.city,b.description].filter(Boolean).join(" · ");const digits=(b.contact||"").replace(/\D/g,"");if(digits.length>=8){const a=document.createElement("a");a.className="btn";a.href="https://wa.me/"+digits;a.target="_blank";a.rel="noopener";a.textContent="Contactar por WhatsApp";document.getElementById("contactArea").append(a)}const shareBtn=document.createElement("button");shareBtn.type="button";shareBtn.className="shareBtn";shareBtn.textContent="Compartir mi tienda";shareBtn.addEventListener("click",async()=>{const shareUrl=location.href;const shareText="Conoce "+b.name+" en IMPULSO NEGOCIOS: "+shareUrl;if(navigator.share){try{await navigator.share({title:b.name+" | IMPULSO NEGOCIOS",text:"Conoce nuestra tienda en IMPULSO NEGOCIOS.",url:shareUrl})}catch(err){if(err.name!=="AbortError")alert("No se pudo abrir el menú para compartir. Puedes copiar el enlace de la tienda desde la barra del navegador.")}}else if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(shareText);alert("¡Enlace de tu tienda copiado! Ya puedes pegarlo en WhatsApp, Facebook o donde quieras.")}catch(err){alert("Copia este enlace para compartir tu tienda: "+shareUrl)}}else{alert("Copia este enlace para compartir tu tienda: "+shareUrl)}});document.getElementById("contactArea").append(shareBtn);
@@ -164,6 +182,69 @@ async function loadTikTokProfile(){
   panel.hidden=false;
  }catch(e){panel.hidden=true}
 }
+
+let liveViewerChannel=null;
+function showViewerReaction(emoji){
+ const box=document.getElementById("viewerReactionFloat");if(!box)return;
+ const item=document.createElement("span");item.textContent=emoji+" ";item.style.display="inline-block";item.style.marginRight="6px";box.append(item);
+ while(box.children.length>8)box.firstElementChild.remove();
+}
+function appendViewerChatMessage(item){
+ const box=document.getElementById("viewerLiveChat");if(!box)return;
+ const row=document.createElement("div");row.style.cssText="padding:7px 4px;border-bottom:1px solid #477fc555";
+ const author=document.createElement("strong");author.textContent=item.author_name+": ";
+ const body=document.createElement("span");body.textContent=item.body;
+ row.append(author,body);box.append(row);box.scrollTop=box.scrollHeight;
+}
+async function setupViewerLiveTools(){
+ const panel=document.getElementById("liveViewerTools");if(!panel||!id)return;
+ panel.hidden=false;
+ const {data:stream}=await db.from("business_live_streams").select("pinned_product_id").eq("business_id",id).eq("platform","impulso").eq("is_live",true).maybeSingle();
+ if(stream?.pinned_product_id){
+  const {data:p}=await db.from("products").select("id,name,price,currency_code,image_url").eq("id",stream.pinned_product_id).maybeSingle();
+  if(p){
+   document.getElementById("livePinnedName").textContent=p.name;
+   document.getElementById("livePinnedPrice").textContent=Number(p.price).toLocaleString("es-HN",{style:"currency",currency:p.currency_code||"HNL"});
+   document.getElementById("livePinnedLink").href="#producto-"+p.id;
+   if(p.image_url){const img=document.getElementById("livePinnedImage");img.src=p.image_url;img.alt=p.name;img.hidden=false}
+   document.getElementById("livePinnedProduct").hidden=false;
+  }
+ }
+ const {data:messages}=await db.from("live_chat_messages").select("id,author_name,body,created_at").eq("business_id",id).order("created_at",{ascending:true}).limit(30);
+ const box=document.getElementById("viewerLiveChat");box.replaceChildren();(messages||[]).forEach(appendViewerChatMessage);
+ if(liveViewerChannel)await db.removeChannel(liveViewerChannel);
+ liveViewerChannel=db.channel("impulso-live:"+id)
+  .on("presence",{event:"sync"},()=>{
+   const state=liveViewerChannel.presenceState();let count=0;
+   Object.values(state).flat().forEach(p=>{if(p.role!=="host")count++});
+   document.getElementById("liveViewerCount").textContent=String(Math.max(1,count));
+  })
+  .on("postgres_changes",{event:"INSERT",schema:"public",table:"live_chat_messages",filter:"business_id=eq."+id},payload=>appendViewerChatMessage(payload.new))
+  .on("broadcast",{event:"reaction"},payload=>showViewerReaction(payload.payload?.emoji||"💙"))
+  .subscribe(async status=>{
+   if(status==="SUBSCRIBED"){
+    await liveViewerChannel.track({role:"viewer",visitor_key:visitorKey,joined_at:new Date().toISOString()});
+    document.getElementById("viewerLiveChatStatus").textContent="Chat conectado. Respeta a los demás participantes.";
+   }else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){
+    document.getElementById("viewerLiveChatStatus").textContent="No se pudo conectar al chat. Puedes seguir viendo el LIVE.";
+   }
+  });
+ document.getElementById("viewerLiveChatForm").addEventListener("submit",async ev=>{
+  ev.preventDefault();const send=document.querySelector("#viewerLiveChatForm button[type='submit']")||document.querySelector("#viewerLiveChatForm button");
+  const name=document.getElementById("viewerChatName"),input=document.getElementById("viewerChatText");
+  send.disabled=true;
+  const {error}=await db.from("live_chat_messages").insert({business_id:id,author_name:name.value.trim(),body:input.value.trim(),visitor_key:visitorKey});
+  send.disabled=false;
+  if(error){document.getElementById("viewerLiveChatStatus").textContent="No se pudo enviar el mensaje. Inténtalo de nuevo.";return}
+  input.value="";
+ });
+ document.querySelectorAll(".liveReactionBtn").forEach(button=>button.addEventListener("click",async()=>{
+  if(!liveViewerChannel)return;
+  const emoji=button.dataset.reaction;showViewerReaction(emoji);
+  await liveViewerChannel.send({type:"broadcast",event:"reaction",payload:{emoji}});
+ }));
+}
+
 async function loadLive(){
  const panel=document.getElementById("livePanel"),title=document.getElementById("liveTitleText"),box=document.getElementById("liveVideoBox"),playButton=document.getElementById("livePlayButton"),fullscreenButton=document.getElementById("liveFullscreenButton");
  if(!panel||!id)return;
@@ -173,6 +254,7 @@ async function loadLive(){
   if(!response.ok){panel.hidden=true;return}
   panel.hidden=false;
   title.textContent="🔴 "+(data.title||"Estamos en vivo");
+  await setupViewerLiveTools();
   box.replaceChildren();
   const lk=await import("https://cdn.jsdelivr.net/npm/livekit-client@2.15.6/+esm");
   const room=new lk.Room({adaptiveStream:false,dynacast:false});

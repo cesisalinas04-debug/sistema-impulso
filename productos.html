@@ -85,7 +85,7 @@ body.moderna .catalog-count{background:#dff5f2;color:#08727a}body.moderna .catal
 @media(min-width:760px){.appBottomNav{background:#071a35;border-color:#e4b84f88}.appBottomNav a{color:#dce8f7}}
 .verified-business-badge{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:7px 12px;border:1px solid #b9e3c8;border-radius:999px;background:#e9f8ef;color:#176b39;font-size:12px;font-weight:800}.verified-business-badge[hidden]{display:none}body.elegante .verified-business-badge{background:#24372c;border-color:#55785e;color:#b8edc6}body.moderna .verified-business-badge{background:#dcf7f2;border-color:#9bd9ce;color:#08727a}</style><link rel="stylesheet" href="impulso-theme.css?v=3">
 </head><body><header><strong>◆ IMPULSO NEGOCIOS</strong><nav style="margin-top:10px"><a href="index.html" style="color:#fff;text-decoration:none;margin-right:16px">Directorio</a><a href="ayuda.html" style="color:#fff;text-decoration:none">Ayuda</a></nav></header><main class="wrap"><section class="hero"><h1 id="storeName">Cargando tienda...</h1><p id="storeDescription"></p><div id="contactArea"></div><div id="storeSocialShare" class="socialRow" aria-label="Compartir tienda"></div></section><section id="reportPanel" class="panel" hidden><h2>🛡️ ¿Detectaste un problema con este negocio?</h2><p>Ayúdanos a mantener IMPULSO NEGOCIOS confiable. Puedes enviar un reporte privado para que la administración lo revise.</p><button id="openReportForm" type="button" class="shareBtn">Reportar este negocio</button><form id="businessReportForm" class="orderBox"><label for="reportReason">Motivo del reporte</label><select id="reportReason" required><option value="">Selecciona un motivo</option><option value="informacion_falsa">Información falsa o engañosa</option><option value="posible_estafa">Posible estafa</option><option value="producto_prohibido">Producto o servicio no permitido</option><option value="contenido_ofensivo">Contenido ofensivo</option><option value="negocio_no_responde">El negocio no responde</option><option value="otro">Otro motivo</option></select><label for="reportDetails">Cuéntanos qué ocurrió (opcional)</label><textarea id="reportDetails" rows="3" maxlength="1000" placeholder="Describe el problema sin incluir contraseñas ni datos bancarios."></textarea><button type="submit">Enviar reporte privado</button><p id="reportMessage" class="orderMsg" role="status" aria-live="polite"></p></form></section><section id="tiktokLivePanel" class="panel" hidden><h2>🎵 LIVE en TikTok</h2><p>Este negocio está transmitiendo en TikTok.</p><a id="tiktokLiveButton" class="btn" href="#" target="_blank" rel="noopener noreferrer">▶ Ver LIVE en TikTok</a></section>
-<section id="tiktokProfilePanel" class="panel" hidden><h2>🎵 TikTok del negocio</h2><p>Videos recientes y perfil de TikTok.</p><div id="tiktokProfileEmbed"></div><a id="tiktokProfileOpen" class="btn" href="#" target="_blank" rel="noopener noreferrer">Ver perfil en TikTok</a></section><section id="livePanel" class="liveScreen" hidden><h2>🔴 EN VIVO</h2><p id="liveTitleText" class="liveState">Conectando con la transmisión...</p><div id="liveVideoBox"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><button id="livePlayButton" type="button" hidden style="padding:12px 18px;border:0;border-radius:10px;background:#123b70;color:white;font-weight:700;font-size:16px">▶ Ver LIVE con sonido</button><button id="liveFullscreenButton" type="button" hidden style="padding:12px 18px;border:0;border-radius:10px;background:#e4b84f;color:#071a35;font-weight:700;font-size:16px">⛶ Ver en pantalla completa</button></div><section class="panel" id="liveViewerTools" style="margin-top:14px">
+<section id="tiktokProfilePanel" class="panel" hidden><h2>🎵 TikTok del negocio</h2><p>Videos recientes y perfil de TikTok.</p><div id="tiktokProfileEmbed"></div><a id="tiktokProfileOpen" class="btn" href="#" target="_blank" rel="noopener noreferrer">Ver perfil en TikTok</a></section><section id="livePanel" class="liveScreen" hidden><h2>🔴 EN VIVO</h2><p id="liveTitleText" class="liveState">Conectando con la transmisión...</p><div id="liveVideoBox"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><button id="livePlayButton" type="button" hidden style="padding:12px 18px;border:0;border-radius:10px;background:#123b70;color:white;font-weight:700;font-size:16px">▶ Ver LIVE con sonido</button><button id="liveFullscreenButton" type="button" hidden style="padding:12px 18px;border:0;border-radius:10px;background:#e4b84f;color:#071a35;font-weight:700;font-size:16px">⛶ Ver en pantalla completa</button></div><section class="panel" id="liveViewerTools" hidden style="margin-top:14px">
  <p><strong>👀 Viendo ahora: <span id="liveViewerCount">1</span></strong></p>
  <div id="livePinnedProduct" hidden style="display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #e4b84f;border-radius:14px;margin:10px 0">
   <img id="livePinnedImage" alt="" style="width:82px;height:82px;object-fit:cover;border-radius:10px" hidden>
@@ -191,7 +191,7 @@ function showViewerReaction(emoji){
 }
 function appendViewerChatMessage(item){
  const box=document.getElementById("viewerLiveChat");if(!box)return;
- const row=document.createElement("div");row.style.cssText="padding:7px 4px;border-bottom:1px solid #477fc555";
+ const row=document.createElement("div");row.dataset.messageId=item.id||"";row.style.cssText="padding:7px 4px;border-bottom:1px solid #477fc555";
  const author=document.createElement("strong");author.textContent=item.author_name+": ";
  const body=document.createElement("span");body.textContent=item.body;
  row.append(author,body);box.append(row);box.scrollTop=box.scrollHeight;
@@ -217,9 +217,10 @@ async function setupViewerLiveTools(){
   .on("presence",{event:"sync"},()=>{
    const state=liveViewerChannel.presenceState();let count=0;
    Object.values(state).flat().forEach(p=>{if(p.role!=="host")count++});
-   document.getElementById("liveViewerCount").textContent=String(Math.max(1,count));
+   document.getElementById("liveViewerCount").textContent=String(count);
   })
   .on("postgres_changes",{event:"INSERT",schema:"public",table:"live_chat_messages",filter:"business_id=eq."+id},payload=>appendViewerChatMessage(payload.new))
+  .on("postgres_changes",{event:"DELETE",schema:"public",table:"live_chat_messages",filter:"business_id=eq."+id},payload=>{const row=document.querySelector(`#viewerLiveChat [data-message-id="${payload.old.id}"]`);if(row)row.remove()})
   .on("broadcast",{event:"reaction"},payload=>showViewerReaction(payload.payload?.emoji||"💙"))
   .subscribe(async status=>{
    if(status==="SUBSCRIBED"){
@@ -254,7 +255,6 @@ async function loadLive(){
   if(!response.ok){panel.hidden=true;return}
   panel.hidden=false;
   title.textContent="🔴 "+(data.title||"Estamos en vivo");
-  await setupViewerLiveTools();
   box.replaceChildren();
   const lk=await import("https://cdn.jsdelivr.net/npm/livekit-client@2.15.6/+esm");
   const room=new lk.Room({adaptiveStream:false,dynacast:false});
@@ -293,6 +293,7 @@ async function loadLive(){
   });
   room.on(lk.RoomEvent.Disconnected,()=>{title.textContent="La transmisión ha terminado.";playButton.hidden=true;});
   await room.connect(data.server_url,data.participant_token,{autoSubscribe:true});
+  await setupViewerLiveTools();
   room.remoteParticipants.forEach(participant=>participant.trackPublications.forEach(publication=>{
    if(publication.track)attachTrack(publication.track);
    else if(publication.isSubscribed===false)publication.setSubscribed(true);

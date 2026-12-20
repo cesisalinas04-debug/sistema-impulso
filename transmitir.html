@@ -141,7 +141,20 @@ main{max-width:1100px;margin-left:auto;margin-right:auto}
 </div><label for="filterSelect">✨ Filtros estilo TikTok</label><select id="filterSelect" style="width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px"><optgroup label="Natural y belleza"><option value="none">Natural</option><option value="beauty">Belleza suave</option><option value="glow">Piel luminosa</option><option value="rosy">Rosado</option><option value="fresh">Fresco</option></optgroup><optgroup label="Color y ambiente"><option value="warm">Cálido</option><option value="golden">Dorado</option><option value="cool">Frío</option><option value="vivid">Colores vivos</option><option value="dreamy">Sueño</option></optgroup><optgroup label="Estilos"><option value="cinema">Cinemático</option><option value="vintage">Vintage</option><option value="bw">Blanco y negro</option><option value="sepia">Sepia</option><option value="bright">Brillante</option></optgroup></select><label for="filterStrength">Intensidad del filtro</label><input id="filterStrength" type="range" min="0" max="100" value="75" style="width:100%;accent-color:#123d70"><p class="muted">Puedes cambiar el filtro y su intensidad antes o durante el LIVE. Se aplica también al video que reciben tus espectadores.</p><div><button id="startBtn" class="gold" type="button">🔴 Iniciar LIVE</button><button id="stopBtn" class="stop hidden" type="button">Terminar LIVE</button></div><div class="live-device-controls">
 <button id="toggleMicBtn" type="button" disabled>🎙️ Silenciar micrófono</button>
 <button id="toggleCameraBtn" type="button" disabled>📷 Apagar cámara</button>
-</div><div id="status" class="msg" aria-live="polite">Preparada para iniciar. Permite el acceso a la cámara y al micrófono cuando el navegador lo solicite.</div><p class="muted">La cámara y el micrófono se activan únicamente cuando pulses Iniciar LIVE. No hay período de prueba gratuito. El LIVE se habilita únicamente para negocios aprobados con suscripción activa.</p></section></main>
+</div><div id="status" class="msg" aria-live="polite">Preparada para iniciar. Permite el acceso a la cámara y al micrófono cuando el navegador lo solicite.</div>
+<section id="liveHostTools" class="panel hidden" style="margin-top:16px">
+ <h2>◆ Panel de control del LIVE</h2>
+ <p>Escribe con tus espectadores, destaca un producto y mira cuántas personas están conectadas.</p>
+ <p><strong>👀 Espectadores conectados: <span id="hostViewerCount">0</span></strong></p>
+ <label for="livePinProduct">🛍️ Producto destacado</label>
+ <select id="livePinProduct"><option value="">No destacar producto</option></select>
+ <button id="saveLivePin" type="button">Mostrar producto en el LIVE</button>
+ <p id="livePinStatus" class="muted" aria-live="polite"></p>
+ <h3>💬 Chat de espectadores</h3>
+ <div id="hostLiveChat" style="max-height:260px;overflow:auto;padding:10px;background:#04132d;border:1px solid #477fc5;border-radius:12px"></div>
+ <p id="hostLiveChatStatus" class="muted" aria-live="polite">El chat aparecerá cuando haya mensajes.</p>
+ <div id="hostReactionFloat" aria-live="polite" style="font-size:28px;min-height:38px"></div>
+</section><p class="muted">La cámara y el micrófono se activan únicamente cuando pulses Iniciar LIVE. No hay período de prueba gratuito. El LIVE se habilita únicamente para negocios aprobados con suscripción activa.</p></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_URL="https://zuwtgglbjxxozhypxucr.supabase.co",SUPABASE_KEY="sb_publishable_RDprODytm8SdfOJxtDsE5Q_v5uNy6Ro",db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let businessId=new URLSearchParams(location.search).get("negocio"),loginPanel=document.getElementById("loginPanel"),hostPanel=document.getElementById("hostPanel"),statusBox=document.getElementById("status"),preview=document.getElementById("preview");
@@ -264,6 +277,58 @@ document.querySelectorAll("#faceEffectPicker .effect-tile").forEach(tile=>tile.a
  document.querySelectorAll("#faceEffectPicker .effect-tile").forEach(x=>x.classList.toggle("active",x===tile));
  document.getElementById("faceEffectStatus").textContent="Efecto seleccionado: "+tile.innerText.trim()+". Se aplicará a la vista previa y al LIVE.";
 }));
+
+let liveChannel=null;
+function showLiveReaction(container,emoji){
+ if(!container)return;
+ const item=document.createElement("span");item.textContent=emoji+" ";item.style.display="inline-block";item.style.marginRight="6px";container.append(item);
+ while(container.children.length>8)container.firstElementChild.remove();
+}
+function addHostChatMessage(item){
+ const box=document.getElementById("hostLiveChat");if(!box)return;
+ const row=document.createElement("div");row.dataset.messageId=item.id;row.style.cssText="padding:8px 6px;border-bottom:1px solid #27456e;color:#f4f8ff;display:flex;gap:8px;align-items:flex-start";
+ const text=document.createElement("div");text.style.flex="1";
+ const author=document.createElement("strong");author.textContent=item.author_name+": ";
+ const body=document.createElement("span");body.textContent=item.body;
+ const time=document.createElement("small");time.textContent=" · "+new Date(item.created_at).toLocaleTimeString("es-HN",{hour:"2-digit",minute:"2-digit"});time.style.color="#a9c1e2";
+ text.append(author,body,time);
+ const remove=document.createElement("button");remove.type="button";remove.textContent="Quitar";remove.style.cssText="padding:6px 9px;font-size:11px";
+ remove.addEventListener("click",async()=>{remove.disabled=true;const {error}=await db.from("live_chat_messages").delete().eq("id",item.id).eq("business_id",businessId);if(error){remove.disabled=false;document.getElementById("hostLiveChatStatus").textContent="No se pudo quitar ese mensaje.";return}row.remove()});
+ row.append(text,remove);box.append(row);box.scrollTop=box.scrollHeight;
+}
+async function setupHostLiveTools(){
+ if(!businessId)return;
+ const panel=document.getElementById("liveHostTools");panel.hidden=false;
+ const select=document.getElementById("livePinProduct"),box=document.getElementById("hostLiveChat");
+ const {data:products,error}=await db.from("products").select("id,name,price,currency_code").eq("business_id",businessId).order("created_at",{ascending:false});
+ if(error){document.getElementById("livePinStatus").textContent="No se pudieron cargar tus productos.";return}
+ select.replaceChildren(new Option("No destacar producto",""));
+ (products||[]).forEach(p=>select.add(new Option(p.name+" · "+Number(p.price).toLocaleString("es-HN")+" "+(p.currency_code||"HNL"),p.id)));
+ const {data:current}=await db.from("business_live_streams").select("pinned_product_id").eq("business_id",businessId).eq("platform","impulso").maybeSingle();
+ if(current?.pinned_product_id)select.value=current.pinned_product_id;
+ document.getElementById("saveLivePin").onclick=async()=>{
+  const button=document.getElementById("saveLivePin");button.disabled=true;
+  const {error}=await db.from("business_live_streams").update({pinned_product_id:select.value||null,updated_at:new Date().toISOString()}).eq("business_id",businessId).eq("platform","impulso");
+  button.disabled=false;document.getElementById("livePinStatus").textContent=error?"No se pudo actualizar el producto destacado.":(select.value?"¡Producto destacado en el LIVE!":"Se quitó el producto destacado.");
+ };
+ const {data:messages}=await db.from("live_chat_messages").select("id,author_name,body,created_at").eq("business_id",businessId).order("created_at",{ascending:true}).limit(30);
+ box.replaceChildren();(messages||[]).forEach(addHostChatMessage);
+ if(liveChannel)await db.removeChannel(liveChannel);
+ liveChannel=db.channel("impulso-live:"+businessId)
+  .on("presence",{event:"sync"},()=>{
+   const state=liveChannel.presenceState();let count=0;
+   Object.values(state).flat().forEach(p=>{if(p.role!=="host")count++});
+   document.getElementById("hostViewerCount").textContent=String(count);
+  })
+  .on("postgres_changes",{event:"INSERT",schema:"public",table:"live_chat_messages",filter:"business_id=eq."+businessId},payload=>addHostChatMessage(payload.new))
+  .on("broadcast",{event:"reaction"},payload=>showLiveReaction(document.getElementById("hostReactionFloat"),payload.payload?.emoji||"💙"))
+  .subscribe(async status=>{if(status==="SUBSCRIBED"){await liveChannel.track({role:"host",joined_at:new Date().toISOString()});document.getElementById("hostLiveChatStatus").textContent="Chat conectado."; }});
+}
+async function stopHostLiveTools(){
+ if(liveChannel){await db.removeChannel(liveChannel);liveChannel=null}
+ const panel=document.getElementById("liveHostTools");if(panel)panel.hidden=true;
+}
+
 function loginMessage(t){const m=document.getElementById("loginMsg");m.textContent=t;m.classList.remove("hidden")}
 async function setup(){
  const {data:{session}}=await db.auth.getSession();
@@ -369,6 +434,7 @@ document.getElementById("startBtn").addEventListener("click",async()=>{
  }
  const {error}=await db.from("business_live_streams").upsert({business_id:businessId,platform:"impulso",stream_url:"",title,is_live:true,updated_at:new Date().toISOString()},{onConflict:"business_id,platform"});
  if(error)throw new Error("La transmisión conectó, pero no se pudo anunciar en el directorio: "+error.message);
+ await setupHostLiveTools();
  document.getElementById("startBtn").classList.add("hidden");document.getElementById("stopBtn").classList.remove("hidden");message("¡Estás en vivo! Tu transmisión aparece en IMPULSO NEGOCIOS."+externalMessage+" Mantén esta página abierta.");micButton.disabled=false;cameraButton.disabled=false;micButton.textContent="🎙️ Silenciar micrófono";cameraButton.textContent="📷 Apagar cámara";
  }catch(err){if(externalEgressId){try{await manageExternalEgress("stop",[],externalEgressId);externalEgressId=null}catch(stopError){console.error("No se pudo detener retransmisión externa",stopError)}}if(liveRoom){await liveRoom.disconnect();liveRoom=null}stopFilter();if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}preview.srcObject=null;message(err.message||"No se pudo iniciar el LIVE.");btn.disabled=false}
 });
@@ -376,6 +442,7 @@ document.getElementById("stopBtn").addEventListener("click",async()=>{
  const btn=document.getElementById("stopBtn");btn.disabled=true;
  try{if(externalEgressId){try{await manageExternalEgress("stop",[],externalEgressId);externalEgressId=null}catch(egressError){console.error("No se pudo detener Egress",egressError)}}if(liveRoom){await liveRoom.disconnect();liveRoom=null}stopFilter();if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}preview.srcObject=null;
  const {error}=await db.from("business_live_streams").update({is_live:false,updated_at:new Date().toISOString()}).eq("business_id",businessId).eq("platform","impulso");if(error)throw error;
+ await stopHostLiveTools();
  micButton.disabled=true;cameraButton.disabled=true;micButton.textContent="🎙️ Silenciar micrófono";cameraButton.textContent="📷 Apagar cámara";btn.classList.add("hidden");document.getElementById("startBtn").classList.remove("hidden");document.getElementById("startBtn").disabled=false;message("La transmisión terminó. ¡Gracias por transmitir!");
  }catch(err){message("Se cerró la cámara, pero no se pudo actualizar el estado del LIVE. Recarga la página.");}finally{btn.disabled=false}
 });

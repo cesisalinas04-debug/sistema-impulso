@@ -48,7 +48,8 @@ footer{text-align:center;color:#7b8798;font-size:12px;padding:22px}
 .empty-list{background:#fff;border:1px dashed #cbd5e1;border-radius:14px;padding:18px;color:#64748b;text-align:center}
 .business-status{display:inline-block;margin:8px 8px 0 0;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:700;background:#fff4d6;color:#805b00}
 .business-status.approved{background:#e5f7ec;color:#176b39}
-.business-status.rejected{background:#fde8e8;color:#9b1c1c}\n.verified-admin{display:inline-flex;align-items:center;gap:6px;margin:8px 8px 0 0;padding:5px 9px;border-radius:20px;background:#e9f8ef;color:#176b39;font-size:12px;font-weight:800}
+.business-status.rejected{background:#fde8e8;color:#9b1c1c}
+.verified-admin{display:inline-flex;align-items:center;gap:6px;margin:8px 8px 0 0;padding:5px 9px;border-radius:20px;background:#e9f8ef;color:#176b39;font-size:12px;font-weight:800}
 .review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .review-actions button{width:auto;margin:0;padding:9px 12px;font-size:13px}
 .review-actions .reject{background:#8d3030}
@@ -275,7 +276,8 @@ async function loadBusinesses() {
     const currentStatus = business.status || 'pending';
     status.className = 'business-status ' + currentStatus;
     status.textContent = currentStatus === 'approved' ? 'Aprobado' : currentStatus === 'rejected' ? 'Rechazado' : 'Pendiente de revisión';
-    item.append(name, details, status);\n    if (business.is_verified) { const verified=document.createElement('span'); verified.className='verified-admin'; verified.textContent='✓ Negocio verificado'; item.appendChild(verified); }
+    item.append(name, details, status);
+    if (business.is_verified) { const verified=document.createElement('span'); verified.className='verified-admin'; verified.textContent='✓ Negocio verificado'; item.appendChild(verified); }
 
     const actions = document.createElement('div');
     actions.className = 'review-actions';
@@ -294,12 +296,28 @@ async function loadBusinesses() {
       reject.addEventListener('click', () => updateBusinessStatus(business.id, 'rejected', business.name));
       actions.appendChild(reject);
     }
-    const verify = document.createElement('button');\n    verify.type = 'button';\n    verify.textContent = business.is_verified ? 'Quitar verificación' : 'Verificar negocio';\n    verify.style.background = business.is_verified ? '#64748b' : '#176b39';\n    verify.addEventListener('click', () => updateBusinessVerification(business.id, !business.is_verified, business.name));\n    actions.appendChild(verify);\n    if (actions.childElementCount) item.appendChild(actions);
+    const verify = document.createElement('button');
+    verify.type = 'button';
+    verify.textContent = business.is_verified ? 'Quitar verificación' : 'Verificar negocio';
+    verify.style.background = business.is_verified ? '#64748b' : '#176b39';
+    verify.addEventListener('click', () => updateBusinessVerification(business.id, !business.is_verified, business.name));
+    actions.appendChild(verify);
+    if (actions.childElementCount) item.appendChild(actions);
     businessList.appendChild(item);
   });
 }
 
-async function updateBusinessVerification(id, isVerified, name) {\n  const action = isVerified ? 'conceder la insignia de verificado a' : 'retirar la insignia de verificado de';\n  if (!confirm('¿Deseas ' + action + ' "' + name + '"?')) return;\n  const { error } = await supabase.from('businesses').update({ is_verified: isVerified }).eq('id', id);\n  if (error) { dashboardMessage.textContent = 'No se pudo actualizar la verificación: ' + error.message; dashboardMessage.className = 'message error'; return; }\n  dashboardMessage.textContent = isVerified ? 'Insignia de negocio verificado concedida.' : 'Insignia de verificación retirada.';\n  dashboardMessage.className = 'message info';\n  await loadBusinesses();\n}\n\nasync function updateBusinessStatus(id, status, name) {
+async function updateBusinessVerification(id, isVerified, name) {
+  const action = isVerified ? 'conceder la insignia de verificado a' : 'retirar la insignia de verificado de';
+  if (!confirm('¿Deseas ' + action + ' "' + name + '"?')) return;
+  const { error } = await supabase.from('businesses').update({ is_verified: isVerified }).eq('id', id);
+  if (error) { dashboardMessage.textContent = 'No se pudo actualizar la verificación: ' + error.message; dashboardMessage.className = 'message error'; return; }
+  dashboardMessage.textContent = isVerified ? 'Insignia de negocio verificado concedida.' : 'Insignia de verificación retirada.';
+  dashboardMessage.className = 'message info';
+  await loadBusinesses();
+}
+
+async function updateBusinessStatus(id, status, name) {
   const actionText = status === 'approved' ? 'aprobar' : 'rechazar';
   if (!confirm('¿Seguro que deseas ' + actionText + ' el negocio "' + name + '"?')) return;
   const { error } = await supabase.from('businesses').update({ status }).eq('id', id);

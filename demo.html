@@ -30,7 +30,7 @@ main{max-width:1000px;margin:auto;padding:34px 18px 55px}
 <body>
 <header><div class="brand">◆ IMPULSO NEGOCIOS</div><a href="./">Volver a la página principal</a></header>
 <main>
-<div class="intro"><h1>Tu negocio, en movimiento.</h1><p>Conoce en este recorrido cómo IMPULSO NEGOCIOS reúne tiendas, productos, pedidos y transmisiones en vivo en un solo espacio.</p></div>
+<div class="intro"><h1>Así funciona IMPULSO NEGOCIOS</h1><p>Reproduce este recorrido animado y escucha cómo explorar tiendas, mostrar tus productos, recibir pedidos y conectar con clientes. Puedes elegir el idioma de la narración.</p></div>
 <div class="player" aria-label="Presentación animada de las funciones de Impulso Negocios">
 <div class="screen">
 <div class="copy"><div class="kicker" id="kicker">Bienvenida</div><h2 id="heading">Una plataforma para impulsar tu negocio</h2><p id="description">Descubre un espacio digital donde cada emprendimiento puede mostrar lo que vende y conectar con nuevos clientes.</p></div>
@@ -40,9 +40,9 @@ main{max-width:1000px;margin:auto;padding:34px 18px 55px}
 <div class="tiles"><div class="tile"><b>TIENDAS</b><small>Directorio de negocios</small></div><div class="tile"><b>PRODUCTOS</b><small>Catálogo y precios</small></div><div class="tile"><b>PEDIDOS</b><small>Contacta al vendedor</small></div><div class="tile"><b>LIVE</b><small>Transmisiones propias</small></div></div>
 </div>
 </div>
-<div class="controls"><button id="prev" type="button">← Anterior</button><button id="play" class="primary" type="button">▶ Reproducir recorrido</button><button id="next" type="button">Siguiente →</button><div class="progress"><div class="bar" id="bar"></div></div><span class="counter" id="counter">1 / 5</span></div>
+<div class="controls"><button id="prev" type="button">← Anterior</button><button id="play" class="primary" type="button">▶ Reproducir recorrido</button><button id="next" type="button">Siguiente →</button><label for="voiceLanguage" style="color:#17365d;font-size:13px;font-weight:700">Idioma de narración</label><select id="voiceLanguage" aria-label="Idioma de narración" style="border:1px solid #cbd7e5;border-radius:9px;padding:10px;background:#fff;color:#17365d"><option value="es-HN">Español</option><option value="en-US">English</option><option value="pt-BR">Português</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="it-IT">Italiano</option></select><button id="narrate" type="button">🔊 Activar narración</button><div class="progress"><div class="bar" id="bar"></div></div><span class="counter" id="counter">1 / 5</span></div>
 </div>
-<p class="disclaimer">Presentación visual explicativa. Las pantallas son ilustrativas; algunas funciones pueden requerir pruebas finales o estar pendientes de activación. La suscripción anunciada es de US$15 al mes por negocio.</p>
+<p class="disclaimer">Recorrido animado con narración seleccionable. Las pantallas son ilustrativas; algunas funciones pueden requerir pruebas finales o estar pendientes de activación. En Honduras, la suscripción es L 390 al mes; en otros países, US$15 al mes por negocio. No hay cobros automáticos y la activación se realiza después de confirmar el pago.</p>
 </main>
 <script>
 const scenes=[
@@ -52,10 +52,71 @@ const scenes=[
 {k:'Transmisiones LIVE',h:'Muestra tus productos en directo',d:'Los negocios pueden realizar transmisiones LIVE propias dentro de IMPULSO NEGOCIOS para que sus clientes las vean desde la plataforma.',title:'Estamos en vivo',sub:'Mira la transmisión del negocio desde IMPULSO NEGOCIOS.',live:true},
 {k:'Suscripción',h:'Crece con IMPULSO NEGOCIOS',d:'La suscripción es de US$15 al mes por negocio. La activación se realiza después de confirmar el pago.',title:'Tu negocio, en movimiento.',sub:'US$15 / mes · Suscripción por negocio',tiles:[['REGISTRO','Registra tu negocio'],['MINI TIENDA','Tu espacio digital'],['PEDIDOS','Conecta con clientes'],['LIVE','Transmite en directo']]}
 ];
-let current=0,timer=null;
+let current=0,timer=null,narrationEnabled=false;
 const $=id=>document.getElementById(id);
-function render(){const s=scenes[current];$('kicker').textContent=s.k;$('heading').textContent=s.h;$('description').textContent=s.d;const m=$('mock');m.replaceChildren();const head=document.createElement('div');head.className='mock-head';head.innerHTML='<span>◆ IMPULSO NEGOCIOS</span><span>AZUL · DORADO</span>';m.append(head);const title=document.createElement('div');title.className='mock-title';title.textContent=s.title;m.append(title);const sub=document.createElement('div');sub.className='mock-sub';sub.textContent=s.sub;m.append(sub);if(s.live){const live=document.createElement('div');live.className='livebox';live.textContent='▶';m.append(live)}else if(s.products){[['👜','Bolso de temporada','L 450'],['👗','Vestido elegante','L 620']].forEach(p=>{const row=document.createElement('div');row.className='product';row.innerHTML='<div class="pic">'+p[0]+'</div><div><b>'+p[1]+'</b><small>'+p[2]+'</small></div>';m.append(row)})}else{const grid=document.createElement('div');grid.className='tiles';(s.tiles||[]).forEach(t=>{const tile=document.createElement('div');tile.className='tile';const b=document.createElement('b');b.textContent=t[0];const sm=document.createElement('small');sm.textContent=t[1];tile.append(b,sm);grid.append(tile)});m.append(grid)}$('counter').textContent=(current+1)+' / '+scenes.length;$('bar').style.width=((current+1)/scenes.length*100)+'%';$('prev').disabled=current===0;$('next').disabled=current===scenes.length-1}
-function stop(){if(timer){clearInterval(timer);timer=null}$('play').textContent='▶ Reproducir recorrido'}
+const voiceCopies={
+"es-HN":[
+["Bienvenida","Una plataforma para impulsar tu negocio","Descubre un espacio digital donde cada emprendimiento puede mostrar lo que vende y conectar con nuevos clientes."],
+["Tu mini tienda","Tu negocio tiene su propio espacio","Presenta el nombre de tu negocio, agrega información, productos y precios, y comparte tu mini tienda con tus clientes."],
+["Pedidos","Conecta con tus clientes","Las personas pueden explorar tus productos, consultar información y comunicarse contigo para realizar sus pedidos."],
+["Transmisiones LIVE","Muestra tus productos en directo","Realiza transmisiones en vivo dentro de Impulso Negocios y permite que tus clientes las vean desde la plataforma."],
+["Suscripción","Crece con Impulso Negocios","En Honduras, la suscripción cuesta trescientos noventa lempiras al mes. En otros países, quince dólares al mes por negocio. No hay cobros automáticos. La activación se realiza después de confirmar el pago."]
+],
+"en-US":[
+["Welcome","A platform to grow your business","Discover a digital space where every small business can showcase its products and connect with new customers."],
+["Your online store","Your business gets its own space","Add your business name and information, display products and prices, and share your online store with customers."],
+["Orders","Connect with your customers","People can explore your products, ask questions, and contact your business to place orders."],
+["Live streaming","Show your products live","Go live inside Impulso Negocios so customers can watch your business stream from the platform."],
+["Subscription","Grow with Impulso Negocios","In Honduras, the subscription is three hundred ninety lempiras per month. In other countries, it is fifteen US dollars per month per business. There are no automatic charges. Activation takes place after payment confirmation."]
+],
+"pt-BR":[
+["Boas-vindas","Uma plataforma para impulsionar seu negócio","Descubra um espaço digital onde cada pequeno negócio pode apresentar seus produtos e encontrar novos clientes."],
+["Sua loja virtual","Seu negócio tem seu próprio espaço","Adicione o nome e as informações da sua empresa, mostre produtos e preços e compartilhe sua loja virtual."],
+["Pedidos","Conecte-se com seus clientes","As pessoas podem explorar seus produtos, tirar dúvidas e entrar em contato para fazer pedidos."],
+["Transmissões ao vivo","Mostre seus produtos ao vivo","Faça transmissões ao vivo dentro do Impulso Negocios para que seus clientes assistam pela plataforma."],
+["Assinatura","Cresça com Impulso Negocios","Em Honduras, a assinatura custa trezentos e noventa lempiras por mês. Em outros países, quinze dólares por mês por negócio. Não há cobranças automáticas. A ativação ocorre após a confirmação do pagamento."]
+],
+"fr-FR":[
+["Bienvenue","Une plateforme pour développer votre activité","Découvrez un espace numérique où chaque petite entreprise peut présenter ses produits et rencontrer de nouveaux clients."],
+["Votre boutique","Votre entreprise a son propre espace","Ajoutez le nom et les informations de votre entreprise, présentez vos produits et vos prix, puis partagez votre boutique."],
+["Commandes","Rapprochez-vous de vos clients","Les visiteurs peuvent découvrir vos produits, poser des questions et contacter votre entreprise pour commander."],
+["Diffusion en direct","Présentez vos produits en direct","Diffusez en direct sur Impulso Negocios afin que vos clients puissent regarder votre activité depuis la plateforme."],
+["Abonnement","Développez votre activité avec Impulso Negocios","Au Honduras, l'abonnement coûte trois cent quatre-vingt-dix lempiras par mois. Dans les autres pays, il coûte quinze dollars américains par mois et par entreprise. Aucun prélèvement automatique. L'activation intervient après confirmation du paiement."]
+],
+"de-DE":[
+["Willkommen","Eine Plattform für Ihr Unternehmen","Entdecken Sie einen digitalen Ort, an dem kleine Unternehmen ihre Produkte präsentieren und neue Kunden erreichen können."],
+["Ihr Online-Shop","Ihr Unternehmen erhält einen eigenen Bereich","Fügen Sie den Namen und die Informationen Ihres Unternehmens hinzu, zeigen Sie Produkte und Preise und teilen Sie Ihren Shop."],
+["Bestellungen","Verbinden Sie sich mit Ihren Kunden","Besucher können Produkte ansehen, Fragen stellen und Ihr Unternehmen kontaktieren, um Bestellungen aufzugeben."],
+["Live-Übertragungen","Präsentieren Sie Ihre Produkte live","Starten Sie Live-Übertragungen innerhalb von Impulso Negocios, damit Kunden sie direkt auf der Plattform ansehen können."],
+["Abonnement","Wachsen Sie mit Impulso Negocios","In Honduras kostet das Abonnement dreihundertneunzig Lempira pro Monat. In anderen Ländern sind es fünfzehn US-Dollar pro Monat und Unternehmen. Es gibt keine automatischen Abbuchungen. Die Freischaltung erfolgt nach Zahlungsbestätigung."]
+],
+"it-IT":[
+["Benvenuto","Una piattaforma per far crescere la tua attività","Scopri uno spazio digitale in cui ogni piccola impresa può presentare i propri prodotti e raggiungere nuovi clienti."],
+["Il tuo negozio","La tua attività ha uno spazio tutto suo","Aggiungi il nome e le informazioni della tua attività, mostra prodotti e prezzi e condividi il tuo negozio online."],
+["Ordini","Entra in contatto con i tuoi clienti","Le persone possono esplorare i prodotti, chiedere informazioni e contattare la tua attività per effettuare ordini."],
+["Dirette LIVE","Mostra i tuoi prodotti in diretta","Trasmetti in diretta su Impulso Negocios e permetti ai clienti di guardare la tua attività dalla piattaforma."],
+["Abbonamento","Cresci con Impulso Negocios","In Honduras l'abbonamento costa trecentonovanta lempira al mese. Negli altri paesi costa quindici dollari statunitensi al mese per attività. Non ci sono addebiti automatici. L'attivazione avviene dopo la conferma del pagamento."]
+]};
+function speakScene(){
+if(!narrationEnabled||!("speechSynthesis" in window))return;
+window.speechSynthesis.cancel();
+const lang=$('voiceLanguage').value,copy=voiceCopies[lang][current];
+const utterance=new SpeechSynthesisUtterance(copy.join(". "));
+utterance.lang=lang;utterance.rate=0.96;utterance.pitch=1;
+const voices=window.speechSynthesis.getVoices();
+const prefix=lang.split("-")[0];
+const voice=voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(prefix));
+if(voice)utterance.voice=voice;
+window.speechSynthesis.speak(utterance);
+}
+$('narrate').addEventListener('click',()=>{
+narrationEnabled=!narrationEnabled;
+$('narrate').textContent=narrationEnabled?"🔊 Narración activada":"🔇 Activar narración";
+if(narrationEnabled)speakScene();else if("speechSynthesis" in window)window.speechSynthesis.cancel();
+});
+$('voiceLanguage').addEventListener('change',()=>{if(narrationEnabled)speakScene()});
+function render(){const s=scenes[current];$('kicker').textContent=s.k;$('heading').textContent=s.h;$('description').textContent=s.d;if(narrationEnabled)speakScene();const m=$('mock');m.replaceChildren();const head=document.createElement('div');head.className='mock-head';head.innerHTML='<span>◆ IMPULSO NEGOCIOS</span><span>AZUL · DORADO</span>';m.append(head);const title=document.createElement('div');title.className='mock-title';title.textContent=s.title;m.append(title);const sub=document.createElement('div');sub.className='mock-sub';sub.textContent=s.sub;m.append(sub);if(s.live){const live=document.createElement('div');live.className='livebox';live.textContent='▶';m.append(live)}else if(s.products){[['👜','Bolso de temporada','L 450'],['👗','Vestido elegante','L 620']].forEach(p=>{const row=document.createElement('div');row.className='product';row.innerHTML='<div class="pic">'+p[0]+'</div><div><b>'+p[1]+'</b><small>'+p[2]+'</small></div>';m.append(row)})}else{const grid=document.createElement('div');grid.className='tiles';(s.tiles||[]).forEach(t=>{const tile=document.createElement('div');tile.className='tile';const b=document.createElement('b');b.textContent=t[0];const sm=document.createElement('small');sm.textContent=t[1];tile.append(b,sm);grid.append(tile)});m.append(grid)}$('counter').textContent=(current+1)+' / '+scenes.length;$('bar').style.width=((current+1)/scenes.length*100)+'%';$('prev').disabled=current===0;$('next').disabled=current===scenes.length-1}
+function stop(){if(timer){clearInterval(timer);timer=null}$('play').textContent='▶ Reproducir recorrido';if('speechSynthesis' in window)window.speechSynthesis.cancel()}
 function next(){if(current<scenes.length-1){current++;render()}else stop()}
 $('prev').addEventListener('click',()=>{stop();current=Math.max(0,current-1);render()});$('next').addEventListener('click',()=>{stop();next()});$('play').addEventListener('click',()=>{if(timer){stop();return}if(current===scenes.length-1){current=0;render()}$('play').textContent='Ⅱ Pausar';timer=setInterval(next,5500)});
 render();
